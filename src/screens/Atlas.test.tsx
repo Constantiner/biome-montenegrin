@@ -37,8 +37,7 @@ describe('atlas', () => {
     await screen.findByRole('heading', { level: 1, name: 'Stepe' });
     expect(screen.getByText('prerija')).toBeInTheDocument();
     expect(screen.getByText('Sjeverna Amerika', { exact: false })).toBeInTheDocument();
-    const grid = screen.getByRole('heading', { name: 'Životinje ovog bioma' })
-      .nextElementSibling as HTMLElement;
+    const grid = container.querySelector('.species-grid') as HTMLElement;
     const cards = within(grid).getAllByRole('listitem');
     expect(cards).toHaveLength(speciesOfBiome('stepe').length);
     for (const card of cards) {
@@ -47,6 +46,38 @@ describe('atlas', () => {
       expect(card).toHaveTextContent(s?.scientificName ?? '?');
     }
     await expectNoAxeViolations(container);
+  });
+
+  it('one button on a biome page adds the Russian and English names to every card, for that visit only', async () => {
+    window.location.hash = '#/atlas/tundra';
+    const { container } = render(<App />);
+    const cards = () => [...container.querySelectorAll<HTMLElement>('[data-species]')];
+    expect(container.querySelector('.species-card__names')).toBeNull();
+    expect(screen.queryByText('Волк')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    expect(screen.queryByRole('button', { name: 'Prikaži prevod' })).not.toBeInTheDocument();
+    for (const card of cards()) {
+      const s = findSpecies(card.dataset.species ?? '');
+      const names = card.querySelector('.species-card__names');
+      expect(names).toHaveTextContent(`${s?.names.ru} ${s?.names.en}`);
+      expect(names?.querySelector('[lang="ru"]')).toHaveTextContent(s?.names.ru ?? '?');
+      expect(names?.querySelector('[lang="en"]')).toHaveTextContent(s?.names.en ?? '?');
+    }
+    // The first card takes focus in place of the button that disappeared.
+    expect(document.activeElement).toBe(cards()[0]?.querySelector('a'));
+    await expectNoAxeViolations(container);
+
+    // Another biome starts hidden, and so does the same biome on the next visit.
+    go('#/atlas/tajga');
+    await screen.findByRole('heading', { level: 1, name: 'Tajga' });
+    expect(container.querySelector('.species-card__names')).toBeNull();
+    go('#/atlas/tundra/vuk');
+    await screen.findByRole('heading', { level: 1, name: 'Vuk' });
+    go('#/atlas/tundra');
+    await screen.findByRole('heading', { level: 1, name: 'Tundra' });
+    expect(container.querySelector('.species-card__names')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Prikaži prevod' })).toBeInTheDocument();
   });
 
   it('a species page shows everything, and both close and back return to the same place', async () => {
