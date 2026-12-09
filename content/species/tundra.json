@@ -4,6 +4,10 @@
     {
       "id": "mosusno-govece",
       "name": "Mošusno goveče",
+      "names": {
+        "ru": "Овцебык",
+        "en": "Muskox"
+      },
       "scientificName": "Ovibos moschatus",
       "animalClass": "sisar",
       "explanation": "Mošusno goveče živi samo u arktičkoj tundri Kanade i Grenlanda. Ima najduže krzno od svih sisara, a ispod duge dlake raste mekana vuna koja grije osam puta bolje od ovčije. Kad prijeti opasnost od vukova, odrasli stanu u krug oko mladunaca, okrenuti rogovima prema napadaču. Zdepasto tijelo s kratkim nogama i ušima gubi malo toplote.",
@@ -17,6 +21,10 @@
     {
       "id": "norveski-leming",
       "name": "Norveški leming",
+      "names": {
+        "ru": "Норвежский лемминг",
+        "en": "Norway lemming"
+      },
       "scientificName": "Lemmus lemmus",
       "animalClass": "sisar",
       "explanation": "Norveški leming je mali glodar sa tundre i golih planinskih visoravni Skandinavije. Zimu ne provodi u snu, već u tunelima ispod snijega, gdje je toplije i zaštićeno od vjetra, a hrani se mahovinom i travom. Razmnožava se veoma brzo, pa se broj leminga svakih nekoliko godina naglo poveća. Od broja leminga zavise snježne sove, polarne lisice i pomornici.",
@@ -30,6 +38,10 @@
     {
       "id": "ogrlicasti-leming",
       "name": "Ogrličasti leming",
+      "names": {
+        "ru": "Гренландский лемминг",
+        "en": "Northern collared lemming"
+      },
       "scientificName": "Dicrostonyx groenlandicus",
       "animalClass": "sisar",
       "explanation": "Ogrličasti leming živi na arktičkoj tundri Sjeverne Amerike i Grenlanda. Jedini je glodar koji zimi pobijeli, pa se na snijegu teško uočava. Za zimu mu na prednjim nogama izrastu dvije kandže kao male lopate, kojima kopa kroz zaleđeni snijeg. Kao i drugi lemingi, važan je plijen za grabljivce tundre.",
@@ -43,6 +55,10 @@
     {
       "id": "arkticki-zec",
       "name": "Polarni zec",
+      "names": {
+        "ru": "Арктический беляк",
+        "en": "Arctic hare"
+      },
       "scientificName": "Lepus arcticus",
       "animalClass": "sisar",
       "explanation": "Polarni zec živi na tundri krajnjeg sjevera Kanade i Grenlanda, sjevernije od bilo kog drugog zeca. Krzno mu je gusto i bijelo, a uši kraće nego kod zečeva iz toplijih krajeva, pa gubi manje toplote. Snažnim prednjim šapama prokopava snijeg do biljaka. Zimi se okuplja u grupe od više stotina životinja.",
@@ -56,6 +72,10 @@
     {
       "id": "arkticka-tekunica",
       "name": "Arktička tekunica",
+      "names": {
+        "ru": "Американский суслик",
+        "en": "Arctic ground squirrel"
+      },
       "scientificName": "Urocitellus parryii",
       "animalClass": "sisar",
       "explanation": "Arktička tekunica živi na tundri Aljaske, Kanade i istočnog Sibira. Zimski san traje joj sedam do osam mjeseci, a za to vrijeme temperatura tijela padne ispod nule. Nijedan drugi sisar ne ohladi se toliko, a da pritom preživi. Tokom kratkog ljeta mora da se ugoji i napuni jazbinu hranom.",
@@ -69,6 +89,10 @@
     {
       "id": "snjezna-sova",
       "name": "Snježna sova",
+      "names": {
+        "ru": "Белая сова",
+        "en": "Snowy owl"
+      },
       "scientificName": "Bubo scandiacus",
       "animalClass": "ptica",
       "explanation": "Snježna sova gnijezdi se na otvorenoj tundri, na zemlji, jer drveća nema. Bijelo perje je skriva na snijegu, a gusto perje pokriva joj i noge do kandži. Ljeti na krajnjem sjeveru sunce ne zalazi, pa snježna sova lovi i danju, za razliku od većine sova. Glavna hrana su joj lemingi, pa broj mladih zavisi od toga koliko ima leminga.",
@@ -82,6 +106,10 @@
     {
       "id": "snjezna-jarebica",
       "name": "Snježna jarebica",
+      "names": {
+        "ru": "Тундряная куропатка",
+        "en": "Rock ptarmigan"
+      },
       "scientificName": "Lagopus muta",
       "animalClass": "ptica",
       "explanation": "Snježna jarebica mijenja perje: zimi je potpuno bijela, a ljeti smeđe-siva, pa se uvijek stapa sa okolinom. Noge su joj do prstiju obrasle perjem, koje grije i služi kao krplje na snijegu. Po najvećoj hladnoći ukopava se u snijeg, gdje je toplije nego na površini. Pored arktičke tundre, živi i na visokim planinama poput Alpa, gdje su uslovi slični tundri.",
@@ -95,6 +123,10 @@
     {
       "id": "snjezna-strnadica",
       "name": "Snježna strnadica",
+      "names": {
+        "ru": "Пуночка",
+        "en": "Snow bunting"
+      },
       "scientificName": "Plectrophenax nivalis",
       "animalClass": "ptica",
       "explanation": "Snježna strnadica gnijezdi se dalje na sjeveru od gotovo svih drugih ptica pjevačica, na stjenovitoj tundri. Gnijezdo pravi u pukotinama stijena i oblaže ga perjem i dlakom, da jaja ne bi izgubila toplotu. Mužjak je u vrijeme parenja upadljivo crno-bijel. Zimu provodi južnije, u stepama i na morskim obalama.",
@@ -108,6 +140,10 @@
     {
       "id": "strnadica-ostrugasica",
       "name": "Strnadica ostrugašica",
+      "names": {
+        "ru": "Лапландский подорожник",
+        "en": "Lapland longspur"
+      },
       "scientificName": "Calcarius lapponicus",
       "animalClass": "ptica",
       "explanation": "Strnadica ostrugašica je jedna od najbrojnijih ptica arktičke tundre. Ime je dobila po veoma dugoj kandži na zadnjem prstu, koja joj pomaže da hoda po mekom tlu i mahovini. Gnijezdi se na zemlji, u zaklonu busena trave, a mladi se izlegu za kratko arktičko ljeto, kad ima najviše insekata. Zimuje u stepama i poljima umjerenog pojasa.",
@@ -121,6 +157,10 @@
     {
       "id": "snjezna-guska",
       "name": "Snježna guska",
+      "names": {
+        "ru": "Белый гусь",
+        "en": "Snow goose"
+      },
       "scientificName": "Anser caerulescens",
       "animalClass": "ptica",
       "explanation": "Snježna guska gnijezdi se u velikim kolonijama na tundri Kanade, Aljaske i Sibira. Ljeti je na tundri hrane u izobilju, nema mnogo grabljivaca, a dan traje 24 sata, pa mladi brzo rastu. Već sa šest nedjelja mladi lete i cijelo jato kreće hiljadama kilometara na jug. Debeo sloj masti i gusto paperje štite je od hladnoće.",
@@ -134,6 +174,10 @@
     {
       "id": "sjeverni-soko",
       "name": "Sjeverni soko",
+      "names": {
+        "ru": "Кречет",
+        "en": "Gyrfalcon"
+      },
       "scientificName": "Falco rusticolus",
       "animalClass": "ptica",
       "explanation": "Sjeverni soko je najveći soko na svijetu i živi na arktičkoj tundri i stjenovitim obalama krajnjeg sjevera. Perje mu je gušće nego kod drugih sokolova, a pokriva mu i noge. Najčešće lovi snježne jarebice, koje juri nisko iznad tla. Ostaje na sjeveru i zimi, kad većina ptica odleti na jug.",
@@ -147,6 +191,10 @@
     {
       "id": "mali-labud",
       "name": "Mali labud",
+      "names": {
+        "ru": "Малый лебедь",
+        "en": "Tundra swan"
+      },
       "scientificName": "Cygnus columbianus",
       "animalClass": "ptica",
       "explanation": "Mali labud se gnijezdi na močvarnoj tundri, oko bezbrojnih bara koje nastanu kad se ljeti površina tla otopi. Gnijezdo je velika gomila mahovine i trave na uzvišenju. Zbog kratkog ljeta mladi moraju da porastu i nauče da lete za samo oko 40 dana. Zimu provodi na jezerima i obalama umjerenog pojasa.",
@@ -160,6 +208,10 @@
     {
       "id": "sibirski-zdral",
       "name": "Sibirski ždral",
+      "names": {
+        "ru": "Стерх",
+        "en": "Siberian crane"
+      },
       "scientificName": "Leucogeranus leucogeranus",
       "animalClass": "ptica",
       "explanation": "Sibirski ždral gnijezdi se samo na močvarnoj tundri sjeverne Rusije. Dugim kljunom vadi korijenje i izdanke biljaka iz mulja plitkih tundrinih bara. Snježno bijelo perje sa crnim vrhovima krila čini ga jednom od najljepših ptica. Zimuje u Kini, a pošto je ostalo samo nekoliko hiljada ovih ždralova, veoma je ugrožen.",
@@ -173,6 +225,10 @@
     {
       "id": "srebrni-vivak",
       "name": "Srebrni vivak",
+      "names": {
+        "ru": "Тулес",
+        "en": "Grey plover"
+      },
       "scientificName": "Pluvialis squatarola",
       "animalClass": "ptica",
       "explanation": "Srebrni vivak gnijezdi se samo na visokoj arktičkoj tundri, na suvim uzvišenjima sa pogledom na okolinu. U vrijeme gniježđenja je crnih grudi sa srebrnasto-bijelim leđima, što ga skriva među lišajevima i kamenjem. Ljeti jede insekte kojih na tundri ima u izobilju, a zimi leti do morskih obala na svim kontinentima osim Antarktika. Ponekad se na seobi zadrži i na našim obalama.",
@@ -186,6 +242,10 @@
     {
       "id": "dugorepi-pomornik",
       "name": "Dugorepi pomornik",
+      "names": {
+        "ru": "Длиннохвостый поморник",
+        "en": "Long-tailed jaeger"
+      },
       "scientificName": "Stercorarius longicaudus",
       "animalClass": "ptica",
       "explanation": "Dugorepi pomornik gnijezdi se na tundri, a ostatak godine provodi na otvorenom okeanu. Na tundri se hrani uglavnom lemingima, pa u godinama kad leminga nema skoro i ne pravi gnijezdo. Prepoznaje se po dva veoma duga srednja repna pera. Odlično leti i može da lebdi u mjestu dok traži plijen.",
@@ -199,6 +259,10 @@
     {
       "id": "arkticki-vuk",
       "name": "Arktički vuk",
+      "names": {
+        "ru": "Полярный волк",
+        "en": "Arctic wolf"
+      },
       "scientificName": "Canis lupus arctos",
       "animalClass": "sisar",
       "explanation": "Arktički vuk je podvrsta sivog vuka koja živi samo na arktičkoj tundri sjeverne Kanade i Grenlanda. Ima gusto bijelo krzno u dva sloja i kraće uši i njušku od vukova s juga, pa gubi manje toplote. Lovi u čoporu mošusna goveda, sjeverne jelene i arktičke zečeve. Pošto je tlo stalno smrznuto, jazbinu najčešće pravi u pukotinama stijena ili u pećinama.",
@@ -213,6 +277,10 @@
     {
       "id": "arkticki-guseniceni-moljac",
       "name": "Arktički čupavi moljac",
+      "names": {
+        "ru": "Арктическая волнянка",
+        "en": "Arctic woolly bear moth"
+      },
       "scientificName": "Gynaephora groenlandica",
       "animalClass": "beskicmenjak",
       "explanation": "Arktički čupavi moljac živi na tundri Grenlanda i arktičke Kanade. Njegova dlakava gusenica može da raste i do sedam godina, jer se hrani i razvija samo nekoliko nedjelja svakog ljeta. Ostatak godine provodi smrznuta, a njeno tijelo proizvodi materije koje sprečavaju da se ćelije oštete. Tek na kraju se učauri i postaje moljac, koji živi samo nekoliko dana.",
@@ -226,6 +294,10 @@
     {
       "id": "kraljevska-gaga",
       "name": "Kraljevska gaga",
+      "names": {
+        "ru": "Гага-гребенушка",
+        "en": "King eider"
+      },
       "scientificName": "Somateria spectabilis",
       "animalClass": "ptica",
       "explanation": "Kraljevska gaga je morska patka koja se gnijezdi na tundri Arktika, blizu bara i jezera. Ženka gnijezdo oblaže gustim paperjem koje čupa sa svojih grudi, pa jaja ostaju topla i kad je hladno. Šarenom glavom mužjaka i smeđim perjem ženke, koje je skriva na gnijezdu, lako se razlikuju. Kad mladi porastu, gage odlaze na more uz ivicu leda, gdje rone za školjkama i provode zimu.",

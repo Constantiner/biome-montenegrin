@@ -6,7 +6,7 @@ import type {
   SpeciesEntry,
   SpeciesFile,
 } from './types';
-import { ANIMAL_CLASSES, BIOME_GROUPS, BIOME_IDS } from './types';
+import { ANIMAL_CLASSES, BIOME_GROUPS, BIOME_IDS, CORE_RANK, isCore } from './types';
 
 /** Every biome is listed by at least this many species... */
 export const SPECIES_PER_BIOME = 20;
@@ -25,6 +25,7 @@ export function isAllowedLicense(name: string): boolean {
 }
 
 const CYRILLIC = /[Ѐ-ӿ]/;
+const LATIN_LETTER = /[A-Za-z]/;
 
 /**
  * Common ekavian word forms whose ijekavian form differs (reka/rijeka, mleko/mlijeko...).
@@ -185,6 +186,8 @@ export interface ValidationInput {
    * at least one of them. Left at 0 by tests that are not about this rule.
    */
   minMultiBiomeSpecies?: number;
+  /** Fewest core species (rank CORE_RANK or higher) each biome must have; 0 or absent to skip. */
+  minCoreSpecies?: number;
   credits: CreditsFile;
   exceptions: ExceptionsFile;
   photoExists: (speciesId: string) => boolean;
@@ -232,6 +235,7 @@ export function validateContent(input: ValidationInput): string[] {
   const seenIds = new Map<string, string>();
   const seenScientific = new Map<string, string>();
   const singleCounts = new Map<string, number>();
+  const coreCounts = new Map<string, number>();
   const multiCounts = new Map<string, number>();
 
   /** Rules every entry meets, whichever file it is in. */
@@ -260,6 +264,14 @@ export function validateContent(input: ValidationInput): string[] {
         `${where}: scientific name "${s.scientificName}" is not of the form "Genus species"`,
       );
     }
+    // Russian and English names: the only text in another language, so the Cyrillic ban
+    // below does not see them; instead each must be in its own script.
+    if (!isNonEmptyString(s.names?.ru)) errors.push(`${where}: missing Russian name (names.ru)`);
+    else if (!CYRILLIC.test(s.names.ru) || LATIN_LETTER.test(s.names.ru))
+      errors.push(`${where}: Russian name "${s.names.ru}" must be in Cyrillic letters only`);
+    if (!isNonEmptyString(s.names?.en)) errors.push(`${where}: missing English name (names.en)`);
+    else if (CYRILLIC.test(s.names.en))
+      errors.push(`${where}: English name "${s.names.en}" contains Cyrillic`);
     if (isNonEmptyString(s.explanation)) {
       const n = countSentences(s.explanation);
       if (n < 3 || n > 5)
@@ -304,6 +316,8 @@ export function validateContent(input: ValidationInput): string[] {
       continue;
     }
     singleCounts.set(data.biome, (singleCounts.get(data.biome) ?? 0) + data.species.length);
+    const core = data.species.filter(isCore).length;
+    coreCounts.set(data.biome, (coreCounts.get(data.biome) ?? 0) + core);
     for (const s of data.species) checkEntry(file, s);
   }
 
@@ -331,7 +345,10 @@ export function validateContent(input: ValidationInput): string[] {
           errors.push(`${where}: primary biome "${s.primaryBiome}" is not one of its biomes`);
         }
         if (unknown.length === 0) {
-          for (const b of distinct) multiCounts.set(b, (multiCounts.get(b) ?? 0) + 1);
+          for (const b of distinct) {
+            multiCounts.set(b, (multiCounts.get(b) ?? 0) + 1);
+            if (isCore(s)) coreCounts.set(b, (coreCounts.get(b) ?? 0) + 1);
+          }
         }
       }
     }
@@ -346,6 +363,17 @@ export function validateContent(input: ValidationInput): string[] {
     }
     for (const id of BIOME_IDS) {
       if (!multiCounts.get(id)) errors.push(`${id}: no multi-biome species lists this biome`);
+    }
+  }
+
+  const minCore = input.minCoreSpecies ?? 0;
+  if (minCore > 0) {
+    for (const id of BIOME_IDS) {
+      const n = coreCounts.get(id) ?? 0;
+      if (n < minCore)
+        errors.push(
+          `${id}: ${n} core species (rank ${CORE_RANK} or higher); needs at least ${minCore}`,
+        );
     }
   }
 

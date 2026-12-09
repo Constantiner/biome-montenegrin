@@ -45,6 +45,7 @@
     "check": "npm run typecheck && npm run lint && npm run content:check && npm run test",
     "content:check": "tsx scripts/content-check.ts",
     "content:images": "tsx scripts/content-images.ts",
+    "content:names": "tsx scripts/content-names.ts",
     "electron:dev": "node scripts/electron-dev.mjs",
     "electron:build": "npm run build && electron-builder --mac --universal",
     "icons": "tsx scripts/icons.ts"

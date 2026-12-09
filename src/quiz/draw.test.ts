@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { catalog } from '../content/catalog';
 import { isMultiBiome, type BiomeId, type Species } from '../content/types';
 import { seeded } from '../test/random';
-import { drawRound, MULTI_MAX, REVIEW_MAX } from './draw';
+import { drawRound, multiMax, reviewMax } from './draw';
 
 const ALL = catalog.biomes.map((b) => b.id);
 
@@ -50,6 +50,7 @@ function fake(id: string, rank: number, biomes: BiomeId[] = ['stepe']): Species 
   return {
     id,
     name: id,
+    names: { ru: 'вид', en: id },
     scientificName: `Genus ${id}`,
     animalClass: 'sisar',
     biomes,
@@ -95,7 +96,7 @@ describe('drawRound: review share', () => {
       const round = drawRound(pool, ['stepe'], learned, seeded(seed));
       const review = round.filter((s) => learned.has(s.id)).length;
       expect(round).toHaveLength(20);
-      expect(review).toBe(REVIEW_MAX);
+      expect(review).toBe(reviewMax(20));
     }
   });
 
@@ -121,7 +122,32 @@ describe('drawRound: review share', () => {
   it('the real catalog: learned species never take more than the review share', () => {
     const learned = new Set(catalog.species.slice(0, 100).map((s) => s.id));
     const round = drawRound(catalog.species, ALL, learned, seeded(7));
-    expect(round.filter((s) => learned.has(s.id)).length).toBeLessThanOrEqual(REVIEW_MAX);
+    expect(round.filter((s) => learned.has(s.id)).length).toBeLessThanOrEqual(reviewMax(20));
+  });
+});
+
+describe('drawRound: rounds of 10', () => {
+  const pool = Array.from({ length: 60 }, (_, i) => fake(`s${i}`, 5));
+
+  it('the review share is 2 of 10', () => {
+    expect(reviewMax(10)).toBe(2);
+    expect(reviewMax(20)).toBe(5);
+    const learned = new Set(pool.slice(0, 40).map((s) => s.id));
+    for (let seed = 0; seed < 20; seed++) {
+      const round = drawRound(pool, ['stepe'], learned, seeded(seed), 10);
+      expect(round).toHaveLength(10);
+      expect(round.filter((s) => learned.has(s.id))).toHaveLength(2);
+    }
+  });
+
+  it('at most 4 multi-biome questions in a round of 10 from all biomes', () => {
+    expect(multiMax(10)).toBe(4);
+    expect(multiMax(20)).toBe(8);
+    for (let seed = 0; seed < 40; seed++) {
+      const round = drawRound(catalog.species, ALL, new Set(), seeded(seed), 10);
+      expect(round).toHaveLength(10);
+      expect(round.filter(isMultiBiome).length).toBeLessThanOrEqual(4);
+    }
   });
 });
 
@@ -129,7 +155,7 @@ describe('drawRound: mix of question kinds', () => {
   it('at most 8 multi-biome questions in a round from all biomes', () => {
     for (let seed = 0; seed < 40; seed++) {
       const round = drawRound(catalog.species, ALL, new Set(), seeded(seed));
-      expect(round.filter(isMultiBiome).length).toBeLessThanOrEqual(MULTI_MAX);
+      expect(round.filter(isMultiBiome).length).toBeLessThanOrEqual(multiMax(20));
     }
   });
 

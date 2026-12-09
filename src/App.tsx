@@ -4,11 +4,15 @@ import { catalog, findSpecies } from './content/catalog';
 import { livesIn, type BiomeId } from './content/types';
 import { drawRound, type Random } from './quiz/draw';
 import { readProgress, resetProgress, writeProgress } from './quiz/progress';
-import { learnedAfter } from './quiz/learning';
+import { learnedAfter, speciesAtLevel } from './quiz/learning';
+import { meetList } from './quiz/meet';
+import { buildQuestions } from './quiz/reverse';
+import { readSettings, writeSettings, type Settings } from './quiz/settings';
 import { quizReducer, startRound, type QuizAction, type QuizState } from './quiz/reducer';
 import { navigate, useRoute, type Route } from './router';
 import { AtlasScreen } from './screens/AtlasScreen';
 import { BiomeScreen } from './screens/BiomeScreen';
+import { MeetScreen } from './screens/MeetScreen';
 import { CreditsScreen } from './screens/CreditsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { SpeciesScreen } from './screens/SpeciesScreen';
@@ -30,15 +34,21 @@ function useQuiz(random: Random) {
   const [round, setRound] = useState<QuizState | null>(null);
   const [chosenBiomes, setChosenBiomes] = useState<BiomeId[]>(ALL_BIOMES);
   const [learned, setLearned] = useState<ReadonlySet<string>>(() => readProgress());
+  const [settings, setSettingsState] = useState<Settings>(() => readSettings());
+  const setSettings = useCallback((s: Settings) => {
+    writeSettings(s);
+    setSettingsState(s);
+  }, []);
 
-  const start = useCallback(() => {
-    const drawn = drawRound(catalog.species, chosenBiomes, learned, random);
-    setRound(
-      startRound(
-        drawn.map((s) => ({ speciesId: s.id, biomes: s.biomes, primaryBiome: s.primaryBiome })),
-      ),
-    );
-  }, [chosenBiomes, learned, random]);
+  /** Starts a round with the chosen biomes, or with `biomes` when they are being chosen now. */
+  const start = useCallback(
+    (biomes: readonly BiomeId[] = chosenBiomes) => {
+      const pool = speciesAtLevel(catalog.species, settings.level);
+      const drawn = drawRound(pool, biomes, learned, random, settings.roundSize);
+      setRound(startRound(buildQuestions(drawn, pool, random, biomes)));
+    },
+    [chosenBiomes, learned, random, settings],
+  );
 
   /** Applies an action; a first answer in the main stage may make the species learned. */
   const dispatch = useCallback(
@@ -59,6 +69,10 @@ function useQuiz(random: Random) {
   const choose = useCallback((biome: BiomeId) => dispatch({ type: 'choose', biome }), [dispatch]);
   const toggle = useCallback((biome: BiomeId) => dispatch({ type: 'toggle', biome }), [dispatch]);
   const check = useCallback(() => dispatch({ type: 'check' }), [dispatch]);
+  const pick = useCallback(
+    (speciesId: string) => dispatch({ type: 'pick', speciesId }),
+    [dispatch],
+  );
 
   const next = useCallback(() => {
     setRound((r) => (r ? quizReducer(r, { type: 'next' }) : r));
@@ -74,10 +88,13 @@ function useQuiz(random: Random) {
     chosenBiomes,
     setChosenBiomes,
     learned,
+    settings,
+    setSettings,
     start,
     choose,
     toggle,
     check,
+    pick,
     next,
     reset,
   };
@@ -115,6 +132,8 @@ export function App({ random = Math.random }: { random?: Random }) {
           chosen={quiz.chosenBiomes}
           onChosenChange={quiz.setChosenBiomes}
           learned={quiz.learned}
+          settings={quiz.settings}
+          onSettingsChange={quiz.setSettings}
           roundInProgress={!!quiz.round && quiz.round.status !== 'done'}
           onStart={() => {
             quiz.start();
@@ -131,6 +150,7 @@ export function App({ random = Math.random }: { random?: Random }) {
           onChoose={quiz.choose}
           onToggle={quiz.toggle}
           onCheck={quiz.check}
+          onPick={quiz.pick}
           onNext={quiz.next}
         />
       );
@@ -163,6 +183,57 @@ export function App({ random = Math.random }: { random?: Random }) {
         <NotFound />
       );
       break;
+    case 'meet':
+      screen = (
+        <MeetScreen
+          list={meetList(catalog.species, ALL_BIOMES, quiz.chosenBiomes, quiz.settings.level)}
+          position={route.position}
+          routeFor={meetRoute}
+          context={t.meet.title}
+          back={{ href: '#/', label: t.home }}
+          end={
+            <button
+              type="button"
+              className="button button--primary"
+              onClick={() => {
+                quiz.start();
+                navigate({ screen: 'quiz' });
+              }}
+            >
+              {t.meet.startQuiz}
+            </button>
+          }
+        />
+      );
+      break;
+    case 'biome-meet': {
+      const biome = catalog.biomes.find((b) => b.id === route.biomeId);
+      screen = biome ? (
+        <MeetScreen
+          list={meetList(catalog.species, ALL_BIOMES, [biome.id], quiz.settings.level)}
+          position={route.position}
+          routeFor={biomeMeetRoute(biome.id)}
+          context={t.meet.context(biome.name)}
+          back={{ href: `#/atlas/${biome.id}`, label: t.atlas.backToBiome(biome.name) }}
+          end={
+            <button
+              type="button"
+              className="button button--primary"
+              onClick={() => {
+                quiz.setChosenBiomes([biome.id]);
+                quiz.start([biome.id]);
+                navigate({ screen: 'quiz' });
+              }}
+            >
+              {t.meet.startQuiz}
+            </button>
+          }
+        />
+      ) : (
+        <NotFound />
+      );
+      break;
+    }
     case 'sources':
       screen = <SourcesScreen />;
       break;
@@ -179,6 +250,19 @@ export function App({ random = Math.random }: { random?: Random }) {
       {screen}
     </Layout>
   );
+}
+
+const meetRoute = (position: number): Route => ({ screen: 'meet', position });
+
+// One function per biome, so the screen's key handler is not set up again on every render.
+const biomeMeetRoutes = new Map<string, (position: number) => Route>();
+function biomeMeetRoute(biomeId: string): (position: number) => Route {
+  let f = biomeMeetRoutes.get(biomeId);
+  if (!f) {
+    f = (position) => ({ screen: 'biome-meet', biomeId, position });
+    biomeMeetRoutes.set(biomeId, f);
+  }
+  return f;
 }
 
 /** A species page exists under every biome the species lives in. */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import biomesJson from '../../content/biomes.json';
 import type { Biome, BiomeId, CreditsFile, MultiBiomeEntry, SpeciesFile } from './types';
-import { BIOME_IDS } from './types';
+import { BIOME_IDS, isCore } from './types';
 import {
   countSentences,
   findEkavian,
@@ -21,6 +21,7 @@ function speciesFor(biome: BiomeId, count: number): SpeciesFile {
     species: Array.from({ length: count }, (_, i) => ({
       id: `${biome}-${i}`,
       name: `Vrsta ${i}`,
+      names: { ru: 'вид', en: 'species' },
       scientificName: `Genus ${biome.replace(/[^a-z]/g, '')}${'abcdefghijklmnopqrstu'[i]}`,
       animalClass: 'sisar' as const,
       explanation: EXPLANATION,
@@ -42,6 +43,7 @@ function multiEntry(id: string, biomes: BiomeId[], primaryBiome?: BiomeId): Mult
   return {
     id,
     name: `Vrsta ${id}`,
+    names: { ru: 'вид', en: 'species' },
     scientificName: `Multi ${id.replace(/[^a-z]/g, '')}`,
     animalClass: 'sisar',
     biomes,
@@ -216,6 +218,44 @@ describe('validateContent', () => {
     });
   });
 
+  describe('core species per biome', () => {
+    /** Every biome gets `n` species of rank 6 (core); the rest stay at 5. */
+    function withCore(n: number): ValidationInput {
+      const input = validInput();
+      input.minCoreSpecies = 5;
+      for (const f of input.speciesFiles)
+        f.data.species.forEach((s, i) => (s.rank = i < n ? 6 : 5));
+      return input;
+    }
+
+    it('accepts five core species in every biome', () => {
+      expect(validateContent(withCore(5))).toEqual([]);
+    });
+
+    it('rejects a biome with fewer than five, counting multi-biome species in each biome', () => {
+      const input = withCore(5);
+      const tundra = input.speciesFiles[0]?.data.species[0];
+      if (!tundra) throw new Error('no species');
+      tundra.rank = 5;
+      expect(validateContent(input)).toEqual([
+        'tundra: 4 core species (rank 6 or higher); needs at least 5',
+      ]);
+      // A core multi-biome species listing the tundra makes up for it.
+      const fixed = withMulti([multiEntry('vuk', ['tundra', 'tajga'])]);
+      fixed.minCoreSpecies = 5;
+      for (const f of fixed.speciesFiles)
+        f.data.species.forEach(
+          (s, i) => (s.rank = i < (f.data.biome === 'tundra' ? 4 : 5) ? 6 : 5),
+        );
+      expect(validateContent(fixed)).toEqual([]);
+    });
+
+    it('a species becomes core when its rank reaches 6', () => {
+      expect(isCore({ rank: 5 })).toBe(false);
+      expect(isCore({ rank: 6 })).toBe(true);
+    });
+  });
+
   it('accepts fewer than 20 species with a documented reason', () => {
     const input = validInput();
     input.speciesFiles[0] = { file: 'species/tundra.json', data: speciesFor('tundra', 19) };
@@ -253,6 +293,36 @@ describe('validateContent', () => {
     const input = validInput();
     firstSpecies(input).name = 'Ирвас';
     expect(validateContent(input).join('\n')).toMatch(/tundra-0: text contains Cyrillic/);
+  });
+
+  it('accepts Cyrillic in the Russian name only', () => {
+    const input = validInput();
+    firstSpecies(input).names = { ru: 'Северный олень', en: 'Reindeer' };
+    expect(validateContent(input)).toEqual([]);
+  });
+
+  it('rejects a missing Russian or English name', () => {
+    const input = validInput();
+    firstSpecies(input).names = { ru: '', en: 'Reindeer' };
+    const b = input.speciesFiles[1]?.data.species[0];
+    if (!b) throw new Error('no species');
+    b.names = { ru: 'Волк', en: '' };
+    const errors = validateContent(input).join('\n');
+    expect(errors).toMatch(/tundra-0: missing Russian name \(names\.ru\)/);
+    expect(errors).toMatch(/tajga-0: missing English name \(names\.en\)/);
+  });
+
+  it('rejects names in the wrong script', () => {
+    const input = validInput();
+    firstSpecies(input).names = { ru: 'Severny olen', en: 'Reindeer' };
+    const b = input.speciesFiles[1]?.data.species[0];
+    if (!b) throw new Error('no species');
+    b.names = { ru: 'Волк', en: 'Волк' };
+    const errors = validateContent(input).join('\n');
+    expect(errors).toMatch(
+      /tundra-0: Russian name "Severny olen" must be in Cyrillic letters only/,
+    );
+    expect(errors).toMatch(/tajga-0: English name "Волк" contains Cyrillic/);
   });
 
   it('rejects ekavian forms, including in the interface texts', () => {

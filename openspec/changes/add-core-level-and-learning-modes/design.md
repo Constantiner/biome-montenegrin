@@ -80,12 +80,12 @@ The card reuses the species page parts: `Photo`, names, the list of biomes with 
 Each species entry gains:
 
 ```json
-"names": { "ru": "волк", "en": "wolf" }
+"names": { "ru": "Волк", "en": "Wolf" }
 ```
 
 - `checkEntry` in `src/content/validate.ts` requires both, requires at least one Cyrillic letter and no Latin letter in `ru`, and no Cyrillic letter in `en`. The existing "no Cyrillic" rule keeps applying to every other text; `names.ru` is simply not passed to it.
-- Names are lower case except proper nouns, as dictionaries list them (Russian "волк", English "wolf", "Przewalski's horse").
-- Sources: the Russian and English Wikipedia article titles for the scientific name, checked by a script that prints them for review (`scripts/translate-names.ts`); a person reads the list before it is committed.
+- Names are written in sentence case, like the Montenegrin `name` field ("Vuk"): Russian "Волк", English "Wolf", "Eurasian otter". Wikipedia article titles already have this form.
+- Sources: the Russian and English Wikipedia article titles for the scientific name, checked by a script that prints them for review (`scripts/content-names.ts`, run as `npm run content:names`); a person reads the list before it is committed.
 
 `RevealNames` is a button "Prikaži prevod" that, once pressed, is replaced by the two names: `<span lang="ru">` and `<span lang="en">`, with no labels. It keeps its state in `useState` and is rendered with `key={species.id}` (in a question: the question's key), so every new species or question starts hidden without any effect or storage. In a reverse question one button above the grid reveals the names on all four cards.
 

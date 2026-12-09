@@ -19,6 +19,7 @@ function finished(answers: FirstAnswer[]): QuizState {
     index: answers.length - 1,
     status: 'done',
     chosen: [],
+    picked: null,
     outcome: null,
     firstAnswers: answers,
   };

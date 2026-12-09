@@ -30,11 +30,15 @@ Before a round the pupil SHALL choose between two levels: "Osnovno", which asks 
 - **THEN** the start screen says so and suggests the level "Sve", and a round at "Osnovno" can still be played as review
 
 ### Requirement: Reverse questions
-A round SHALL contain some reverse questions: the app names one biome and shows four species, each with photo and name, and the pupil picks the one that lives in that biome. Exactly one of the four SHALL live in the named biome, which SHALL be its primary or only biome. No more than 4 of 20 questions, or 2 of 10, SHALL be reverse questions. The four species SHALL be selectable with the keys 1 to 4.
+A round SHALL contain some reverse questions: the app names one biome and shows four species, each with photo and name, and the pupil picks the one that lives in that biome. Exactly one of the four SHALL live in the named biome, which SHALL be its primary or only biome and one of the biomes chosen for the round. No more than 4 of 20 questions, or 2 of 10, SHALL be reverse questions. The four species SHALL be selectable with the keys 1 to 4.
 
 #### Scenario: Species without a primary biome
 - **WHEN** a species has several biomes and no primary one
 - **THEN** it is never the subject of a reverse question
+
+#### Scenario: Only chosen biomes are named
+- **WHEN** the round is limited to Tundra and Tajga and the tiger, whose primary biome is the tropical rainforest, is drawn
+- **THEN** the tiger is asked about with the biome list, not as a reverse question about the rainforest
 
 #### Scenario: The other three species
 - **WHEN** a reverse question is drawn at the level "Osnovno"

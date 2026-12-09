@@ -4,6 +4,10 @@
     {
       "id": "vidra",
       "name": "Vidra",
+      "names": {
+        "ru": "Выдра",
+        "en": "Eurasian otter"
+      },
       "scientificName": "Lutra lutra",
       "animalClass": "sisar",
       "explanation": "Vidra živi uz čiste rijeke, potoke i jezera Evrope i Azije, pa i u Crnoj Gori, na primjer na Tari, Morači i Skadarskom jezeru. Ima gusto krzno koje ne propušta vodu, prste spojene plovnom kožicom i dug mišićav rep. Kad roni, zatvori uši i nozdrve. Hrani se uglavnom ribom, pa je znak da je voda čista i bogata životom.",
@@ -18,6 +22,10 @@
     {
       "id": "dabar",
       "name": "Evropski dabar",
+      "names": {
+        "ru": "Обыкновенный бобр",
+        "en": "Eurasian beaver"
+      },
       "scientificName": "Castor fiber",
       "animalClass": "sisar",
       "explanation": "Evropski dabar živi u rijekama i jezerima okruženim šumom. Pravi brane od drveća koje obara snažnim zubima, i tako stvara jezera u kojima gradi dom sa ulazom ispod vode. Ima širok pljosnat rep i plovnu kožicu na zadnjim nogama. Prednji zubi mu stalno rastu, pa se ne istroše od glodanja drveta.",
@@ -31,6 +39,10 @@
     {
       "id": "nilski-konj",
       "name": "Nilski konj",
+      "names": {
+        "ru": "Бегемот",
+        "en": "Hippopotamus"
+      },
       "scientificName": "Hippopotamus amphibius",
       "animalClass": "sisar",
       "explanation": "Nilski konj živi u rijekama i jezerima Afrike i danju je gotovo cijeli dan u vodi. Oči, uši i nozdrve su mu na vrhu glave, pa vidi, čuje i diše dok je ostatak tijela pod vodom. Koža mu luči crvenkastu tečnost koja je štiti od sunca. Noću izlazi iz vode i pase travu na obali.",
@@ -44,6 +56,10 @@
     {
       "id": "kljunar",
       "name": "Kljunar",
+      "names": {
+        "ru": "Утконос",
+        "en": "Platypus"
+      },
       "scientificName": "Ornithorhynchus anatinus",
       "animalClass": "sisar",
       "explanation": "Kljunar je australijski sisar koji polaže jaja i živi u rijekama i potocima. Ima kljun nalik pačjem, koji osjeća električne signale mišića plijena, pa lovi i zatvorenih očiju. Prsti su mu spojeni plovnom kožicom, a krzno ne propušta vodu. Mužjaci imaju otrovnu bodlju na zadnjim nogama.",
@@ -57,6 +73,10 @@
     {
       "id": "amazonski-delfin",
       "name": "Amazonski delfin",
+      "names": {
+        "ru": "Амазонский дельфин",
+        "en": "Amazon river dolphin"
+      },
       "scientificName": "Inia geoffrensis",
       "animalClass": "sisar",
       "explanation": "Amazonski delfin živi u rijekama Amazonije i Orinoka, a u kišnom periodu pliva i kroz poplavljene šume. Za razliku od morskih delfina, može da okreće glavu, pa lakše pliva između potopljenih stabala. U mutnoj vodi ne vidi dobro, nego plijen pronalazi ultrazvukom. Odrasli mužjaci su ružičasti.",
@@ -70,6 +90,10 @@
     {
       "id": "kudravi-pelikan",
       "name": "Kudravi (dalmatinski) pelikan",
+      "names": {
+        "ru": "Кудрявый пеликан",
+        "en": "Dalmatian pelican"
+      },
       "scientificName": "Pelecanus crispus",
       "animalClass": "ptica",
       "explanation": "Kudravi pelikan je najveći pelikan i jedna od najvećih ptica koje lete. Gnijezdi se na jezerima i močvarama, a u Crnoj Gori na Skadarskom jezeru, gdje je simbol Nacionalnog parka. Ribu lovi kesom ispod kljuna, kojom zahvati vodu i ribu, pa vodu iscijedi. Ime je dobio po kovrdžavom perju na glavi.",
@@ -83,6 +107,10 @@
     {
       "id": "mali-vranac",
       "name": "Mali vranac",
+      "names": {
+        "ru": "Малый баклан",
+        "en": "Pygmy cormorant"
+      },
       "scientificName": "Microcarbo pygmaeus",
       "animalClass": "ptica",
       "explanation": "Mali vranac je mala crna ptica koja živi na jezerima, močvarama i rijekama jugoistočne Evrope, pa i na Skadarskom jezeru. Odlično roni i lovi ribu pod vodom. Perje mu se pokvasi, pa lakše roni, a poslije ronjenja suši krila raširena na suncu. Gnijezdi se u kolonijama na drveću i u trsci.",
@@ -96,6 +124,10 @@
     {
       "id": "vodomar",
       "name": "Vodomar",
+      "names": {
+        "ru": "Обыкновенный зимородок",
+        "en": "Common kingfisher"
+      },
       "scientificName": "Alcedo atthis",
       "animalClass": "ptica",
       "explanation": "Vodomar je mala ptica jarko plavog i narandžastog perja koja živi uz čiste rijeke i jezera, pa i u Crnoj Gori. Sjedi na grani iznad vode, a kad spazi ribu, zaroni pravo u vodu. Oči mu pod vodom štiti providan kapak. Gnijezdo pravi na kraju dugog hodnika koji iskopa u strmoj zemljanoj obali.",
@@ -109,6 +141,10 @@
     {
       "id": "vodenkos",
       "name": "Vodenkos",
+      "names": {
+        "ru": "Оляпка",
+        "en": "White-throated dipper"
+      },
       "scientificName": "Cinclus cinclus",
       "animalClass": "ptica",
       "explanation": "Vodenkos je jedina ptica pjevačica koja roni i hoda po dnu brzih planinskih potoka, a ima ga i u Crnoj Gori. Hvata larve insekata ispod kamenja na dnu, a da ga struja ne odnese, okreće krila i noge protiv struje. Ima gusto perje premazano uljem, koje ne propušta vodu. Nozdrve mu se pod vodom zatvaraju.",
@@ -122,6 +158,10 @@
     {
       "id": "nilski-krokodil",
       "name": "Nilski krokodil",
+      "names": {
+        "ru": "Нильский крокодил",
+        "en": "Nile crocodile"
+      },
       "scientificName": "Crocodylus niloticus",
       "animalClass": "gmizavac",
       "explanation": "Nilski krokodil živi u rijekama, jezerima i močvarama Afrike. Oči i nozdrve su mu na vrhu glave, pa vreba plijen gotovo potpuno potopljen. Kad zaroni, posebni kapci zaštite oči, a zalistak u grlu zatvori put vodi. Ženka nosi mladunce u ustima do vode, a mladi se jedni drugima javljaju još iz jajeta.",
@@ -135,6 +175,10 @@
     {
       "id": "barska-kornjaca",
       "name": "Barska kornjača",
+      "names": {
+        "ru": "Болотная черепаха",
+        "en": "European pond turtle"
+      },
       "scientificName": "Emys orbicularis",
       "animalClass": "gmizavac",
       "explanation": "Barska kornjača živi u barama, močvarama, jezerima i sporim rijekama Evrope, pa i u Crnoj Gori, na primjer na Skadarskom jezeru. Ima pljosnat oklop i prste sa plovnom kožicom, pa dobro pliva. Hrani se insektima, puževima, žabama i ribom. Jaja polaže na obali, a zimu provodi zakopana u mulj na dnu.",
@@ -149,6 +193,10 @@
     {
       "id": "ribarica",
       "name": "Ribarica",
+      "names": {
+        "ru": "Водяной уж",
+        "en": "Dice snake"
+      },
       "scientificName": "Natrix tessellata",
       "animalClass": "gmizavac",
       "explanation": "Ribarica je neotrovna zmija koja živi uz rijeke i jezera, pa i u Crnoj Gori. Odlično pliva i roni, a pod vodom može da ostane i više od pola sata. Hrani se gotovo samo ribom, koju lovi na dnu ili među kamenjem. Kad je uznemire, ispušta neprijatan miris i pravi se mrtva.",
@@ -162,6 +210,10 @@
     {
       "id": "covjecja-ribica",
       "name": "Čovječja ribica",
+      "names": {
+        "ru": "Европейский протей",
+        "en": "Olm"
+      },
       "scientificName": "Proteus anguinus",
       "animalClass": "vodozemac",
       "explanation": "Čovječja ribica je slijepi vodozemac koji živi samo u podzemnim vodama dinarskog krša, od Slovenije do Hercegovine. Pošto u pećinama nema svjetla, oči su joj zakržljale, a koža nema boju. Plijen pronalazi čulima mirisa, dodira i električnih signala. Može da preživi i deset godina bez hrane, a doživi i više od sto godina.",
@@ -175,6 +227,10 @@
     {
       "id": "aksolotl",
       "name": "Aksolotl",
+      "names": {
+        "ru": "Аксолотль",
+        "en": "Axolotl"
+      },
       "scientificName": "Ambystoma mexicanum",
       "animalClass": "vodozemac",
       "explanation": "Aksolotl je daždevnjak koji živi samo u jezerima i kanalima kod Meksiko Sitija. Cijeli život ostaje u obliku larve, sa spoljašnjim škrgama nalik perju, i nikad ne izlazi iz vode. Može da obnovi izgubljene noge, rep, pa i dijelove srca i mozga. U prirodi je skoro izumro zbog zagađenja i isušivanja jezera.",
@@ -189,6 +245,10 @@
     {
       "id": "mladica",
       "name": "Mladica",
+      "names": {
+        "ru": "Дунайский лосось",
+        "en": "Huchen"
+      },
       "scientificName": "Hucho hucho",
       "animalClass": "riba",
       "explanation": "Mladica je najveća riba iz porodice pastrmki i živi samo u rijekama sliva Dunava, a u Crnoj Gori u Tari, Limu i Ćehotini. Može da naraste i preko metar, a lovi druge ribe. Treba joj hladna, brza i čista voda bogata kiseonikom, sa šljunkovitim dnom na kom se mrijesti. Zbog brana i zagađenja postala je rijetka i zaštićena.",
@@ -202,6 +262,10 @@
     {
       "id": "glavatica",
       "name": "Glavatica",
+      "names": {
+        "ru": "Мраморная форель",
+        "en": "Marble trout"
+      },
       "scientificName": "Salmo marmoratus",
       "animalClass": "riba",
       "explanation": "Glavatica je velika pastrmka sa mramornim šarama koja živi u rijekama jadranskog sliva, a u Crnoj Gori u Morači, Zeti i drugim rijekama sliva Skadarskog jezera. Treba joj hladna i čista voda bogata kiseonikom. Odrasle glavatice love druge ribe. Ugrožena je zbog izgradnje brana i miješanja sa unesenim pastrmkama.",
@@ -215,6 +279,10 @@
     {
       "id": "pirana",
       "name": "Crvenotrba pirana",
+      "names": {
+        "ru": "Обыкновенная пиранья",
+        "en": "Red-bellied piranha"
+      },
       "scientificName": "Pygocentrus nattereri",
       "animalClass": "riba",
       "explanation": "Crvenotrba pirana živi u rijekama i jezerima Južne Amerike, posebno u Amazoniji. Ima veoma oštre trouglaste zube, koji se uklapaju kao makaze. Živi u jatima, koja je štite od grabljivaca. Hrani se ribom, insektima i strvinom, a opasnost za ljude je mnogo manja nego što se priča.",
@@ -229,6 +297,10 @@
     {
       "id": "arapaima",
       "name": "Arapaima",
+      "names": {
+        "ru": "Арапаима",
+        "en": "Arapaima"
+      },
       "scientificName": "Arapaima gigas",
       "animalClass": "riba",
       "explanation": "Arapaima je jedna od najvećih slatkovodnih riba na svijetu i živi u rijekama i poplavljenim šumama Amazonije. U vodi koja je siromašna kiseonikom, izranja i diše vazduh pomoću posebnog organa sličnog plućima. Zato mora da izroni svakih nekoliko minuta. Krljušti su joj toliko tvrde da je štite i od zuba pirana.",
@@ -242,6 +314,10 @@
     {
       "id": "potocni-rak",
       "name": "Potočni rak",
+      "names": {
+        "ru": "Каменный рак",
+        "en": "Stone crayfish"
+      },
       "scientificName": "Austropotamobius torrentium",
       "animalClass": "beskicmenjak",
       "explanation": "Potočni rak živi u čistim, hladnim i brzim planinskim potocima srednje i jugoistočne Evrope. Danju se skriva ispod kamenja, a noću izlazi i jede sve što nađe na dnu. Ima tvrd oklop koji povremeno odbacuje da bi mogao da raste. Osjetljiv je na zagađenje, pa je znak čiste vode.",
@@ -255,6 +331,10 @@
     {
       "id": "carski-vilin-konjic",
       "name": "Veliki car (vilin konjic)",
+      "names": {
+        "ru": "Дозорщик-император",
+        "en": "Emperor dragonfly"
+      },
       "scientificName": "Anax imperator",
       "animalClass": "beskicmenjak",
       "explanation": "Veliki car je jedan od najvećih vilin konjica Evrope i živi oko bara i jezera, pa i u Crnoj Gori. Najveći dio života provodi kao larva u vodi, gdje lovi punoglavce i sitne ribe hvatajući ih izbačenom donjom usnom. Odrasli vilin konjic odlično leti i lovi druge insekte u letu. Velike oči omogućavaju mu da vidi skoro na sve strane.",

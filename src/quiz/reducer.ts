@@ -1,21 +1,42 @@
 import type { BiomeId } from '../content/types';
 import { judge, type Outcome } from './judge';
 
-export interface Question {
+/** "In which biome does it live?": one species, the biomes to choose from. */
+export interface BiomeQuestion {
+  kind?: 'biome';
   speciesId: string;
   /** Every biome of the species; more than one makes it a multi-biome question. */
   biomes: BiomeId[];
   primaryBiome: BiomeId | null;
 }
 
-export function isMultiQuestion(q: Pick<Question, 'biomes'>): boolean {
-  return q.biomes.length > 1;
+/** Reverse question, "Which of these lives in this biome?": one biome, four species. */
+export interface SpeciesQuestion {
+  kind: 'species';
+  /** The species that lives in the biome: the right answer, and the one that can be learned. */
+  speciesId: string;
+  /** Its primary or only biome. */
+  biome: BiomeId;
+  /** Four species ids in the order shown, the right one among them. */
+  options: string[];
+}
+
+export type Question = BiomeQuestion | SpeciesQuestion;
+
+export function isSpeciesQuestion(q: Question): q is SpeciesQuestion {
+  return q.kind === 'species';
+}
+
+export function isMultiQuestion(q: Question): boolean {
+  return !isSpeciesQuestion(q) && q.biomes.length > 1;
 }
 
 export interface FirstAnswer {
   speciesId: string;
   /** The biome chosen (single-biome question) or the biomes ticked (multi-biome question). */
   chosen: BiomeId[];
+  /** The species picked in a reverse question. */
+  picked?: string;
   outcome: Outcome;
 }
 
@@ -23,6 +44,7 @@ export interface FirstAnswer {
  * One round as a state machine:
  *   single-biome question: asking --choose--> answered
  *   multi-biome question:  asking --toggle*--> asking --check--> answered
+ *   reverse question:      asking --pick--> answered
  *   answered --next--> the next question ... (20 questions)
  * then, if any first answer was not exact: those species once each ("repeat" stage), then done.
  * Answers are final; repeats do not change the score.
@@ -35,6 +57,8 @@ export interface QuizState {
   status: 'asking' | 'answered' | 'done';
   /** The biomes ticked so far (multi-biome) or the biome chosen once answered (single-biome). */
   chosen: BiomeId[];
+  /** The species picked in a reverse question, once answered. */
+  picked: string | null;
   /** The outcome of the current question, once answered. */
   outcome: Outcome | null;
   /** First-attempt answers of the main stage, in order. */
@@ -45,6 +69,7 @@ export type QuizAction =
   | { type: 'choose'; biome: BiomeId }
   | { type: 'toggle'; biome: BiomeId }
   | { type: 'check' }
+  | { type: 'pick'; speciesId: string }
   | { type: 'next' };
 
 export function startRound(questions: Question[]): QuizState {
@@ -55,6 +80,7 @@ export function startRound(questions: Question[]): QuizState {
     index: 0,
     status: questions.length === 0 ? 'done' : 'asking',
     chosen: [],
+    picked: null,
     outcome: null,
     firstAnswers: [],
   };
@@ -66,42 +92,63 @@ export function currentQuestion(state: QuizState): Question | undefined {
   return list[state.index];
 }
 
-function answer(state: QuizState, q: Question, chosen: BiomeId[]): QuizState {
-  const outcome = judge(q, chosen);
+function record(state: QuizState, answer: FirstAnswer, picked: string | null): QuizState {
   return {
     ...state,
     status: 'answered',
-    chosen,
-    outcome,
-    firstAnswers:
-      state.stage === 'main'
-        ? [...state.firstAnswers, { speciesId: q.speciesId, chosen, outcome }]
-        : state.firstAnswers,
+    chosen: answer.chosen,
+    picked,
+    outcome: answer.outcome,
+    firstAnswers: state.stage === 'main' ? [...state.firstAnswers, answer] : state.firstAnswers,
   };
+}
+
+function answer(state: QuizState, q: BiomeQuestion, chosen: BiomeId[]): QuizState {
+  return record(state, { speciesId: q.speciesId, chosen, outcome: judge(q, chosen) }, null);
+}
+
+/** A repeat shows a reverse question's four species in a new order: each moves one place. */
+function forRepeat(q: Question): Question {
+  return isSpeciesQuestion(q)
+    ? { ...q, options: [...q.options.slice(1), ...q.options.slice(0, 1)] }
+    : q;
 }
 
 export function quizReducer(state: QuizState, action: QuizAction): QuizState {
   const q = currentQuestion(state);
   switch (action.type) {
     case 'choose': {
-      if (state.status !== 'asking' || !q || isMultiQuestion(q)) return state;
+      if (state.status !== 'asking' || !q || isSpeciesQuestion(q) || isMultiQuestion(q))
+        return state;
       return answer(state, q, [action.biome]);
     }
+    case 'pick': {
+      if (state.status !== 'asking' || !q || !isSpeciesQuestion(q)) return state;
+      if (!q.options.includes(action.speciesId)) return state;
+      const outcome = action.speciesId === q.speciesId ? 'exact' : 'wrong';
+      return record(
+        state,
+        { speciesId: q.speciesId, chosen: [], picked: action.speciesId, outcome },
+        action.speciesId,
+      );
+    }
     case 'toggle': {
-      if (state.status !== 'asking' || !q || !isMultiQuestion(q)) return state;
+      if (state.status !== 'asking' || !q || isSpeciesQuestion(q) || !isMultiQuestion(q))
+        return state;
       const chosen = state.chosen.includes(action.biome)
         ? state.chosen.filter((b) => b !== action.biome)
         : [...state.chosen, action.biome];
       return { ...state, chosen };
     }
     case 'check': {
-      if (state.status !== 'asking' || !q || !isMultiQuestion(q)) return state;
+      if (state.status !== 'asking' || !q || isSpeciesQuestion(q) || !isMultiQuestion(q))
+        return state;
       if (state.chosen.length === 0) return state;
       return answer(state, q, state.chosen);
     }
     case 'next': {
       if (state.status !== 'answered') return state;
-      const fresh = { status: 'asking' as const, chosen: [], outcome: null };
+      const fresh = { status: 'asking' as const, chosen: [], picked: null, outcome: null };
       const list = state.stage === 'main' ? state.questions : state.repeats;
       const nextIndex = state.index + 1;
       if (nextIndex < list.length) return { ...state, ...fresh, index: nextIndex };
@@ -109,10 +156,10 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
         const again = new Set(
           state.firstAnswers.filter((a) => a.outcome !== 'exact').map((a) => a.speciesId),
         );
-        const repeats = state.questions.filter((x) => again.has(x.speciesId));
+        const repeats = state.questions.filter((x) => again.has(x.speciesId)).map(forRepeat);
         if (repeats.length > 0) return { ...state, ...fresh, stage: 'repeat', repeats, index: 0 };
       }
-      return { ...state, status: 'done', chosen: [], outcome: null };
+      return { ...state, status: 'done', chosen: [], picked: null, outcome: null };
     }
   }
 }

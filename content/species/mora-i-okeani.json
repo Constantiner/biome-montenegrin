@@ -4,6 +4,10 @@
     {
       "id": "uljesura",
       "name": "Ulješura",
+      "names": {
+        "ru": "Кашалот",
+        "en": "Sperm whale"
+      },
       "scientificName": "Physeter macrocephalus",
       "animalClass": "sisar",
       "explanation": "Ulješura je najveći kit zubati i živi u dubokim vodama otvorenog okeana. Roni i više od 2000 metara duboko i ostaje pod vodom i sat vremena, a tamo lovi džinovske lignje. U mraku dubina plijen pronalazi pomoću zvučnih talasa i njihovog odjeka. Ima najveći mozak od svih životinja.",
@@ -17,6 +21,10 @@
     {
       "id": "dobri-dupin",
       "name": "Dobri dupin",
+      "names": {
+        "ru": "Афалина",
+        "en": "Bottlenose dolphin"
+      },
       "scientificName": "Tursiops truncatus",
       "animalClass": "sisar",
       "explanation": "Dobri dupin živi u toplim i umjerenim morima cijelog svijeta, pa i u Jadranu, uz crnogorsku obalu. Glatko i vretenasto tijelo omogućava mu da brzo pliva. Plijen pronalazi ultrazvukom: ispušta zvuke i sluša njihov odjek. Diše plućima, pa izranja da udahne vazduh kroz otvor na vrhu glave.",
@@ -30,6 +38,10 @@
     {
       "id": "morska-vidra",
       "name": "Morska vidra",
+      "names": {
+        "ru": "Калан",
+        "en": "Sea otter"
+      },
       "scientificName": "Enhydra lutris",
       "animalClass": "sisar",
       "explanation": "Morska vidra živi u priobalnim morima sjevernog Pacifika, u šumama morskih algi. Za razliku od drugih morskih sisara, nema sloj masti, nego najgušće krzno od svih životinja, koje zadržava vazduh. Pluta na leđima i na grudima razbija školjke i ježeve kamenom. Hraneći se morskim ježevima, čuva šume algi, koje bi ježevi inače pojeli.",
@@ -43,6 +55,10 @@
     {
       "id": "sredozemna-medvjedica",
       "name": "Sredozemna medvjedica",
+      "names": {
+        "ru": "Средиземноморский тюлень-монах",
+        "en": "Mediterranean monk seal"
+      },
       "scientificName": "Monachus monachus",
       "animalClass": "sisar",
       "explanation": "Sredozemna medvjedica je jedna od najugroženijih foka na svijetu. Živi u Sredozemnom moru, a nekada je živjela i uz crnogorsku obalu, gdje se danas viđa samo ponekad. Mlade rađa u morskim pećinama sa skrivenim ulazom, jer je ljudi uznemiravaju na plažama. Hrani se ribom i hobotnicama.",
@@ -56,6 +72,10 @@
     {
       "id": "albatros",
       "name": "Albatros lutalica",
+      "names": {
+        "ru": "Странствующий альбатрос",
+        "en": "Wandering albatross"
+      },
       "scientificName": "Diomedea exulans",
       "animalClass": "ptica",
       "explanation": "Albatros lutalica ima najveći raspon krila od svih ptica, i do tri i po metra. Cijeli život provodi nad otvorenim okeanom oko Antarktika, a na kopno dolazi samo da se gnijezdi. Satima jedri na vjetru, gotovo bez mahanja krilima, i preleti i hiljadu kilometara dnevno. Može da pije morsku vodu, jer kroz posebne žlijezde iznad očiju izbacuje višak soli.",
@@ -69,6 +89,10 @@
     {
       "id": "glavata-zelva",
       "name": "Glavata želva",
+      "names": {
+        "ru": "Логгерхед",
+        "en": "Loggerhead sea turtle"
+      },
       "scientificName": "Caretta caretta",
       "animalClass": "gmizavac",
       "explanation": "Glavata želva je najčešća morska kornjača Sredozemlja i viđa se i u crnogorskom moru. Noge su joj se pretvorile u peraja, pa odlično pliva i preplovi hiljade kilometara. Snažnim vilicama razbija školjke i rakove. Ženke se vraćaju na plaže na kojima su se izlegle da tamo polože jaja u pijesak.",
@@ -82,6 +106,10 @@
     {
       "id": "velika-bijela-ajkula",
       "name": "Velika bijela ajkula",
+      "names": {
+        "ru": "Белая акула",
+        "en": "Great white shark"
+      },
       "scientificName": "Carcharodon carcharias",
       "animalClass": "riba",
       "explanation": "Velika bijela ajkula je najveća riba grabljivica i živi u umjerenim i toplim morima, a nekada je živjela i u Jadranu. Ima nekoliko redova oštrih zuba, koji se stalno obnavljaju. Krv ima topliju od okolne vode, pa brzo pliva i u hladnijim morima. Osjeća i slaba električna polja koja stvaraju mišići plijena.",
@@ -95,6 +123,10 @@
     {
       "id": "kitopsina",
       "name": "Kitopsina (kit-ajkula)",
+      "names": {
+        "ru": "Китовая акула",
+        "en": "Whale shark"
+      },
       "scientificName": "Rhincodon typus",
       "animalClass": "riba",
       "explanation": "Kitopsina je najveća riba na svijetu, duga i do 18 metara. Živi u toplim tropskim morima. Iako je ajkula, potpuno je bezopasna: hrani se planktonom i sitnom ribom, koje procjeđuje kroz škrge. Svaka kitopsina ima jedinstvene bijele mrlje, po kojima je naučnici prepoznaju.",
@@ -108,6 +140,10 @@
     {
       "id": "tuna",
       "name": "Atlantska tuna",
+      "names": {
+        "ru": "Обыкновенный тунец",
+        "en": "Atlantic bluefin tuna"
+      },
       "scientificName": "Thunnus thynnus",
       "animalClass": "riba",
       "explanation": "Atlantska tuna je velika i brza riba otvorenog mora, a živi i u Jadranu i Sredozemlju. Vretenasto tijelo i srpasti rep omogućavaju joj da pliva brzinom i do 70 kilometara na sat. Za razliku od većine riba, održava tijelo toplijim od vode. Svake godine prelazi hiljade kilometara između hranilišta u Atlantiku i mrijestilišta u Sredozemlju.",
@@ -122,6 +158,10 @@
     {
       "id": "bucanj",
       "name": "Veliki bucanj (mjesečeva riba)",
+      "names": {
+        "ru": "Рыба-луна",
+        "en": "Ocean sunfish"
+      },
       "scientificName": "Mola mola",
       "animalClass": "riba",
       "explanation": "Veliki bucanj ili mjesečeva riba je najteža koštana riba na svijetu, teška i preko dvije tone. Živi u otvorenim okeanima i morima, a ponekad se vidi i u crnogorskom moru. Hrani se uglavnom meduzama. Na površini se često odmara ležeći na boku, a vjeruje se da se tako grije na suncu poslije ronjenja u hladne dubine.",
@@ -135,6 +175,10 @@
     {
       "id": "morski-konjic",
       "name": "Dugonosi morski konjic",
+      "names": {
+        "ru": "Длиннорылый морской конёк",
+        "en": "Long-snouted seahorse"
+      },
       "scientificName": "Hippocampus guttulatus",
       "animalClass": "riba",
       "explanation": "Dugonosi morski konjic živi u livadama morske trave i među algama Sredozemlja, pa i u crnogorskom moru. Repom se hvata za travu da ga struja ne odnese, a boja ga skriva među biljkama. Kod morskih konjica mužjak nosi jaja u kesi na trbuhu i rađa mlade. Pliva uspravno i sporo, pomoću malog leđnog peraja.",
@@ -148,6 +192,10 @@
     {
       "id": "klovn-riba",
       "name": "Klovn riba",
+      "names": {
+        "ru": "Рыба-клоун",
+        "en": "Clownfish"
+      },
       "scientificName": "Amphiprion ocellaris",
       "animalClass": "riba",
       "explanation": "Klovn riba živi na koralnim grebenima Indijskog i Tihog okeana, u simbiozi sa morskim sasama. Žarne ćelije sase su otrovne za druge ribe, ali klovn ribu štiti sluz na koži. Sasa je štiti od grabljivaca, a ona zauzvrat čisti sasu i tjera ribe koje je jedu. Sve klovn ribe izlegu se kao mužjaci, a najveća u grupi postaje ženka.",
@@ -161,6 +209,10 @@
     {
       "id": "papagaj-riba",
       "name": "Papagaj riba",
+      "names": {
+        "ru": "Радужная рыба-попугай",
+        "en": "Rainbow parrotfish"
+      },
       "scientificName": "Scarus guacamaia",
       "animalClass": "riba",
       "explanation": "Papagaj riba živi na koralnim grebenima toplih mora. Zubi su joj srasli u kljun nalik papagajevom, kojim struže alge sa korala. Usput samelje i komadiće korala, koje izbacuje kao sitan bijeli pijesak, pa pravi plaže. Noću neke papagaj ribe oko sebe naprave omotač od sluzi, koji ih štiti od parazita.",
@@ -174,6 +226,10 @@
     {
       "id": "hobotnica",
       "name": "Hobotnica",
+      "names": {
+        "ru": "Обыкновенный осьминог",
+        "en": "Common octopus"
+      },
       "scientificName": "Octopus vulgaris",
       "animalClass": "beskicmenjak",
       "explanation": "Obična hobotnica živi na kamenitom dnu toplih i umjerenih mora, pa i u Jadranu. Može da promijeni boju i izgled kože za tren oka i stopi se sa dnom. Ima osam krakova sa pijavkama i veoma razvijen mozak, pa rješava zagonetke i otvara tegle. Kad prijeti opasnost, ispusti oblak crnila i pobjegne.",
@@ -188,6 +244,10 @@
     {
       "id": "koral-jelenji-rog",
       "name": "Koral jelenji rog",
+      "names": {
+        "ru": "Оленерогий коралл",
+        "en": "Staghorn coral"
+      },
       "scientificName": "Acropora cervicornis",
       "animalClass": "beskicmenjak",
       "explanation": "Koral jelenji rog je životinja: kolonija sitnih polipa koji grade krečnjački skelet razgranat kao jelenji rogovi. Živi u toplim i plitkim morima Kariba, gdje gradi koralne grebene. U njegovim ćelijama žive sitne alge koje mu fotosintezom daju hranu, pa mu treba čista i bistra voda. Kad se more previše zagrije, koral izbaci alge, pobijeli i može da ugine.",
@@ -201,6 +261,10 @@
     {
       "id": "morska-zvijezda",
       "name": "Crvena morska zvijezda",
+      "names": {
+        "ru": "Красная морская звезда",
+        "en": "Red sea star"
+      },
       "scientificName": "Echinaster sepositus",
       "animalClass": "beskicmenjak",
       "explanation": "Crvena morska zvijezda živi na kamenitom dnu Sredozemlja, pa i u crnogorskom moru. Kao i svi bodljokošci, kreće se pomoću stotina sitnih nožica sa pijavkama, koje pokreće voda u posebnim kanalima tijela. Ako izgubi krak, izraste joj novi. Hrani se sunđerima i sitnim organizmima sa dna.",
@@ -214,6 +278,10 @@
     {
       "id": "periska",
       "name": "Plemenita periska",
+      "names": {
+        "ru": "Благородная пинна",
+        "en": "Noble pen shell"
+      },
       "scientificName": "Pinna nobilis",
       "animalClass": "beskicmenjak",
       "explanation": "Plemenita periska je najveća školjka Sredozemlja, duga i preko jednog metra, a živi i u crnogorskom moru. Uspravno je zabodena u pijesak livada morske trave, a za dno se drži jakim nitima. Hrani se procjeđujući vodu, pa pročišćava more. Posljednjih godina zaraza je uništila većinu periski, pa je strogo zaštićena.",

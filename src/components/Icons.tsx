@@ -42,3 +42,15 @@ export function AlmostIcon() {
     </svg>
   );
 }
+
+/** A star: the core species of a biome are all learned. */
+export function StarIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path
+        d="M10 2.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.6l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

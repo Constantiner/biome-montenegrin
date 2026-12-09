@@ -15,6 +15,15 @@ describe('parseRoute', () => {
     ['#/nesto', { screen: 'not-found' }],
     ['#/atlas/stepe/sajga/x', { screen: 'not-found' }],
     ['#/atlas/<script>', { screen: 'not-found' }],
+    ['#/upoznaj/3', { screen: 'meet', position: 3 }],
+    ['#/atlas/stepe/upoznaj/12', { screen: 'biome-meet', biomeId: 'stepe', position: 12 }],
+    ['#/upoznaj', { screen: 'not-found' }],
+    ['#/upoznaj/0', { screen: 'not-found' }],
+    ['#/upoznaj/01', { screen: 'not-found' }],
+    ['#/upoznaj/x', { screen: 'not-found' }],
+    ['#/upoznaj/3/4', { screen: 'not-found' }],
+    ['#/atlas/stepe/sajga/3', { screen: 'not-found' }],
+    ['#/atlas/stepe/upoznaj/0', { screen: 'not-found' }],
   ])('%s', (hash, route) => {
     expect(parseRoute(hash)).toEqual(route);
   });
@@ -29,6 +38,8 @@ describe('parseRoute', () => {
       { screen: 'species', biomeId: 'tundra', speciesId: 'sjeverni-jelen' },
       { screen: 'sources' },
       { screen: 'credits' },
+      { screen: 'meet', position: 7 },
+      { screen: 'biome-meet', biomeId: 'stepe', position: 2 },
     ];
     for (const r of routes) expect(parseRoute(routeToHash(r))).toEqual(r);
   });

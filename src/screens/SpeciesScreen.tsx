@@ -2,6 +2,7 @@ import { catalog, findSpecies, getBiome } from '../content/catalog';
 import { Credit } from '../components/Credit';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { Photo } from '../components/Photo';
+import { RevealNames } from '../components/RevealNames';
 import { isMultiBiome, livesIn } from '../content/types';
 import { t } from '../texts';
 
@@ -21,6 +22,7 @@ export function SpeciesScreen({ biomeId, speciesId }: { biomeId: string; species
       <p className="species__scientific">
         <i lang="la">{species.scientificName}</i>
       </p>
+      <RevealNames key={`names-${species.id}`} names={species.names} />
       <dl className="species__facts">
         <div>
           <dt>{several ? t.atlas.biomes : t.atlas.biome}</dt>

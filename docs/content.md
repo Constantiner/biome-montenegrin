@@ -23,6 +23,7 @@ A single-biome species is an entry in the file of its biome, for example `conten
 {
   "id": "snjezna-jarebica",
   "name": "Snježna jarebica",
+  "names": { "ru": "Тундряная куропатка", "en": "Rock ptarmigan" },
   "scientificName": "Lagopus muta",
   "animalClass": "ptica",
   "explanation": "Snježna jarebica mijenja perje: zimi je potpuno bijela, a ljeti smeđe-siva, pa se uvijek stapa sa okolinom. Noge su joj do prstiju obrasle perjem, koje grije i služi kao krplje na snijegu. Po najvećoj hladnoći ukopava se u snijeg, gdje je toplije nego na površini.",
@@ -39,6 +40,7 @@ A single-biome species is an entry in the file of its biome, for example `conten
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`             | Lowercase letters, digits and hyphens, made from the Montenegrin name (it appears in the address, for example `#/atlas/tundra/snjezna-jarebica`); unique across the catalog; the photo file has the same name                                                                      |
 | `name`           | The established Montenegrin/Serbian name, ijekavian, Latin script                                                                                                                                                                                                                  |
+| `names`          | The common name in Russian (`ru`, Cyrillic letters only) and English (`en`, no Cyrillic), in sentence case like `name`. Shown only when the pupil presses "Prikaži prevod". Suggested by `npm run content:names` and read by a person before use                                   |
 | `scientificName` | Latin name of the species, of the form `Genus species` (a subspecies may add a third word); must not repeat in another biome                                                                                                                                                       |
 | `animalClass`    | `sisar` (mammal), `ptica` (bird), `gmizavac` (reptile), `vodozemac` (amphibian), `riba` (fish) or `beskicmenjak` (invertebrate)                                                                                                                                                    |
 | `explanation`    | 3 to 5 sentences for a 14-year-old. Names at least one adaptation (body or behaviour) and links it to the conditions of the biome. If the species also lives in another biome, says so. No abbreviations with a full stop (npr., tj.), because sentences are counted by full stops |
@@ -52,6 +54,7 @@ A multi-biome species is an entry in `content/multi-biome-species.json`. It has 
 {
   "id": "vuk",
   "name": "Vuk",
+  "names": { "ru": "Волк", "en": "Wolf" },
   "scientificName": "Canis lupus",
   "animalClass": "sisar",
   "biomes": ["tundra", "tajga", "listopadne-sume"],
@@ -73,6 +76,10 @@ A multi-biome species is an entry in `content/multi-biome-species.json`. It has 
 | `explanation`  | As for every species, and it also says what lets the animal live in several biomes (a varied diet, migration, thick fur…)                                                                            |
 
 In the quiz a multi-biome species is answered with checkboxes. It counts as learned when the pupil ticks its primary biome and no wrong biome; with no primary biome, only the exact set counts. The rules are in `openspec/specs/biome-quiz/spec.md`.
+
+## Russian and English names
+
+`names` is the one place where the content is not Montenegrin: the pupils include foreigners who know an animal by its Russian or English name. Only species names are translated, and only into these two languages. `npm run content:names` prints, for every species, the Russian and English Wikipedia article titles for its scientific name (or the Wikidata label, marked "?", when there is no article). It writes nothing. Use the suggestion when it is the name a pupil would know; prefer the everyday name to a formal one ("Косуля", not "Европейская косуля") as long as it still means this animal, and check that it matches the Montenegrin name. The content check rejects a missing name, a Russian name with Latin letters, and an English name with Cyrillic letters.
 
 ## Rank
 

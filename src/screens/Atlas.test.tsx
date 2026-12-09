@@ -140,6 +140,27 @@ describe('atlas', () => {
     await expectNoAxeViolations(container);
   });
 
+  it('the species page hides the Russian and English name until "Prikaži prevod" is pressed', async () => {
+    window.location.hash = '#/atlas/tundra/vuk';
+    const { container } = render(<App />);
+    await screen.findByRole('heading', { level: 1, name: 'Vuk' });
+    expect(screen.queryByText('Волк')).not.toBeInTheDocument();
+    expect(screen.queryByText('Wolf')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    expect(screen.getByText('Волк')).toHaveAttribute('lang', 'ru');
+    expect(screen.getByText('Wolf')).toHaveAttribute('lang', 'en');
+    expect(container.querySelector('.translated-names')).toHaveTextContent(/^Волк Wolf$/);
+    await expectNoAxeViolations(container);
+
+    // The next species starts hidden.
+    go('#/atlas/tundra/arkticka-lisica');
+    await screen.findByRole('heading', { level: 1, name: /Polarna/ });
+    expect(screen.queryByText('Волк')).not.toBeInTheDocument();
+    expect(container.querySelector('.translated-names')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Prikaži prevod' })).toBeInTheDocument();
+  });
+
   it('marks species living in Montenegro', async () => {
     const local = catalog.species.find((s) => s.inMontenegro);
     window.location.hash = `#/atlas/${local ? homeBiome(local) : ''}/${local?.id}`;

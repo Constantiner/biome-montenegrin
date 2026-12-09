@@ -4,6 +4,10 @@
     {
       "id": "divokoza",
       "name": "Divokoza",
+      "names": {
+        "ru": "Серна",
+        "en": "Chamois"
+      },
       "scientificName": "Rupicapra rupicapra",
       "animalClass": "sisar",
       "explanation": "Divokoza živi na visokim planinama Evrope, iznad granice šume i na strmim stijenama, a u Crnoj Gori je ima na Durmitoru, Prokletijama, Komovima i drugim planinama. Kopita imaju tvrd rub i mekan, gumast centar, pa se čvrsto drže na stijeni i ledu. Za zimu joj izraste gusto, tamno krzno. Zimi se spušta u gornji pojas šume, gdje lakše nalazi hranu, a ljeti se vraća na visoke pašnjake i stijene.",
@@ -17,6 +21,10 @@
     {
       "id": "kozorog",
       "name": "Alpski kozorog",
+      "names": {
+        "ru": "Альпийский козерог",
+        "en": "Alpine ibex"
+      },
       "scientificName": "Capra ibex",
       "animalClass": "sisar",
       "explanation": "Alpski kozorog živi na Alpima, na strmim stijenama i pašnjacima iznad granice šume, na visini i do 3500 metara. Penje se i po gotovo okomitim liticama, zahvaljujući kopitima sa oštrim rubom i mekim centrom. Mužjaci imaju ogromne savijene rogove, kojima se bore za ženke. Krajem 19. vijeka skoro je istrijebljen, a danas ga ponovo ima na cijelim Alpima.",
@@ -30,6 +38,10 @@
     {
       "id": "alpski-mrmot",
       "name": "Alpski mrmot",
+      "names": {
+        "ru": "Альпийский сурок",
+        "en": "Alpine marmot"
+      },
       "scientificName": "Marmota marmota",
       "animalClass": "sisar",
       "explanation": "Alpski mrmot živi na alpskim livadama Alpa, Karpata i Tatri, iznad granice šume. Zimski san traje mu i šest mjeseci, u dubokoj jazbini koju porodica zatvori senom i zemljom. Za to vrijeme srce mu kuca samo nekoliko puta u minuti, a tijelo se ohladi na nekoliko stepeni. Kad primijeti orla ili lisicu, glasno zazviždi i upozori ostale.",
@@ -43,6 +55,10 @@
     {
       "id": "snjezni-leopard",
       "name": "Snježni leopard",
+      "names": {
+        "ru": "Снежный барс",
+        "en": "Snow leopard"
+      },
       "scientificName": "Panthera uncia",
       "animalClass": "sisar",
       "explanation": "Snježni leopard živi na visokim planinama srednje Azije, od Himalaja do Altaja, na visini do 5500 metara. Ima gusto krzno, krupne šape obrasle dlakom koje služe kao krplje, i veoma dug rep kojim se pokriva kad spava. Kratko i zaobljeno njuškalo i velika nosna šupljina zagrijavaju hladan i razrijeđen vazduh. Lovi divlje koze i ovce na strmim stijenama, skačući i po 15 metara daleko.",
@@ -56,6 +72,10 @@
     {
       "id": "americka-pika",
       "name": "Američka pika",
+      "names": {
+        "ru": "Американская пищуха",
+        "en": "American pika"
+      },
       "scientificName": "Ochotona princeps",
       "animalClass": "sisar",
       "explanation": "Američka pika živi visoko u planinama zapadne Sjeverne Amerike, na siparima iznad gornje granice šume. To je mali srodnik zeca, okruglih ušiju, koji se skriva u šupljinama između kamenja. Zimski san ne spava, pa ljeti kosi travu i cvijeće i suši ih u malim plastovima za zimu. Slabo podnosi toplotu, pa zbog zagrijavanja klime nestaje sa nižih planinskih padina.",
@@ -70,6 +90,10 @@
     {
       "id": "vikunja",
       "name": "Vikunja",
+      "names": {
+        "ru": "Викунья",
+        "en": "Vicuña"
+      },
       "scientificName": "Vicugna vicugna",
       "animalClass": "sisar",
       "explanation": "Vikunja živi u puni, na visoravnima Anda, na visini od 3500 do 5000 metara. Ima najfiniju vunu od svih životinja, koja je odlično štiti od hladnih noći. Krv joj ima posebne crvene krvne ćelije koje lakše vezuju kiseonik iz razrijeđenog vazduha. Donji sjekutići stalno rastu, kao kod glodara, pa može da pase tvrdu travu.",
@@ -83,6 +107,10 @@
     {
       "id": "planinska-viskaca",
       "name": "Južna planinska viskača",
+      "names": {
+        "ru": "Горная вискаша",
+        "en": "Southern viscacha"
+      },
       "scientificName": "Lagidium viscacia",
       "animalClass": "sisar",
       "explanation": "Južna planinska viskača živi na stjenovitim padinama Anda, iznad granice šume. Liči na zeca sa dugim repom, a srodnik je činčile. Gusto i mekano krzno štiti je od hladnoće. Danju se sunča na stijenama, a kad prijeti opasnost, sakrije se u pukotine.",
@@ -96,6 +124,10 @@
     {
       "id": "baral",
       "name": "Baral (plava ovca)",
+      "names": {
+        "ru": "Голубой баран",
+        "en": "Bharal"
+      },
       "scientificName": "Pseudois nayaur",
       "animalClass": "sisar",
       "explanation": "Baral ili plava ovca živi na Himalajima i visoravni Tibeta, na otvorenim padinama iznad granice šume. Sivo-plavo krzno skriva je među stijenama, pa se ne miče kad prijeti opasnost i ostaje neprimijećen. Odlično se penje po strmim stijenama. Glavni je plijen snježnog leoparda.",
@@ -110,6 +142,10 @@
     {
       "id": "ciru",
       "name": "Tibetanska antilopa (čiru)",
+      "names": {
+        "ru": "Тибетская антилопа",
+        "en": "Tibetan antelope"
+      },
       "scientificName": "Pantholops hodgsonii",
       "animalClass": "sisar",
       "explanation": "Tibetanska antilopa ili čiru živi na visoravni Tibeta, na visini od 3700 do 5500 metara. Ima izuzetno gustu i finu vunu, toliko toplu da preživljava temperature od minus 40 stepeni. Zbog te vune je masovno ubijana, pa je postala ugrožena, ali se zahvaljujući zaštiti njen broj povećao. Ženke svake godine prelaze stotine kilometara do mjesta gdje rađaju mlade.",
@@ -123,6 +159,10 @@
     {
       "id": "gelada",
       "name": "Gelada",
+      "names": {
+        "ru": "Гелада",
+        "en": "Gelada"
+      },
       "scientificName": "Theropithecus gelada",
       "animalClass": "sisar",
       "explanation": "Gelada je majmun koji živi samo na visoravnima Etiopije, na visini od 1800 do 4400 metara. Jedini je primat koji se hrani gotovo samo travom, koju čupa prstima. Sjedi dok pase, pa je crvena koža na grudima vidljiva drugim geladama. Noću spava na strmim liticama, gdje grabljivci ne mogu da priđu.",
@@ -136,6 +176,10 @@
     {
       "id": "andski-kondor",
       "name": "Andski kondor",
+      "names": {
+        "ru": "Андский кондор",
+        "en": "Andean condor"
+      },
       "scientificName": "Vultur gryphus",
       "animalClass": "ptica",
       "explanation": "Andski kondor je jedna od najvećih ptica koje lete, a raspon krila mu je preko tri metra. Živi na Andima, gdje gnijezdo pravi na nepristupačnim liticama. Rijetko maše krilima: satima jedri na toplim strujama vazduha i vjetrovima koji se dižu uz planinske padine. Hrani se strvinama, pa čisti prirodu od leševa.",
@@ -149,6 +193,10 @@
     {
       "id": "bradan",
       "name": "Bradan (kostoberina)",
+      "names": {
+        "ru": "Бородач",
+        "en": "Bearded vulture"
+      },
       "scientificName": "Gypaetus barbatus",
       "animalClass": "ptica",
       "explanation": "Bradan ili kostoberina je veliki sup visokih planina južne Evrope, Afrike i Azije. Jedina je ptica koja se hrani gotovo samo kostima: velike kosti baca sa visine na stijene da se razbiju, a onda jede komadiće i koštanu srž. Želudačna kiselina mu rastvara kosti. Gnijezdi se u pećinama na nepristupačnim liticama, a nekada je živio i na planinama Crne Gore.",
@@ -162,6 +210,10 @@
     {
       "id": "zutokljuna-galica",
       "name": "Žutokljuna galica",
+      "names": {
+        "ru": "Альпийская галка",
+        "en": "Alpine chough"
+      },
       "scientificName": "Pyrrhocorax graculus",
       "animalClass": "ptica",
       "explanation": "Žutokljuna galica je crna ptica sa žutim kljunom koja živi na visokim planinama Evrope i Azije, pa i na Durmitoru i Prokletijama. Odlično leti i igra se u snažnim vjetrovima oko vrhova i litica. Gnijezdi se u pukotinama i pećinama na liticama. Na Himalajima se penje i na visinu od 8000 metara, više od gotovo svih drugih ptica.",
@@ -175,6 +227,10 @@
     {
       "id": "puzgavac",
       "name": "Puzgavac",
+      "names": {
+        "ru": "Стенолаз",
+        "en": "Wallcreeper"
+      },
       "scientificName": "Tichodroma muraria",
       "animalClass": "ptica",
       "explanation": "Puzgavac je mala siva ptica sa jarko crvenim krilima, koja živi na stijenama visokih planina, pa i u Crnoj Gori. Penje se uz okomite litice kao leptir, otvarajući i zatvarajući crvena krila. Dugim, tankim i povijenim kljunom vadi insekte i pauke iz pukotina stijena. Zimi se spušta niže, pa se ponekad viđa i na stijenama kanjona.",
@@ -188,6 +244,10 @@
     {
       "id": "planinski-popic",
       "name": "Planinski popić",
+      "names": {
+        "ru": "Альпийская завирушка",
+        "en": "Alpine accentor"
+      },
       "scientificName": "Prunella collaris",
       "animalClass": "ptica",
       "explanation": "Planinski popić je ptica visokih planina Evrope i Azije, iznad granice šume, a u Crnoj Gori je ima na Durmitoru i Prokletijama. Gnijezdi se u pukotinama stijena i među kamenjem na visokoplaninskim pašnjacima. Ljeti jede insekte, a zimi sjemenke. Kad padne snijeg, spušta se niže, pa i do planinskih sela.",
@@ -201,6 +261,10 @@
     {
       "id": "planinski-vrabac",
       "name": "Planinski vrabac",
+      "names": {
+        "ru": "Снежный вьюрок",
+        "en": "White-winged snowfinch"
+      },
       "scientificName": "Montifringilla nivalis",
       "animalClass": "ptica",
       "explanation": "Planinski vrabac ili snježna zeba živi na najvišim planinama Evrope i Azije, iznad granice šume, a u Crnoj Gori na Durmitoru i Prokletijama. Ostaje na visinama i zimi, kad se okuplja u jata blizu planinskih koliba i skijališta. Gnijezdi se u pukotinama stijena. Bijele mrlje na krilima vide se kad leti.",
@@ -214,6 +278,10 @@
     {
       "id": "kea",
       "name": "Kea",
+      "names": {
+        "ru": "Кеа",
+        "en": "Kea"
+      },
       "scientificName": "Nestor notabilis",
       "animalClass": "ptica",
       "explanation": "Kea je jedini planinski papagaj na svijetu i živi na Južnim Alpima Novog Zelanda, iznad granice šume. Ima gusto maslinasto-zeleno perje koje ga štiti od snijega i hladnoće. Izuzetno je pametna i radoznala, pa rješava zagonetke i umije da otvori rančeve i ukrade hranu planinarima. Hrani se korijenjem, bobicama, insektima i nektarom.",
@@ -227,6 +295,10 @@
     {
       "id": "sargan",
       "name": "Šargan (planinska šarka)",
+      "names": {
+        "ru": "Гадюка Орсини",
+        "en": "Meadow viper"
+      },
       "scientificName": "Vipera ursinii",
       "animalClass": "gmizavac",
       "explanation": "Šargan ili planinska šarka je mala otrovna zmija sa visokoplaninskih pašnjaka i rudina. U Crnoj Gori je ima na Durmitoru, Sinjajevini, Bjelasici i drugim planinama, iznad granice šume. Hrani se uglavnom skakavcima i drugim insektima. Kratko planinsko ljeto koristi za sunčanje i lov, a dugu zimu provodi u skloništima ispod kamenja.",
@@ -240,6 +312,10 @@
     {
       "id": "crni-dazdevnjak",
       "name": "Crni (alpski) daždevnjak",
+      "names": {
+        "ru": "Альпийская саламандра",
+        "en": "Alpine salamander"
+      },
       "scientificName": "Salamandra atra",
       "animalClass": "vodozemac",
       "explanation": "Crni daždevnjak živi na visokim planinama, iznad granice šume ili u njenom gornjem pojasu, na Alpima i Dinaridima, pa i u Crnoj Gori. Za razliku od šarenog daždevnjaka, ne treba mu voda: ženka rađa potpuno razvijene mlade, a ne larve. Na planini nema stalnih bara i potoka, pa je to važna prilagođenost. Trudnoća traje dvije do četiri godine, najduže od svih kičmenjaka.",
@@ -253,6 +329,10 @@
     {
       "id": "apolon",
       "name": "Apolon",
+      "names": {
+        "ru": "Аполлон",
+        "en": "Apollo"
+      },
       "scientificName": "Parnassius apollo",
       "animalClass": "beskicmenjak",
       "explanation": "Apolon je veliki bijeli leptir sa crvenim krugovima na krilima, koji živi na planinskim livadama i stijenama Evrope i Azije, pa i u Crnoj Gori. Tijelo mu je dlakavo i tamno, pa se lako zagrijava na suncu planine. Gusenica se hrani žednjakom, biljkom koja raste na kamenitim mjestima. Zaštićen je, jer je postao rijedak.",

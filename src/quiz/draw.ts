@@ -2,12 +2,18 @@ import type { BiomeId, Species } from '../content/types';
 import { isMultiBiome } from '../content/types';
 
 export const ROUND_SIZE = 20;
-/** At most this many learned species come back in a round, as review. */
-export const REVIEW_MAX = 5;
 /** One review slot per this many learned species, so a pupil who knows few is not drilled on them. */
 export const LEARNED_PER_REVIEW_SLOT = 4;
-/** At most this many multi-biome questions in a round, while single-biome species can fill the rest. */
-export const MULTI_MAX = 8;
+
+/** At most this many learned species come back in a round, as review: 5 of 20, 2 of 10. */
+export function reviewMax(size: number): number {
+  return Math.floor(size / 4);
+}
+
+/** At most this many multi-biome questions in a round, while single-biome species can fill the rest: 8 of 20, 4 of 10. */
+export function multiMax(size: number): number {
+  return Math.floor(size * 0.4);
+}
 
 /** A function returning numbers in [0, 1), like Math.random; injected so tests are repeatable. */
 export type Random = () => number;
@@ -42,11 +48,11 @@ export function weightedOrder(species: readonly Species[], random: Random): Spec
 
 /**
  * Draws a round from the species that live in at least one chosen biome:
- *  1. learned species are drawn for up to REVIEW_MAX review slots (one per
+ *  1. learned species are drawn for up to reviewMax(size) review slots (one per
  *     LEARNED_PER_REVIEW_SLOT learned species), unlearned species for the rest;
  *     whichever group runs short is topped up from the other;
  *  2. within each group, higher ranks are drawn more often;
- *  3. no more than MULTI_MAX multi-biome species, unless single-biome species run out.
+ *  3. no more than multiMax(size) multi-biome species, unless single-biome species run out.
  * The round is shuffled at the end. A pool smaller than `size` gives a shorter round.
  */
 export function drawRound(
@@ -66,7 +72,8 @@ export function drawRound(
     pool.filter((s) => learned.has(s.id)),
     random,
   );
-  const reviewSlots = Math.min(REVIEW_MAX, Math.floor(known.length / LEARNED_PER_REVIEW_SLOT));
+  const reviewSlots = Math.min(reviewMax(size), Math.floor(known.length / LEARNED_PER_REVIEW_SLOT));
+  const multiCap = multiMax(size);
 
   // In order of preference: the review share, then unlearned species, then more learned ones.
   const preference = [...known.slice(0, reviewSlots), ...fresh, ...known.slice(reviewSlots)];
@@ -76,7 +83,7 @@ export function drawRound(
   for (const s of preference) {
     if (round.length === size) break;
     if (isMultiBiome(s)) {
-      if (multi === MULTI_MAX) {
+      if (multi === multiCap) {
         overCap.push(s);
         continue;
       }

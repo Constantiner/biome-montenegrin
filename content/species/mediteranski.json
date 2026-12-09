@@ -4,6 +4,10 @@
     {
       "id": "hermanova-kornjaca",
       "name": "Šumska (Hermanova) kornjača",
+      "names": {
+        "ru": "Балканская черепаха",
+        "en": "Hermann's tortoise"
+      },
       "scientificName": "Testudo hermanni",
       "animalClass": "gmizavac",
       "explanation": "Šumska ili Hermanova kornjača, uprkos imenu, živi u suvoj sredozemnoj makiji i garigi, na šumskim čistinama i livadama južne Evrope, pa i na Crnogorskom primorju. Najaktivnija je u proljeće, a za najveće ljetne vrućine i suše zavuče se pod žbun ili u tlo. Zimi spava ukopana u zemlju. Oklop je štiti od grabljivaca, a hrani se travama, cvijećem i plodovima.",
@@ -17,6 +21,10 @@
     {
       "id": "kameleon",
       "name": "Obični kameleon",
+      "names": {
+        "ru": "Обыкновенный хамелеон",
+        "en": "Common chameleon"
+      },
       "scientificName": "Chamaeleo chamaeleon",
       "animalClass": "gmizavac",
       "explanation": "Obični kameleon je jedini kameleon Evrope i živi u sredozemnim žbunjacima južne Španije, Kipra, Krita i sjeverne Afrike. Mijenja boju prema temperaturi i raspoloženju, a oči pokreće nezavisno jedno od drugog, pa istovremeno gleda na dvije strane. Plijen hvata jezikom dužim od tijela. Prsti su mu srasli u dvije grupe, kao kliješta, pa čvrsto hvata grančice žbunja.",
@@ -30,6 +38,10 @@
     {
       "id": "biserni-guster",
       "name": "Biserni gušter",
+      "names": {
+        "ru": "Глазчатая ящерица",
+        "en": "Ocellated lizard"
+      },
       "scientificName": "Timon lepidus",
       "animalClass": "gmizavac",
       "explanation": "Biserni gušter je najveći gušter Evrope i živi u suvim i sunčanim sredozemnim žbunjacima Španije, Portugala i južne Francuske. Ime je dobio po plavim pjegama na bokovima, nalik biserima. Mnogo vremena provodi sunčajući se na kamenju, a skriva se u jazbinama i pukotinama. Hrani se krupnim insektima, a ponekad i malim gušterima i ptičjim jajima.",
@@ -43,6 +55,10 @@
     {
       "id": "leopardov-smuk",
       "name": "Leopardov smuk",
+      "names": {
+        "ru": "Леопардовый полоз",
+        "en": "Leopard snake"
+      },
       "scientificName": "Zamenis situla",
       "animalClass": "gmizavac",
       "explanation": "Leopardov smuk je jedna od najljepših zmija Evrope, sa crvenim mrljama obrubljenim crnom bojom. Živi u kamenitoj sredozemnoj makiji i garigi, starim kamenim zidovima i maslinjacima, pa i na Crnogorskom primorju. Neotrovan je i plijen guši obavijajući ga tijelom. Aktivan je ujutru i uveče, a za ljetnih vrućina krije se u pukotinama kamenja.",
@@ -56,6 +72,10 @@
     {
       "id": "turski-gekon",
       "name": "Turski gekon",
+      "names": {
+        "ru": "Турецкий геккон",
+        "en": "Mediterranean house gecko"
+      },
       "scientificName": "Hemidactylus turcicus",
       "animalClass": "gmizavac",
       "explanation": "Turski gekon je mali noćni gušter sa Sredozemlja, čest i na Crnogorskom primorju. Na prstima ima pločice sa sitnim dlačicama, pa se lako penje uz zidove pa i po plafonu. Danju se skriva u pukotinama stijena i zidova, a noću lovi insekte, često oko svjetiljki. Ako ga grabljivac zgrabi za rep, odbaci ga, a rep mu ponovo izraste.",
@@ -69,6 +89,10 @@
     {
       "id": "krski-guster",
       "name": "Krški gušter",
+      "names": {
+        "ru": "Далматинская ящерица",
+        "en": "Dalmatian wall lizard"
+      },
       "scientificName": "Podarcis melisellensis",
       "animalClass": "gmizavac",
       "explanation": "Krški gušter živi samo na istočnoj obali Jadrana, od Italije do Albanije, pa i na Crnogorskom primorju. Najčešći je na kamenitim i sunčanim mjestima u makiji i garigi, na suvozidima i ostrvima. Temperaturu tijela održava sunčanjem i sklanjanjem u hlad. Brzo trči i na kamenu se teško uočava.",
@@ -82,6 +106,10 @@
     {
       "id": "geometrijska-kornjaca",
       "name": "Geometrijska kornjača",
+      "names": {
+        "ru": "Геометрическая черепаха",
+        "en": "Geometric tortoise"
+      },
       "scientificName": "Psammobates geometricus",
       "animalClass": "gmizavac",
       "explanation": "Geometrijska kornjača živi samo u jugozapadnoj Južnoj Africi, u žbunjacima sredozemnog tipa sličnim fynbosu. Oklop joj je ukrašen žutim zvjezdastim šarama, po kojima je dobila ime. Šare je skrivaju među osušenim travama i žbunjem. Jedna je od najugroženijih kornjača na svijetu, jer je njeno stanište pretvoreno u njive i vinograde.",
@@ -96,6 +124,10 @@
     {
       "id": "rogati-guster",
       "name": "Kalifornijski rogati gušter",
+      "names": {
+        "ru": "Калифорнийская рогатая ящерица",
+        "en": "San Diego horned lizard"
+      },
       "scientificName": "Phrynosoma blainvillii",
       "animalClass": "gmizavac",
       "explanation": "Kalifornijski rogati gušter živi u šaparalu i suvim žbunjacima Kalifornije. Pljosnato tijelo prekriveno bodljama i šiljati rogovi na glavi štite ga od grabljivaca. Hrani se gotovo samo mravima. Kad je u velikoj opasnosti, može da iz očiju ispali mlaz krvi, koji tjera kojote i lisice.",
@@ -109,6 +141,10 @@
     {
       "id": "iberijski-ris",
       "name": "Iberijski ris",
+      "names": {
+        "ru": "Пиренейская рысь",
+        "en": "Iberian lynx"
+      },
       "scientificName": "Lynx pardinus",
       "animalClass": "sisar",
       "explanation": "Iberijski ris živi samo u Španiji i Portugalu, u sredozemnim žbunjacima i šumama hrasta crnike. Gusta makija pruža mu zaklon, a otvorene čistine mjesto za lov. Hrani se gotovo samo divljim kunićima. Kad su kunići pomrli od bolesti, ris je postao najugroženija mačka na svijetu, ali se zahvaljujući zaštiti njegov broj povećao.",
@@ -122,6 +158,10 @@
     {
       "id": "magot",
       "name": "Magot (berberski majmun)",
+      "names": {
+        "ru": "Магот",
+        "en": "Barbary macaque"
+      },
       "scientificName": "Macaca sylvanus",
       "animalClass": "sisar",
       "explanation": "Magot ili berberski makaki je jedini majmun koji živi u divljini u Evropi, na Gibraltaru, a inače u planinskim šumama hrasta i kedra u Maroku i Alžiru. To su šume sredozemnog tipa, sa blagim kišovitim zimama i suvim ljetima. Zimi mu izraste gusto krzno, jer u planinama Atlasa pada snijeg. Hrani se lišćem, plodovima, žirom i insektima.",
@@ -135,6 +175,10 @@
     {
       "id": "kvoka",
       "name": "Kvoka (kratkorepi valabi)",
+      "names": {
+        "ru": "Квокка",
+        "en": "Quokka"
+      },
       "scientificName": "Setonix brachyurus",
       "animalClass": "sisar",
       "explanation": "Kvoka ili kratkorepi valabi je mali tobolčar iz jugozapadne Australije, iz sredozemnih žbunjaka kvongana. Danas živi uglavnom na ostrvu Rotnest, gdje nema lisica i mačaka. Ljeti, kad nema kiše, može dugo da izdrži bez vode, jer vodu dobija iz biljaka. Zbog izraza lica zovu je najsrećnijom životinjom na svijetu.",
@@ -148,6 +192,10 @@
     {
       "id": "degu",
       "name": "Degu",
+      "names": {
+        "ru": "Дегу",
+        "en": "Degu"
+      },
       "scientificName": "Octodon degus",
       "animalClass": "sisar",
       "explanation": "Degu je mali glodar iz matorala, sredozemnih žbunjaka centralnog Čilea. Aktivan je danju, a za najveće vrućine sklanja se u jazbine. Živi u grupama koje zajedno kopaju složene sisteme hodnika. Hrani se travom, korom i sjemenkama, a hranu skuplja i čuva za suvo ljeto.",
@@ -161,6 +209,10 @@
     {
       "id": "numbat",
       "name": "Numbat (torbarski mravojed)",
+      "names": {
+        "ru": "Сумчатый муравьед",
+        "en": "Numbat"
+      },
       "scientificName": "Myrmecobius fasciatus",
       "animalClass": "sisar",
       "explanation": "Numbat ili torbarski mravojed je tobolčar iz eukaliptusovih šuma jugozapadne Australije, sa sredozemnom klimom. Hrani se gotovo samo termitima, koje lovi dugim i ljepljivim jezikom, i pojede ih i 20 hiljada dnevno. Aktivan je danju, kad su i termiti aktivni, a noću spava u šupljim oborenim stablima. Šare na leđima skrivaju ga u šarenoj sjenci šume.",
@@ -174,6 +226,10 @@
     {
       "id": "crnoglava-grmusa",
       "name": "Sredozemna crnoglava grmuša",
+      "names": {
+        "ru": "Средиземноморская славка",
+        "en": "Sardinian warbler"
+      },
       "scientificName": "Curruca melanocephala",
       "animalClass": "ptica",
       "explanation": "Sredozemna crnoglava grmuša je mala ptica pjevačica tipična za gustu makiju, a česta je i na Crnogorskom primorju. Mužjak ima crnu glavu i crveni prsten oko oka. Kreće se skriveno kroz gusto zimzeleno žbunje, gdje traži insekte i bobice. Na Sredozemlju ostaje i preko zime, jer su zime blage.",
@@ -187,6 +243,10 @@
     {
       "id": "kalifornijska-prepelica",
       "name": "Kalifornijska prepelica",
+      "names": {
+        "ru": "Калифорнийский хохлатый перепел",
+        "en": "California quail"
+      },
       "scientificName": "Callipepla californica",
       "animalClass": "ptica",
       "explanation": "Kalifornijska prepelica živi u šaparalu i drugim žbunjacima Kalifornije. Prepoznaje se po perjanici na glavi u obliku kapi, koja se klati dok hoda. Dok se jato hrani na tlu, jedna ptica stražari sa vrha žbuna. Može dugo bez pijenja vode, jer je dobija iz sočnih biljaka i insekata.",
@@ -200,6 +260,10 @@
     {
       "id": "crvena-jarebica",
       "name": "Crvena jarebica",
+      "names": {
+        "ru": "Красная куропатка",
+        "en": "Red-legged partridge"
+      },
       "scientificName": "Alectoris rufa",
       "animalClass": "ptica",
       "explanation": "Crvena jarebica živi u suvim sredozemnim žbunjacima, vinogradima i maslinjacima Španije, Portugala i južne Francuske. Ima crveni kljun i noge i bijelo grlo sa crnim rubom. Hrani se sjemenkama i biljem na tlu, a od opasnosti najčešće bježi trčeći. Dobro podnosi vruća i suva ljeta.",
@@ -213,6 +277,10 @@
     {
       "id": "spanski-orao",
       "name": "Španski orao krstaš",
+      "names": {
+        "ru": "Испанский могильник",
+        "en": "Spanish imperial eagle"
+      },
       "scientificName": "Aquila adalberti",
       "animalClass": "ptica",
       "explanation": "Španski orao krstaš živi samo u Španiji i Portugalu, u sredozemnim šumama hrasta crnike i plutnjaka i u makiji. Gnijezdi se na visokom drveću, a lovi uglavnom divlje kuniće na otvorenim čistinama. Bio je na ivici izumiranja, ali se danas zahvaljujući zaštiti broj parova povećao na nekoliko stotina. Mladi su smeđi, a odrasli tamni sa bijelim ramenima.",
@@ -227,6 +295,10 @@
     {
       "id": "iberijska-svraka",
       "name": "Iberijska plava svraka",
+      "names": {
+        "ru": "Иберийская голубая сорока",
+        "en": "Iberian magpie"
+      },
       "scientificName": "Cyanopica cooki",
       "animalClass": "ptica",
       "explanation": "Iberijska plava svraka živi samo na jugozapadu Španije i u Portugalu, u šumama hrasta crnike i plutnjaka i u borovim šumama. Ima crnu kapu i dug svijetloplavi rep. Živi u grupama koje zajedno brane teritoriju i hrane mlade. Hrani se žirom, plodovima i insektima.",
@@ -240,6 +312,10 @@
     {
       "id": "cvrcak",
       "name": "Cvrčak",
+      "names": {
+        "ru": "Ясеневая цикада",
+        "en": "Cicada"
+      },
       "scientificName": "Cicada orni",
       "animalClass": "beskicmenjak",
       "explanation": "Cvrčak je insekt koji se na Crnogorskom primorju ljeti čuje sa svakog bora i masline. Mužjaci glasno pjevaju pomoću posebnih zvučnih opni na trbuhu, a pjevaju najjače kad je najtoplije. Larve žive pod zemljom i nekoliko godina sišu sokove iz korijenja drveća. Pjesma cvrčka je jedan od najpoznatijih zvukova sredozemnog ljeta.",
@@ -253,6 +329,10 @@
     {
       "id": "pasa-leptir",
       "name": "Paša (leptir planike)",
+      "names": {
+        "ru": "Харакс европейский",
+        "en": "Two-tailed pasha"
+      },
       "scientificName": "Charaxes jasius",
       "animalClass": "beskicmenjak",
       "explanation": "Paša je jedan od najvećih i najljepših leptira Evrope i živi uz obale Sredozemlja, pa i na Crnogorskom primorju. Gusenica se hrani gotovo samo lišćem planike, zimzelenog žbuna makije. Odrasli leptiri piju sok zrelog voća i ne posjećuju cvijeće. Ima dva para repića na zadnjim krilima, po kojima se lako prepoznaje.",

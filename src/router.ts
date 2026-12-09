@@ -11,19 +11,29 @@ export type Route =
   | { screen: 'atlas' }
   | { screen: 'biome'; biomeId: string }
   | { screen: 'species'; biomeId: string; speciesId: string }
+  /** "Upoznaj životinje" for the biomes chosen on the start screen; position from 1. */
+  | { screen: 'meet'; position: number }
+  /** "Upoznaj životinje" for one biome, opened from its atlas page. */
+  | { screen: 'biome-meet'; biomeId: string; position: number }
   | { screen: 'sources' }
   | { screen: 'credits' }
   | { screen: 'photo-review' }
   | { screen: 'not-found' };
 
 const SEGMENT = /^[a-z0-9-]+$/;
+const POSITION = /^[1-9][0-9]{0,3}$/;
 
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, '').replace(/^\/+|\/+$/g, '');
   const parts = path === '' ? [] : path.split('/');
   if (parts.some((p) => !SEGMENT.test(p))) return { screen: 'not-found' };
-  const [a, b, c, ...rest] = parts;
+  const [a, b, c, d, ...rest] = parts;
   if (rest.length > 0) return { screen: 'not-found' };
+  if (d !== undefined) {
+    return a === 'atlas' && b !== undefined && c === 'upoznaj' && POSITION.test(d)
+      ? { screen: 'biome-meet', biomeId: b, position: Number(d) }
+      : { screen: 'not-found' };
+  }
 
   if (a === undefined) return { screen: 'start' };
   if (b === undefined) {
@@ -42,6 +52,11 @@ export function parseRoute(hash: string): Route {
         return { screen: 'photo-review' };
     }
     return { screen: 'not-found' };
+  }
+  if (a === 'upoznaj') {
+    return c === undefined && POSITION.test(b)
+      ? { screen: 'meet', position: Number(b) }
+      : { screen: 'not-found' };
   }
   if (a === 'atlas') {
     return c === undefined
@@ -65,6 +80,10 @@ export function routeToHash(route: Route): string {
       return `#/atlas/${route.biomeId}`;
     case 'species':
       return `#/atlas/${route.biomeId}/${route.speciesId}`;
+    case 'meet':
+      return `#/upoznaj/${route.position}`;
+    case 'biome-meet':
+      return `#/atlas/${route.biomeId}/upoznaj/${route.position}`;
     case 'sources':
       return '#/izvori';
     case 'credits':

@@ -17,6 +17,11 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
         {biome.name}
       </h1>
       <p className="lead">{biome.description}</p>
+      <p className="biome__meet">
+        <a className="button button--quiet" href={`#/atlas/${biome.id}/upoznaj/1`}>
+          {t.meet.biomeLink}
+        </a>
+      </p>
 
       <h2>{t.atlas.regionalNames}</h2>
       <dl className="regional">

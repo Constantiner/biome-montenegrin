@@ -14,6 +14,8 @@ The pupils are the only audience that reads Montenegrin. Everything else is writ
 - the page's `lang`, title and meta description in `index.html`;
 - values written into `content/credits.json` and shown to pupils (for example the fallback author text in `scripts/images/commons.ts`).
 
+One exception: each species has its name in Russian and English (`names.ru` and `names.en` in `content/`), which the pupil sees only on pressing "Prikaži prevod". Nothing else is translated, and there are no other languages.
+
 Rules for that content: ijekavian forms only (rijeka, mlijeko, vrijeme), never ekavian; Latin script only, never Cyrillic; the terms of the Montenegrin biology programme. `npm run content:check` enforces part of this.
 
 **English** is used for everything else:

@@ -206,3 +206,59 @@ describe('currentStreak', () => {
     expect(currentStreak(s)).toBe(0);
   });
 });
+
+describe('quizReducer: reverse questions', () => {
+  const REINDEER: Question = {
+    kind: 'species',
+    speciesId: 'sjeverni-jelen',
+    biome: 'tundra',
+    options: ['lav', 'sjeverni-jelen', 'kamila', 'tukan'],
+  };
+
+  it('a right pick is exact and recorded with the species asked about', () => {
+    const s = quizReducer(startRound([REINDEER]), { type: 'pick', speciesId: 'sjeverni-jelen' });
+    expect(s.status).toBe('answered');
+    expect(s.outcome).toBe('exact');
+    expect(s.picked).toBe('sjeverni-jelen');
+    expect(s.firstAnswers).toEqual([
+      { speciesId: 'sjeverni-jelen', chosen: [], picked: 'sjeverni-jelen', outcome: 'exact' },
+    ]);
+    expect(roundScore(s)).toEqual({ correct: 1, total: 1 });
+  });
+
+  it('a wrong pick is wrong, and the question comes back with its options in a new order', () => {
+    let s = quizReducer(startRound([REINDEER, single('a', 'tundra')]), {
+      type: 'pick',
+      speciesId: 'lav',
+    });
+    expect(s.outcome).toBe('wrong');
+    expect(s.picked).toBe('lav');
+    s = quizReducer(s, { type: 'next' });
+    s = play(s, 'tundra');
+    expect(s.stage).toBe('repeat');
+    const again = currentQuestion(s);
+    expect(again).toMatchObject({ kind: 'species', speciesId: 'sjeverni-jelen', biome: 'tundra' });
+    expect(again && 'options' in again ? again.options : []).toEqual([
+      'sjeverni-jelen',
+      'kamila',
+      'tukan',
+      'lav',
+    ]);
+    expect(s.picked).toBeNull();
+  });
+
+  it('ignores biome actions on a reverse question, a pick on a biome question, and a species not shown', () => {
+    const r = startRound([REINDEER]);
+    expect(quizReducer(r, { type: 'choose', biome: 'tundra' })).toBe(r);
+    expect(quizReducer(r, { type: 'toggle', biome: 'tundra' })).toBe(r);
+    expect(quizReducer(r, { type: 'check' })).toBe(r);
+    expect(quizReducer(r, { type: 'pick', speciesId: 'vuk' })).toBe(r);
+    const b = startRound(Q);
+    expect(quizReducer(b, { type: 'pick', speciesId: 'a' })).toBe(b);
+  });
+
+  it('an answer is final', () => {
+    const s = quizReducer(startRound([REINDEER]), { type: 'pick', speciesId: 'lav' });
+    expect(quizReducer(s, { type: 'pick', speciesId: 'sjeverni-jelen' })).toBe(s);
+  });
+});

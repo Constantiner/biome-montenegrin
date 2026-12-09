@@ -1,10 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useReducer } from 'react';
 import { describe, expect, it } from 'vitest';
 import { findSpecies } from '../content/catalog';
 import { quizReducer, startRound, type Question } from '../quiz/reducer';
 import { expectNoAxeViolations } from '../test/axe';
+import { t } from '../texts';
 import { QuizScreen } from './QuizScreen';
 
 function question(id: string): Question {
@@ -24,6 +25,7 @@ function Harness({ questions = QUESTIONS }: { questions?: Question[] }) {
       onChoose={(biome) => dispatch({ type: 'choose', biome })}
       onToggle={(biome) => dispatch({ type: 'toggle', biome })}
       onCheck={() => dispatch({ type: 'check' })}
+      onPick={(speciesId) => dispatch({ type: 'pick', speciesId })}
       onNext={() => dispatch({ type: 'next' })}
     />
   );
@@ -193,7 +195,8 @@ describe('QuizScreen, multi-biome question', () => {
     expect(screen.getByText(wolf?.explanation ?? '')).toBeInTheDocument();
     await userEvent.keyboard('{Enter}');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sajga');
-    expect(screen.getAllByRole('button')).toHaveLength(12);
+    const biomes = screen.getByRole('group', { name: t.quiz.biomesLabel });
+    expect(within(biomes).getAllByRole('button')).toHaveLength(12);
   });
 
   it('a held Enter checks once and stays on the feedback', () => {
@@ -222,5 +225,126 @@ describe('QuizScreen, streak', () => {
     await userEvent.keyboard('{Enter}');
     await userEvent.keyboard('5');
     expect(screen.queryByText(/zaredom/)).not.toBeInTheDocument();
+  });
+});
+
+// A reverse question about the tundra, then a biome question.
+const REVERSE: Question = {
+  kind: 'species',
+  speciesId: 'sjeverni-jelen',
+  biome: 'tundra',
+  options: ['lav', 'sjeverni-jelen', 'dromedar', 'orangutan'],
+};
+
+describe('QuizScreen, reverse question', () => {
+  it('names the biome and shows four species with photo and name', async () => {
+    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Koja od ovih životinja živi u biomu: Tundra?',
+    );
+    const group = screen.getByRole('group', { name: 'Izaberi životinju' });
+    expect(group).toHaveAccessibleDescription(/Tundra/);
+    expect(within(group).getAllByRole('button')).toHaveLength(4);
+    expect(container.querySelectorAll('.species-option img')).toHaveLength(4);
+    await expectNoAxeViolations(container);
+  });
+
+  it('right answer: marked "Tačno", biomes under every species, the explanation, and announced', async () => {
+    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+    await userEvent.click(screen.getByRole('button', { name: /Sjeverni jelen/ }));
+    expect(screen.getByRole('heading', { level: 2, name: /Tačno\./ })).toHaveFocus();
+    for (const li of container.querySelectorAll('[data-option]'))
+      expect(li.querySelector('.species-choice__biomes')).not.toBeNull();
+    expect(screen.getByText(findSpecies('sjeverni-jelen')?.explanation ?? '?')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Tačno. Sjeverni jelen (irvas) živi u biomu: Tundra.',
+    );
+    await expectNoAxeViolations(container);
+  });
+
+  it('wrong answer: marked "Netačno", the right one shown, and it comes back as a reverse question', async () => {
+    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+    await userEvent.click(screen.getByRole('button', { name: /^1?\s*Lav/ }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Netačno' })).toBeInTheDocument();
+    expect(container.querySelector('[data-option="lav"]')).toHaveClass('is-wrong');
+    expect(container.querySelector('[data-option="sjeverni-jelen"]')).toHaveTextContent(
+      'tačan odgovor',
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Netačno. Lav ne živi u biomu Tundra. Tačan odgovor: Sjeverni jelen (irvas).',
+    );
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('4'); // Sajga: Stepe
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByText('Ponavljanje')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('biomu: Tundra?');
+  });
+
+  it('keys 1 to 4 pick the species in the order shown; Enter moves on', async () => {
+    render(<Harness questions={[REVERSE, question('sajga')]} />);
+    await userEvent.keyboard('3');
+    expect(document.querySelector('[data-option="dromedar"]')?.classList.contains('is-wrong')).toBe(
+      true,
+    );
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sajga');
+  });
+
+  it('a biome key does not answer a reverse question beyond 4', async () => {
+    render(<Harness questions={[REVERSE]} />);
+    await userEvent.keyboard('7');
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+  });
+});
+
+describe('QuizScreen, Russian and English names', () => {
+  const wolfNames = findSpecies('vuk')?.names;
+  const sajgaNames = findSpecies('sajga')?.names;
+
+  it('hidden until asked, then shown without labels', async () => {
+    const { container } = render(<Harness questions={[question('vuk'), question('sajga')]} />);
+    expect(screen.queryByText(wolfNames?.ru ?? '?')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    expect(container.querySelector('.translated-names')).toHaveTextContent(
+      `${wolfNames?.ru} ${wolfNames?.en}`,
+    );
+    await expectNoAxeViolations(container);
+  });
+
+  it('hidden at the start of each question, also when the same species comes back', async () => {
+    render(<Harness questions={[question('sajga'), question('vuk')]} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    expect(screen.getByText(sajgaNames?.ru ?? '?')).toBeInTheDocument();
+    await userEvent.keyboard('1'); // wrong: Sajga lives in the steppe
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Vuk');
+    expect(screen.queryByText(wolfNames?.ru ?? '?')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Prikaži prevod' })).toBeInTheDocument();
+  });
+
+  it('does not change the outcome: revealed, then answered exactly, counts as exact', async () => {
+    render(<Harness questions={[question('sajga'), question('vuk')]} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    await userEvent.keyboard('4'); // Stepe
+    expect(screen.getByRole('heading', { level: 2, name: /Tačno\./ })).toBeInTheDocument();
+  });
+
+  it('one button in a reverse question reveals the names on all four cards', async () => {
+    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+    expect(screen.getAllByRole('button', { name: 'Prikaži prevod' })).toHaveLength(1);
+    expect(container.querySelector('.translated-names')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    for (const id of REVERSE.kind === 'species' ? REVERSE.options : []) {
+      const names = findSpecies(id)?.names;
+      expect(container.querySelector(`[data-option="${id}"] .translated-names`)).toHaveTextContent(
+        `${names?.ru} ${names?.en}`,
+      );
+    }
+    expect(screen.queryByRole('button', { name: 'Prikaži prevod' })).not.toBeInTheDocument();
+    await expectNoAxeViolations(container);
+    // The next question starts hidden.
+    await userEvent.keyboard('2');
+    await userEvent.keyboard('{Enter}');
+    expect(container.querySelector('.translated-names')).toBeNull();
   });
 });

@@ -4,6 +4,10 @@
     {
       "id": "polarni-medvjed",
       "name": "Polarni (bijeli) medvjed",
+      "names": {
+        "ru": "Белый медведь",
+        "en": "Polar bear"
+      },
       "scientificName": "Ursus maritimus",
       "animalClass": "sisar",
       "explanation": "Polarni medvjed živi na morskom ledu Arktika i najveći je kopneni grabljivac. Lovi foke na ivici leda i kod otvora za disanje, pa zavisi od morskog leda, koji se zbog zagrijavanja klime topi. Ispod bijelog krzna koža mu je crna i upija toplotu, a sloj masti debeo je i deset centimetara. Odlično pliva i može da preplovi i stotine kilometara.",
@@ -17,6 +21,10 @@
     {
       "id": "morz",
       "name": "Morž",
+      "names": {
+        "ru": "Морж",
+        "en": "Walrus"
+      },
       "scientificName": "Odobenus rosmarus",
       "animalClass": "sisar",
       "explanation": "Morž živi na ivici morskog leda Arktika. Dugim kljovama kači se za led kad izlazi iz vode, a mužjaci se njima i bore. Hrani se školjkama sa morskog dna, koje pronalazi osjetljivim brkovima. Debeli sloj masti štiti ga od ledene vode, a kad je u vodi, krv se povlači iz kože, pa izgleda blijedo.",
@@ -30,6 +38,10 @@
     {
       "id": "prstenasta-foka",
       "name": "Prstenasta foka",
+      "names": {
+        "ru": "Кольчатая нерпа",
+        "en": "Ringed seal"
+      },
       "scientificName": "Pusa hispida",
       "animalClass": "sisar",
       "explanation": "Prstenasta foka je najmanja i najbrojnija foka Arktika i živi uz morski led tokom cijele godine. Kandžama na prednjim perajima održava otvore za disanje u ledu debelom i dva metra. Mladunce rađa u snježnim pećinama na ledu, gdje su skriveni od polarnih medvjeda i hladnoće. Glavni je plijen polarnog medvjeda.",
@@ -43,6 +55,10 @@
     {
       "id": "bradata-foka",
       "name": "Bradata foka",
+      "names": {
+        "ru": "Морской заяц",
+        "en": "Bearded seal"
+      },
       "scientificName": "Erignathus barbatus",
       "animalClass": "sisar",
       "explanation": "Bradata foka živi u plitkim morima Arktika, uz pomični morski led. Ime je dobila po dugim i gustim brkovima, kojima pipa morsko dno i pronalazi rakove i školjke. Odmara na santama leda, uvijek blizu ivice, da bi mogla brzo da skoči u vodu. Pod vodom proizvodi duge melodične zvuke koji se čuju kilometrima daleko.",
@@ -56,6 +72,10 @@
     {
       "id": "grenlandska-foka",
       "name": "Grenlandska foka",
+      "names": {
+        "ru": "Гренландский тюлень",
+        "en": "Harp seal"
+      },
       "scientificName": "Pagophilus groenlandicus",
       "animalClass": "sisar",
       "explanation": "Grenlandska foka živi na sjevernom Atlantiku i Arktiku i rađa mlade na morskom ledu. Mladunci imaju bijelo krzno koje ih skriva na ledu i upija sunčevu toplotu. Za samo 12 dana sisanja mladunci utrostruče težinu, jer je majčino mlijeko veoma masno. Velika krda sele se hiljadama kilometara, prateći led.",
@@ -69,6 +89,10 @@
     {
       "id": "vedelova-foka",
       "name": "Vedelova foka",
+      "names": {
+        "ru": "Тюлень Уэдделла",
+        "en": "Weddell seal"
+      },
       "scientificName": "Leptonychotes weddellii",
       "animalClass": "sisar",
       "explanation": "Vedelova foka živi južnije od svih drugih sisara, na ledu oko Antarktika. Zubima održava otvore za disanje u debelom ledu, pa joj se zubi s godinama istroše. Roni i do 600 metara duboko i može da ostane pod vodom više od sat vremena. Zimu provodi pod ledom, gdje je toplije nego na površini.",
@@ -82,6 +106,10 @@
     {
       "id": "leopard-foka",
       "name": "Morski leopard",
+      "names": {
+        "ru": "Морской леопард",
+        "en": "Leopard seal"
+      },
       "scientificName": "Hydrurga leptonyx",
       "animalClass": "sisar",
       "explanation": "Morski leopard je velika foka sa pjegavim krznom koja živi u moru oko Antarktika, uz ivicu leda. Jedini je pravi grabljivac među fokama: lovi pingvine i druge foke, a jede i kril. Ima velike vilice i dugo, vitko tijelo, pa veoma brzo pliva. Čeka pingvine u vodi pored ivice leda.",
@@ -96,6 +124,10 @@
     {
       "id": "foka-rakojed",
       "name": "Foka rakojed",
+      "names": {
+        "ru": "Тюлень-крабоед",
+        "en": "Crabeater seal"
+      },
       "scientificName": "Lobodon carcinophaga",
       "animalClass": "sisar",
       "explanation": "Foka rakojed je najbrojnija foka na svijetu i živi na pomičnom ledu oko Antarktika. Uprkos imenu, ne jede rakove, nego kril. Ima zube sa mnogo zubaca, kroz koje procijedi vodu, a kril ostane u ustima. Mlade rađa na santama leda.",
@@ -109,6 +141,10 @@
     {
       "id": "narval",
       "name": "Narval",
+      "names": {
+        "ru": "Нарвал",
+        "en": "Narwhal"
+      },
       "scientificName": "Monodon monoceros",
       "animalClass": "sisar",
       "explanation": "Narval je kit Arktika, a mužjak ima jedan zub koji raste kroz gornju usnu kao dugo spiralno koplje, dugo i do tri metra. Taj zub je pun nerava i vjerovatno služi da osjeti promjene u vodi. Zimu provodi ispod gustog morskog leda, gdje diše kroz pukotine. Nema leđno peraje, pa lakše pliva ispod leda.",
@@ -122,6 +158,10 @@
     {
       "id": "beluga",
       "name": "Beluga (bijeli kit)",
+      "names": {
+        "ru": "Белуха",
+        "en": "Beluga whale"
+      },
       "scientificName": "Delphinapterus leucas",
       "animalClass": "sisar",
       "explanation": "Beluga ili bijeli kit živi u hladnim morima Arktika, uz ivicu leda. Bijela boja je skriva među santama, a nema leđno peraje, pa lakše pliva ispod leda. Može da okreće glavu, što većina kitova ne može. Zbog različitih zvukova koje proizvodi zovu je morskim kanarincem.",
@@ -135,6 +175,10 @@
     {
       "id": "grenlandski-kit",
       "name": "Grenlandski kit",
+      "names": {
+        "ru": "Гренландский кит",
+        "en": "Bowhead whale"
+      },
       "scientificName": "Balaena mysticetus",
       "animalClass": "sisar",
       "explanation": "Grenlandski kit živi samo u ledenim morima Arktika. Ima najdeblji sloj masti od svih životinja, i do pola metra. Ogromnom glavom probija led debeo i pola metra da bi došao do vazduha. Može da doživi i više od 200 godina, duže od svih drugih sisara.",
@@ -148,6 +192,10 @@
     {
       "id": "carski-pingvin",
       "name": "Carski pingvin",
+      "names": {
+        "ru": "Императорский пингвин",
+        "en": "Emperor penguin"
+      },
       "scientificName": "Aptenodytes forsteri",
       "animalClass": "ptica",
       "explanation": "Carski pingvin je najveći pingvin i jedina ptica koja se gnijezdi na antarktičkom ledu usred zime. Mužjaci dva mjeseca drže jaje na nogama, pod naborom kože, bez hrane, na temperaturi i do minus 60 stepeni. Griju se tako što se zbiju u gomilu i stalno se smjenjuju na ivici. Gusto perje i debeo sloj masti štite ga od hladnoće, a roni i do 500 metara duboko.",
@@ -161,6 +209,10 @@
     {
       "id": "adelijev-pingvin",
       "name": "Adelijev pingvin",
+      "names": {
+        "ru": "Пингвин Адели",
+        "en": "Adélie penguin"
+      },
       "scientificName": "Pygoscelis adeliae",
       "animalClass": "ptica",
       "explanation": "Adelijev pingvin živi na obalama Antarktika i gnijezdi se na kamenitim obalama bez leda. Gnijezdo pravi od kamenčića, koje mužjaci ponekad kradu jedni drugima. Hrani se krilom, koji lovi u moru ispod leda. Kratki i gusti slojevi perja zadržavaju vazduh i štite ga od ledene vode.",
@@ -175,6 +227,10 @@
     {
       "id": "snjezna-burnica",
       "name": "Snježna burnica",
+      "names": {
+        "ru": "Снежный буревестник",
+        "en": "Snow petrel"
+      },
       "scientificName": "Pagodroma nivea",
       "animalClass": "ptica",
       "explanation": "Snježna burnica je potpuno bijela morska ptica koja se gnijezdi na Antarktiku, i do nekoliko stotina kilometara od obale. Gnijezdi se u pukotinama stijena koje vire iz leda. Hrani se krilom i ribom na ivici morskog leda. Kad se brani, ispljune na napadača masno i smrdljivo ulje iz želuca.",
@@ -188,6 +244,10 @@
     {
       "id": "galeb-slonovace",
       "name": "Galeb slonovače",
+      "names": {
+        "ru": "Белая чайка",
+        "en": "Ivory gull"
+      },
       "scientificName": "Pagophila eburnea",
       "animalClass": "ptica",
       "explanation": "Galeb slonovače je potpuno bijeli galeb koji cijeli život provodi na Arktiku, uz ivicu morskog leda. Ime je dobio po boji perja, nalik slonovači. Hrani se ribom i ostacima plijena polarnih medvjeda, koje prati po ledu. Ima kratke noge i oštre kandže, pa lako hoda po ledu.",
@@ -201,6 +261,10 @@
     {
       "id": "bradati-pingvin",
       "name": "Bradati pingvin",
+      "names": {
+        "ru": "Антарктический пингвин",
+        "en": "Chinstrap penguin"
+      },
       "scientificName": "Pygoscelis antarcticus",
       "animalClass": "ptica",
       "explanation": "Bradati pingvin gnijezdi se na stjenovitim obalama Antarktičkog poluostrva i ostrva oko Antarktika. Ime je dobio po tankoj crnoj traci ispod brade, koja liči na kaiš kacige. Hrani se gotovo samo krilom, za kojim roni i po stotinu puta dnevno. Gusto perje, sloj masti i posebna mreža krvnih sudova u nogama čuvaju toplotu tijela u ledenoj vodi.",
@@ -214,6 +278,10 @@
     {
       "id": "juzni-pomornik",
       "name": "Južni polarni pomornik",
+      "names": {
+        "ru": "Южнополярный поморник",
+        "en": "South polar skua"
+      },
       "scientificName": "Stercorarius maccormicki",
       "animalClass": "ptica",
       "explanation": "Južni polarni pomornik gnijezdi se na obalama Antarktika, bliže Južnom polu od gotovo svih drugih ptica. Hrani se ribom i krilom, ali i krade jaja i mlade pingvina. Leži na jajima čak i za snježnih oluja, zaštićen gustim perjem. Kad zima stigne, leti hiljadama kilometara, sve do sjevernih okeana.",
@@ -227,6 +295,10 @@
     {
       "id": "polarni-bakalar",
       "name": "Polarni bakalar",
+      "names": {
+        "ru": "Сайка",
+        "en": "Polar cod"
+      },
       "scientificName": "Boreogadus saida",
       "animalClass": "riba",
       "explanation": "Polarni bakalar je mala riba koja živi u ledenim morima Arktika, i ispod morskog leda. U krvi ima posebne bjelančevine koje sprečavaju da se smrzne u vodi hladnijoj od nule. Hrani se sitnim rakovima koji žive na donjoj strani leda. Važna je hrana za foke, kitove i morske ptice Arktika.",
@@ -240,6 +312,10 @@
     {
       "id": "ledenjaca",
       "name": "Antarktička riba ledenjača",
+      "names": {
+        "ru": "Крокодиловая белокровка",
+        "en": "Blackfin icefish"
+      },
       "scientificName": "Chaenocephalus aceratus",
       "animalClass": "riba",
       "explanation": "Antarktička riba ledenjača živi u ledenim morima oko Antarktika. Jedini je kičmenjak koji nema crvena krvna zrnca, pa joj je krv providna. U hladnoj vodi ima dovoljno kiseonika, koji se rastvara direktno u krvi, a srce joj je veliko i pumpa mnogo krvi. Kao i druge antarktičke ribe, u krvi ima materije koje sprečavaju smrzavanje.",
@@ -254,6 +330,10 @@
     {
       "id": "kril",
       "name": "Antarktički kril",
+      "names": {
+        "ru": "Антарктический криль",
+        "en": "Antarctic krill"
+      },
       "scientificName": "Euphausia superba",
       "animalClass": "beskicmenjak",
       "explanation": "Antarktički kril je mali rak, dug oko šest centimetara, koji živi u ogromnim jatima u moru oko Antarktika. Hrani se biljnim planktonom i algama sa donje strane leda. Gotovo sve životinje Antarktika, od pingvina do plavog kita, zavise od krila. Kril je možda najbrojnija životinja na svijetu po ukupnoj masi.",

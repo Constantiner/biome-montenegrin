@@ -4,6 +4,10 @@
     {
       "id": "africki-slon",
       "name": "Afrički savanski slon",
+      "names": {
+        "ru": "Африканский саванный слон",
+        "en": "African bush elephant"
+      },
       "scientificName": "Loxodonta africana",
       "animalClass": "sisar",
       "explanation": "Afrički savanski slon je najveća kopnena životinja na svijetu. Ogromne uši pune su krvnih sudova, pa mašući njima hladi tijelo na vrućini savane. Surlom čupa travu i grane, a u sušnom periodu kopa kljovama i nogama do podzemne vode. Obarajući drveće sprečava da savana zaraste u šumu, pa oblikuje cijeli biom.",
@@ -17,6 +21,10 @@
     {
       "id": "lav",
       "name": "Lav",
+      "names": {
+        "ru": "Лев",
+        "en": "Lion"
+      },
       "scientificName": "Panthera leo",
       "animalClass": "sisar",
       "explanation": "Lav je jedina mačka koja živi u grupama, čoporima, i to mu omogućava da na otvorenoj savani lovi krupan plijen kao što su zebre i gnuovi. Boja krzna stapa se sa suvom travom. Za najveće dnevne vrućine odmara u hladu, a lovi uglavnom u sumrak i noću. Danas živi gotovo samo u savanama Afrike, a mala grupa i u jednoj šumi u Indiji.",
@@ -31,6 +39,10 @@
     {
       "id": "zirafa",
       "name": "Žirafa",
+      "names": {
+        "ru": "Жираф",
+        "en": "Giraffe"
+      },
       "scientificName": "Giraffa camelopardalis",
       "animalClass": "sisar",
       "explanation": "Žirafa je najviša životinja na svijetu i živi u savanama Afrike. Dugim vratom dohvata lišće akacija na visini do koje drugi biljojedi ne dopiru, pa sa njima ne mora da dijeli hranu. Dugim i debelim jezikom brsti lišće između bodlji. Sa visine daleko vidi i rano primijeti lavove, a mnogi biljojedi zato pasu u njenoj blizini.",
@@ -44,6 +56,10 @@
     {
       "id": "zebra",
       "name": "Obična (ravničarska) zebra",
+      "names": {
+        "ru": "Саванная зебра",
+        "en": "Plains zebra"
+      },
       "scientificName": "Equus quagga",
       "animalClass": "sisar",
       "explanation": "Obična ili ravničarska zebra živi u savanama istočne i južne Afrike. Za svaku zebru su šare jedinstvene, kao otisak prsta, a u krdu zbunjuju grabljivca, koji teško izdvoji jednu životinju. Naučnici su otkrili i da šare odbijaju obade i druge insekte koji ujedaju. Svake godine prelazi stotine kilometara u velikoj seobi, prateći kiše i svježu travu.",
@@ -57,6 +73,10 @@
     {
       "id": "plavi-gnu",
       "name": "Plavi (obični) gnu",
+      "names": {
+        "ru": "Голубой гну",
+        "en": "Blue wildebeest"
+      },
       "scientificName": "Connochaetes taurinus",
       "animalClass": "sisar",
       "explanation": "Plavi ili obični gnu je antilopa istočne i južne Afrike, poznata po velikoj seobi kroz savane Serengetija i Masai Mare. Više od milion gnuova svake godine kruži za kišama i svježom travom. Mladunci prohodaju nekoliko minuta poslije rođenja, jer moraju odmah da prate krdo. Usput preplivavaju rijeke pune krokodila.",
@@ -70,6 +90,10 @@
     {
       "id": "pjegava-hijena",
       "name": "Pjegava hijena",
+      "names": {
+        "ru": "Пятнистая гиена",
+        "en": "Spotted hyena"
+      },
       "scientificName": "Crocuta crocuta",
       "animalClass": "sisar",
       "explanation": "Pjegava hijena živi u savanama Afrike u velikim grupama koje predvode ženke. Nije samo strvinar: većinu hrane ulovi sama, jureći plijen i satima po otvorenoj savani. Ima toliko snažne vilice i želudac da jede i kosti, pa čisti savanu od ostataka. Glasno komunicira, a njeno javljanje liči na smijeh.",
@@ -83,6 +107,10 @@
     {
       "id": "bijeli-nosorog",
       "name": "Bijeli nosorog",
+      "names": {
+        "ru": "Белый носорог",
+        "en": "White rhinoceros"
+      },
       "scientificName": "Ceratotherium simum",
       "animalClass": "sisar",
       "explanation": "Bijeli nosorog je drugi po veličini kopneni sisar i živi u savanama južne i istočne Afrike. Ima široke i ravne usne, pa pase nisku travu kao kosilica. Za vrućih dana valja se u blatu, koje ga hladi i štiti od insekata i sunca. Zbog rogova je skoro istrijebljen, a danas ga čuvaju naoružani čuvari.",
@@ -96,6 +124,10 @@
     {
       "id": "divlji-pas",
       "name": "Afrički divlji pas",
+      "names": {
+        "ru": "Гиеновидная собака",
+        "en": "African wild dog"
+      },
       "scientificName": "Lycaon pictus",
       "animalClass": "sisar",
       "explanation": "Afrički divlji pas živi u čoporima u savanama i otvorenim šumama Afrike. Lovi zajedno, prateći plijen kilometrima po otvorenom terenu dok se ne umori, a od svih velikih grabljivaca ima najviše uspješnih lovova. Ima velike okrugle uši koje odaju toplotu. Krzno svakog psa ima jedinstvene šare.",
@@ -109,6 +141,10 @@
     {
       "id": "bradavicasta-svinja",
       "name": "Bradavičasta svinja",
+      "names": {
+        "ru": "Обыкновенный бородавочник",
+        "en": "Common warthog"
+      },
       "scientificName": "Phacochoerus africanus",
       "animalClass": "sisar",
       "explanation": "Bradavičasta svinja živi u savanama Afrike. Kad pase nisku travu, spušta se na koljena, na kojima ima zadebljanja. Noću i za najveće vrućine krije se u jazbinama mravojeda, u koje ulazi unazad, da bi kljovama branila ulaz. Kad trči, drži rep uspravno, kao antenu.",
@@ -122,6 +158,10 @@
     {
       "id": "tomsonova-gazela",
       "name": "Tomsonova gazela",
+      "names": {
+        "ru": "Газель Томсона",
+        "en": "Thomson's gazelle"
+      },
       "scientificName": "Eudorcas thomsonii",
       "animalClass": "sisar",
       "explanation": "Tomsonova gazela živi u otvorenim savanama istočne Afrike. Jedna je od najbržih antilopa, a od geparda bježi naglim skretanjima. Kad primijeti grabljivca, skače visoko u vazduh sa ukočenim nogama, pokazujući da je zdrava i snažna, pa da je ne vrijedi juriti. Hrani se niskom travom, a u sušnom periodu seli za kišama.",
@@ -136,6 +176,10 @@
     {
       "id": "veliki-mravojed",
       "name": "Veliki mravojed",
+      "names": {
+        "ru": "Гигантский муравьед",
+        "en": "Giant anteater"
+      },
       "scientificName": "Myrmecophaga tridactyla",
       "animalClass": "sisar",
       "explanation": "Veliki mravojed najviše živi u otvorenim savanama Južne Amerike, u seradu Brazila i ljanosu Venecuele, gdje ima mnogo termitnjaka. Snažnim kandžama otvara termitnjake, a jezikom dugim oko 60 centimetara i ljepljivim od pljuvačke dnevno pojede i 30 hiljada termita i mrava. Nema zube. Ima ga i u tropskim šumama, ali je najtipičniji za savane.",
@@ -149,6 +193,10 @@
     {
       "id": "grivasti-vuk",
       "name": "Grivasti vuk",
+      "names": {
+        "ru": "Гривистый волк",
+        "en": "Maned wolf"
+      },
       "scientificName": "Chrysocyon brachyurus",
       "animalClass": "sisar",
       "explanation": "Grivasti vuk je najveći pas Južne Amerike i živi u seradu, savani Brazila. Ima izuzetno duge noge, pa vidi preko visoke trave dok lovi glodare i ptice. Pored mesa jede mnogo plodova, a omiljen mu je plod \"vučje jabuke\". Nije pravi vuk, a usamljenički je i aktivan uglavnom u sumrak.",
@@ -162,6 +210,10 @@
     {
       "id": "antilopski-kengur",
       "name": "Antilopski kengur",
+      "names": {
+        "ru": "Антилоповый кенгуру",
+        "en": "Antilopine kangaroo"
+      },
       "scientificName": "Osphranter antilopinus",
       "animalClass": "sisar",
       "explanation": "Antilopski kengur živi u tropskim savanama sjeverne Australije, sa kišnim i sušnim periodom. Živi u grupama, a travu pase na otvorenim travnatim prostorima i u rijetkim šumama. Za vrućine se hladi tako što liže prednje noge, jer se pljuvačka isparava i hladi krv. Kao i drugi kenguri, skače na snažnim zadnjim nogama.",
@@ -176,6 +228,10 @@
     {
       "id": "noj",
       "name": "Afrički noj",
+      "names": {
+        "ru": "Африканский страус",
+        "en": "Ostrich"
+      },
       "scientificName": "Struthio camelus",
       "animalClass": "ptica",
       "explanation": "Afrički noj je najveća ptica na svijetu i živi u savanama i polupustinjama Afrike. Ne može da leti, ali trči brže od 60 kilometara na sat, a snažan udarac nogom može da otjera i lava. Ima izvanredan vid i daleko vidi preko trave savane. Mužjak i ženka smjenjuju se na jajima, a jaje noja je najveće jaje na svijetu.",
@@ -189,6 +245,10 @@
     {
       "id": "ptica-sekretar",
       "name": "Ptica sekretar",
+      "names": {
+        "ru": "Птица-секретарь",
+        "en": "Secretarybird"
+      },
       "scientificName": "Sagittarius serpentarius",
       "animalClass": "ptica",
       "explanation": "Ptica sekretar je grabljivica afričkih savana koja lovi hodajući, na dugim nogama. Svakog dana prepješači i 30 kilometara kroz travu u potrazi za glodarima, gušterima i zmijama. Plijen ubija snažnim udarcima nogu. Ime je dobila po perju na glavi, koje podsjeća na pera koja su pisari nekada zadijevali iza uha.",
@@ -202,6 +262,10 @@
     {
       "id": "kopneni-kljunorog",
       "name": "Južni kopneni kljunorog",
+      "names": {
+        "ru": "Кафрский рогатый ворон",
+        "en": "Southern ground hornbill"
+      },
       "scientificName": "Bucorvus leadbeateri",
       "animalClass": "ptica",
       "explanation": "Južni kopneni kljunorog je velika crna ptica sa crvenom kožom na licu, koja živi u savanama južne i istočne Afrike. Hrani se hodajući po tlu, a lovi insekte, žabe, guštere, pa i zmije. Gnijezdi se u dupljama velikih stabala, poput baobaba. Može da doživi i 50 godina.",
@@ -215,6 +279,10 @@
     {
       "id": "crvenokljuna-kvelea",
       "name": "Crvenokljuna kvelea",
+      "names": {
+        "ru": "Красноклювый ткач",
+        "en": "Red-billed quelea"
+      },
       "scientificName": "Quelea quelea",
       "animalClass": "ptica",
       "explanation": "Crvenokljuna kvelea je mala ptica iz afričkih savana i najbrojnija divlja ptica na svijetu. Živi u jatima od više miliona ptica, koja zaklone nebo kad polete. Hrani se sjemenkama trave, a kad padnu kiše i trave sazru, gnijezdi se u ogromnim kolonijama na drveću. Zbog jata koja jedu žito, poljoprivrednici je smatraju štetočinom.",
@@ -228,6 +296,10 @@
     {
       "id": "crna-mamba",
       "name": "Crna mamba",
+      "names": {
+        "ru": "Чёрная мамба",
+        "en": "Black mamba"
+      },
       "scientificName": "Dendroaspis polylepis",
       "animalClass": "gmizavac",
       "explanation": "Crna mamba je najduža otrovna zmija Afrike i živi u savanama i rijetkim šumama istočne i južne Afrike. Ime nije dobila po koži, koja je siva, nego po crnoj unutrašnjosti usta, koju pokazuje kad prijeti. Veoma je brza i ima jak otrov. Krije se u termitnjacima, dupljama drveća i pukotinama stijena.",
@@ -241,6 +313,10 @@
     {
       "id": "termit",
       "name": "Afrički termit graditelj",
+      "names": {
+        "ru": "Воинственный термит",
+        "en": "Mound-building termite"
+      },
       "scientificName": "Macrotermes bellicosus",
       "animalClass": "beskicmenjak",
       "explanation": "Afrički termit graditelj živi u savanama zapadne i istočne Afrike i gradi termitnjake visoke i više od pet metara. Termitnjak ima sistem kanala kroz koje struji vazduh, pa unutra temperatura ostaje stalna iako je napolju vruće danju i hladno noću. Termiti uzgajaju gljive na sažvakanom bilju, a gljive im razgrađuju hranu. Termitnjaci su važni za cijelu savanu, jer obogaćuju tlo i služe kao zaklon mnogim životinjama.",

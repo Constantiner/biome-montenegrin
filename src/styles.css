@@ -1058,3 +1058,247 @@ main {
 .atlas__group h2 .muted {
   font-weight: 400;
 }
+
+/* Start screen: level and round length, the core goal and badges */
+.start__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 0 0 1rem;
+}
+.choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.choice legend {
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.choice__option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.choice__option input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.choice__hint {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.start__badge {
+  display: inline-flex;
+  color: var(--almost);
+}
+.start__finished {
+  display: inline-block;
+  padding: 0.35em 0.8em;
+  border-left: 4px solid var(--right);
+  border-radius: var(--radius);
+  background: var(--right-bg);
+  font-weight: 600;
+}
+.start__goal {
+  margin-bottom: 0.25rem;
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+.start__meet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+}
+.start__hint {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.biome__meet {
+  margin: 0 0 1.5rem;
+}
+
+/* Reverse question: the biome is asked, four species cards answer. On a wide screen the
+   cards take the wide column and the feedback sits beside them. */
+.quiz__reverse-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.4rem 0 0;
+}
+.quiz__reverse-title .swatch {
+  flex: none;
+}
+@media (min-width: 860px) {
+  .quiz--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-areas:
+      'question question'
+      'answers feedback';
+    grid-template-rows: auto 1fr;
+  }
+  .quiz--reverse .quiz__answers {
+    margin-top: 1.25rem;
+  }
+}
+.species-picker {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.species-choice {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.species-option {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+}
+.species-option:hover:not([aria-disabled]) {
+  border-color: var(--ink);
+}
+.species-option[aria-disabled] {
+  cursor: default;
+}
+.species-option__photo {
+  border-radius: 0;
+}
+.species-option__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.4rem;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+}
+.species-option__label .biome-option__key {
+  width: auto;
+}
+.species-option__name {
+  flex: 1 1 auto;
+  /* Never narrower than its longest word: the mark wraps to the next line instead. */
+  min-width: min-content;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.species-choice.is-right .species-option {
+  border: 2px solid var(--right);
+  background: var(--right-bg);
+}
+.species-choice.is-right .biome-option__mark {
+  color: var(--right);
+}
+.species-choice.is-wrong .species-option {
+  border: 2px solid var(--wrong);
+  background: var(--wrong-bg);
+}
+.species-choice.is-wrong .biome-option__mark {
+  color: var(--wrong);
+}
+/* The right species when another was picked: green, but dashed and unfilled. */
+.species-choice.is-missed .species-option {
+  border-style: dashed;
+  background: var(--surface);
+}
+.species-choice__names {
+  margin: 0.3rem 0.1rem 0;
+}
+.species-choice__after {
+  margin: 0.3rem 0.1rem 0;
+  font-size: var(--step--1);
+}
+.species-choice__biomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+  margin: 0;
+}
+.species-choice__biomes .results__biome {
+  white-space: normal;
+}
+.species-choice__after .credit {
+  margin: 0.15rem 0 0;
+}
+.species-choice__after .biome-tag {
+  margin-left: 0.3em;
+}
+
+/* "Prikaži prevod" and the names it reveals: Cyrillic and Latin tell them apart. */
+.reveal-button {
+  margin: 0.25rem 0 0.4rem;
+}
+.translated-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 0.25rem 0 0.4rem;
+  font-size: var(--step-1);
+}
+.species-choice__names.translated-names {
+  font-size: var(--step-0);
+  gap: 0 0.7rem;
+}
+
+/* "Upoznaj životinje": one species card at a time */
+.meet {
+  max-width: 46rem;
+}
+.meet__context {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+}
+.meet__position {
+  font-variant-numeric: tabular-nums;
+}
+.meet__name {
+  margin: 0.9rem 0 0.1rem;
+}
+.meet__scientific {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+}
+.meet__biomes {
+  margin: 0.5rem 0;
+}
+.meet__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.meet__end {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.meet__end p {
+  margin-top: 0;
+  font-weight: 600;
+}

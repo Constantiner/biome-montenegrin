@@ -4,6 +4,10 @@
     {
       "id": "srna",
       "name": "Srna",
+      "names": {
+        "ru": "Косуля",
+        "en": "Roe deer"
+      },
       "scientificName": "Capreolus capreolus",
       "animalClass": "sisar",
       "explanation": "Srna je mali jelen listopadnih šuma i šumaraka Evrope, a česta je i u Crnoj Gori. Najradije živi na rubu šume, gdje se smjenjuju drveće, žbunje i livade. Jede pupoljke, lišće i plodove, a zimi koru i grančice. Ljeti je crvenkasto smeđa, a zimi siva, a bijela mrlja na zadnjici upozorava druge srne na opasnost.",
@@ -17,6 +21,10 @@
     {
       "id": "zubar",
       "name": "Zubar (evropski bizon)",
+      "names": {
+        "ru": "Зубр",
+        "en": "European bison"
+      },
       "scientificName": "Bison bonasus",
       "animalClass": "sisar",
       "explanation": "Zubar ili evropski bizon je najteži kopneni sisar Evrope i živi u listopadnim i mješovitim šumama. Početkom 20. vijeka izumro je u divljini, ali je spašen zahvaljujući životinjama iz zooloških vrtova. Danas ponovo slobodno živi u nekoliko šuma, od kojih je najpoznatija Bjelovješka šuma na granici Poljske i Bjelorusije. Ljeti pase na čistinama, a zimi jede koru, grančice i žir.",
@@ -30,6 +38,10 @@
     {
       "id": "jazavac",
       "name": "Jazavac",
+      "names": {
+        "ru": "Барсук",
+        "en": "European badger"
+      },
       "scientificName": "Meles meles",
       "animalClass": "sisar",
       "explanation": "Jazavac živi u listopadnim šumama Evrope, pa i u Crnoj Gori. Snažnim prednjim šapama s dugim kandžama kopa velike podzemne jazbine sa mnogo hodnika, koje porodica koristi decenijama. Jede gliste, insekte, žir, plodove i korijenje, pa mu odgovara rastresito i vlažno tlo bogato humusom. Tokom hladnih zimskih dana ostaje u jazbini i živi od masti koju je nakupio u jesen.",
@@ -43,6 +55,10 @@
     {
       "id": "divlja-macka",
       "name": "Divlja mačka",
+      "names": {
+        "ru": "Лесной кот",
+        "en": "European wildcat"
+      },
       "scientificName": "Felis silvestris",
       "animalClass": "sisar",
       "explanation": "Divlja mačka živi u starim listopadnim i mješovitim šumama, a u Crnoj Gori je ima u šumama planina. Liči na domaću mačku, ali je krupnija, gušćeg krzna i ima debeo rep s tupim crnim vrhom. Lovi noću, uglavnom miševe i voluharice, i treba joj mnogo šume sa dupljama i gustim žbunjem za skrivanje. Plaha je, pa je ljudi rijetko vide.",
@@ -56,6 +72,10 @@
     {
       "id": "sivi-puh",
       "name": "Sivi puh",
+      "names": {
+        "ru": "Соня-полчок",
+        "en": "Edible dormouse"
+      },
       "scientificName": "Glis glis",
       "animalClass": "sisar",
       "explanation": "Sivi puh je glodar listopadnih šuma, posebno bukovih i hrastovih, a ima ga i u Crnoj Gori. U jesen jede žir, bukvicu i lješnike i nakupi debeo sloj masti. Zimski san traje mu sedam do osam mjeseci, više nego kod gotovo bilo kog drugog sisara. Aktivan je noću, a odlično se penje po drveću.",
@@ -69,6 +89,10 @@
     {
       "id": "zutogrli-mis",
       "name": "Žutogrli šumski miš",
+      "names": {
+        "ru": "Желтогорлая мышь",
+        "en": "Yellow-necked mouse"
+      },
       "scientificName": "Apodemus flavicollis",
       "animalClass": "sisar",
       "explanation": "Žutogrli šumski miš živi u listopadnim šumama Evrope, pa i u Crnoj Gori. Prepoznaje se po žutoj traci na grudima i dugom repu. Odlično se penje i skače, a hrani se žirom, bukvicom i drugim sjemenkama koje skuplja i skriva u jazbini. Sjemenke koje zaboravi niknu, pa pomaže obnovi šume.",
@@ -82,6 +106,10 @@
     {
       "id": "siva-vjeverica",
       "name": "Siva vjeverica",
+      "names": {
+        "ru": "Каролинская белка",
+        "en": "Grey squirrel"
+      },
       "scientificName": "Sciurus carolinensis",
       "animalClass": "sisar",
       "explanation": "Siva vjeverica je porijeklom iz listopadnih šuma istoka Sjeverne Amerike. U jesen zakopa hiljade žireva i oraha, svaki posebno, a zimi ih pronalazi njuhom. Mnoge ne pronađe, pa iz njih izrastu novi hrastovi. Ljudi su je prenijeli u Veliku Britaniju i Italiju, gdje potiskuje domaću crvenu vjevericu.",
@@ -95,6 +123,10 @@
     {
       "id": "japanski-makaki",
       "name": "Japanski makaki",
+      "names": {
+        "ru": "Японский макак",
+        "en": "Japanese macaque"
+      },
       "scientificName": "Macaca fuscata",
       "animalClass": "sisar",
       "explanation": "Japanski makaki je majmun koji živi sjevernije od svih drugih majmuna osim čovjeka, u listopadnim i mješovitim šumama Japana. Zimi je snijeg dubok i do metar, a temperatura pada ispod minus 15 stepeni. Za zimu mu izraste gusto krzno, a neke grupe se griju u toplim izvorima. Ljeti jede plodove i lišće, a zimi koru i pupoljke drveća.",
@@ -108,6 +140,10 @@
     {
       "id": "divlja-curka",
       "name": "Divlja ćurka",
+      "names": {
+        "ru": "Дикая индейка",
+        "en": "Wild turkey"
+      },
       "scientificName": "Meleagris gallopavo",
       "animalClass": "ptica",
       "explanation": "Divlja ćurka živi u listopadnim šumama istoka Sjeverne Amerike, od kojih su najvažniji hrastici. U jesen se hrani uglavnom žirom, kestenima i drugim plodovima drveća. Danju traži hranu na tlu, a noću spava na granama, zaštićena od grabljivaca. Iako je teška, kratko i veoma brzo leti.",
@@ -121,6 +157,10 @@
     {
       "id": "srednji-djetlic",
       "name": "Srednji djetlić",
+      "names": {
+        "ru": "Средний пёстрый дятел",
+        "en": "Middle spotted woodpecker"
+      },
       "scientificName": "Dendrocoptes medius",
       "animalClass": "ptica",
       "explanation": "Srednji djetlić je ptica starih hrastovih šuma Evrope, pa i Crne Gore. Za razliku od drugih djetlića, rijetko kljuca: hranu najčešće skuplja iz pukotina debele i izbrazdane kore starih hrastova. Zato ga gotovo nema tamo gdje nema starih stabala. Duplju za gnijezdo pravi u trulim granama.",
@@ -134,6 +174,10 @@
     {
       "id": "sojka",
       "name": "Šojka (kreja)",
+      "names": {
+        "ru": "Сойка",
+        "en": "Eurasian jay"
+      },
       "scientificName": "Garrulus glandarius",
       "animalClass": "ptica",
       "explanation": "Šojka (kreja) je šarena ptica iz porodice vrana koja živi u listopadnim šumama Evrope, pa i u Crnoj Gori. U jesen sakrije i nekoliko hiljada žireva, svaki posebno u tlo, a zimi ih pronalazi. Žirevi koje zaboravi niknu, pa šojka sadi nove hrastove, ponekad i daleko od stare šume. Kad spazi grabljivca, glasno upozorava sve životinje u šumi.",
@@ -147,6 +191,10 @@
     {
       "id": "brgljez",
       "name": "Brgljez",
+      "names": {
+        "ru": "Обыкновенный поползень",
+        "en": "Eurasian nuthatch"
+      },
       "scientificName": "Sitta europaea",
       "animalClass": "ptica",
       "explanation": "Brgljez je mala ptica listopadnih šuma koja se kao jedina naša ptica spušta niz stablo glavom nadolje. Tako pronalazi insekte koje djetlići, koji se penju naviše, ne primijete. U jesen skriva sjemenke i lješnike u pukotine kore. Ulaz u duplju sužava blatom dok ne bude tačno njegove veličine, pa veće ptice ne mogu unutra.",
@@ -160,6 +208,10 @@
     {
       "id": "sumska-sova",
       "name": "Šumska sova",
+      "names": {
+        "ru": "Серая неясыть",
+        "en": "Tawny owl"
+      },
       "scientificName": "Strix aluco",
       "animalClass": "ptica",
       "explanation": "Šumska sova je najčešća sova listopadnih šuma Evrope i ima je i u Crnoj Gori. Gnijezdi se u dupljama starih stabala, pa joj trebaju stare šume. Lovi noću, a perje sa mekim rubovima omogućava joj da leti potpuno bešumno. Odlično čuje i u potpunom mraku, pa miša ulovi i kad ga ne vidi.",
@@ -173,6 +225,10 @@
     {
       "id": "eskulapov-smuk",
       "name": "Eskulapov smuk",
+      "names": {
+        "ru": "Эскулапов полоз",
+        "en": "Aesculapian snake"
+      },
       "scientificName": "Zamenis longissimus",
       "animalClass": "gmizavac",
       "explanation": "Eskulapov smuk je velika neotrovna zmija listopadnih šuma južne i srednje Evrope, a ima ga i u Crnoj Gori. Odlično se penje po drveću, a u dupljama i pukotinama kore traži ptičja jaja i glodare. Plijen guši obavijajući ga tijelom. Ime je dobio po starogrčkom bogu ljekarstva Eskulapu, čiji je štap obavijen zmijom.",
@@ -186,6 +242,10 @@
     {
       "id": "kornjaca-kutijasica",
       "name": "Kornjača kutijašica",
+      "names": {
+        "ru": "Каролинская коробчатая черепаха",
+        "en": "Common box turtle"
+      },
       "scientificName": "Terrapene carolina",
       "animalClass": "gmizavac",
       "explanation": "Kornjača kutijašica živi u listopadnim šumama istoka Sjeverne Amerike. Donji dio oklopa ima zglob, pa kornjača može potpuno da zatvori oklop kao kutiju i zaštiti glavu i noge. Hrani se pečurkama, glistama, puževima i šumskim plodovima. Zimu provodi ukopana u tlo i lišće, a može da doživi i više od 100 godina.",
@@ -199,6 +259,10 @@
     {
       "id": "sareni-dazdevnjak",
       "name": "Šareni daždevnjak",
+      "names": {
+        "ru": "Огненная саламандра",
+        "en": "Fire salamander"
+      },
       "scientificName": "Salamandra salamandra",
       "animalClass": "vodozemac",
       "explanation": "Šareni daždevnjak živi u vlažnim listopadnim šumama Evrope, posebno bukovim, pa i u Crnoj Gori. Upadljive žute i crne boje upozoravaju grabljivce da mu je koža otrovna. Danju se krije pod kamenjem i oborenim stablima, a izlazi noću i po kiši, kad lovi puževe i gliste. Ženka rađa larve u čistim šumskim potocima.",
@@ -212,6 +276,10 @@
     {
       "id": "jelenak",
       "name": "Jelenak",
+      "names": {
+        "ru": "Жук-олень",
+        "en": "Stag beetle"
+      },
       "scientificName": "Lucanus cervus",
       "animalClass": "beskicmenjak",
       "explanation": "Jelenak je najveća buba Evrope i živi u starim hrastovim šumama, pa i u Crnoj Gori. Mužjaci imaju ogromne vilice, slične jelenskim rogovima, kojima se bore za ženke. Larve se tri do pet godina razvijaju u trulom drvetu hrastovih panjeva i korijenja. Bez starih i trulih stabala jelenak ne može da opstane, pa je zaštićena vrsta.",
@@ -225,6 +293,10 @@
     {
       "id": "alpska-strizibuba",
       "name": "Alpska strižibuba",
+      "names": {
+        "ru": "Альпийский усач",
+        "en": "Rosalia longicorn"
+      },
       "scientificName": "Rosalia alpina",
       "animalClass": "beskicmenjak",
       "explanation": "Alpska strižibuba je plava buba sa crnim mrljama i veoma dugim pipcima. Živi u starim bukovim šumama, pa i u Crnoj Gori, uglavnom na planinama. Larve se nekoliko godina razvijaju u suvim i osunčanim bukovim stablima. Zbog sječe starih šuma postala je rijetka i zaštićena je u cijeloj Evropi.",
@@ -238,6 +310,10 @@
     {
       "id": "hrastova-strizibuba",
       "name": "Velika hrastova strižibuba",
+      "names": {
+        "ru": "Большой дубовый усач",
+        "en": "Great capricorn beetle"
+      },
       "scientificName": "Cerambyx cerdo",
       "animalClass": "beskicmenjak",
       "explanation": "Velika hrastova strižibuba je jedna od najvećih buba Evrope, a pipci mužjaka duži su od cijelog tijela. Živi u starim hrastovim šumama i šumarcima, pa i u Crnoj Gori. Larve se tri do pet godina razvijaju u drvetu starih, živih hrastova, kroz koje buše široke hodnike. U napuštenim hodnicima kasnije žive mnogi drugi insekti.",

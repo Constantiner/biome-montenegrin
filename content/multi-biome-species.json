@@ -3,6 +3,10 @@
     {
       "id": "jelen",
       "name": "Obični jelen",
+      "names": {
+        "ru": "Благородный олень",
+        "en": "Red deer"
+      },
       "scientificName": "Cervus elaphus",
       "animalClass": "sisar",
       "biomes": ["listopadne-sume", "visokoplaninski"],
@@ -19,6 +23,10 @@
     {
       "id": "plavi-kit",
       "name": "Plavi kit",
+      "names": {
+        "ru": "Синий кит",
+        "en": "Blue whale"
+      },
       "scientificName": "Balaenoptera musculus",
       "animalClass": "sisar",
       "biomes": ["mora-i-okeani", "polarne-oblasti"],
@@ -34,6 +42,10 @@
     {
       "id": "grbavi-kit",
       "name": "Grbavi kit",
+      "names": {
+        "ru": "Горбатый кит",
+        "en": "Humpback whale"
+      },
       "scientificName": "Megaptera novaeangliae",
       "animalClass": "sisar",
       "biomes": ["mora-i-okeani", "polarne-oblasti"],
@@ -49,6 +61,10 @@
     {
       "id": "orka",
       "name": "Orka (kit ubica)",
+      "names": {
+        "ru": "Косатка",
+        "en": "Orca"
+      },
       "scientificName": "Orcinus orca",
       "animalClass": "sisar",
       "biomes": ["mora-i-okeani", "polarne-oblasti"],
@@ -64,6 +80,10 @@
     {
       "id": "gepard",
       "name": "Gepard",
+      "names": {
+        "ru": "Гепард",
+        "en": "Cheetah"
+      },
       "scientificName": "Acinonyx jubatus",
       "animalClass": "sisar",
       "biomes": ["savane", "pustinje"],
@@ -79,6 +99,10 @@
     {
       "id": "los",
       "name": "Los",
+      "names": {
+        "ru": "Лось",
+        "en": "Moose"
+      },
       "scientificName": "Alces alces",
       "animalClass": "sisar",
       "biomes": ["tajga", "listopadne-sume"],
@@ -94,6 +118,10 @@
     {
       "id": "sjeverni-jelen",
       "name": "Sjeverni jelen (irvas)",
+      "names": {
+        "ru": "Северный олень",
+        "en": "Reindeer"
+      },
       "scientificName": "Rangifer tarandus",
       "animalClass": "sisar",
       "biomes": ["tundra", "tajga"],
@@ -109,6 +137,10 @@
     {
       "id": "arkticka-lisica",
       "name": "Polarna (arktička) lisica",
+      "names": {
+        "ru": "Песец",
+        "en": "Arctic fox"
+      },
       "scientificName": "Vulpes lagopus",
       "animalClass": "sisar",
       "biomes": ["tundra", "polarne-oblasti"],
@@ -124,6 +156,10 @@
     {
       "id": "vuk",
       "name": "Vuk",
+      "names": {
+        "ru": "Волк",
+        "en": "Wolf"
+      },
       "scientificName": "Canis lupus",
       "animalClass": "sisar",
       "biomes": ["tundra", "tajga", "listopadne-sume"],
@@ -139,6 +175,10 @@
     {
       "id": "mrki-medvjed",
       "name": "Mrki medvjed",
+      "names": {
+        "ru": "Бурый медведь",
+        "en": "Brown bear"
+      },
       "scientificName": "Ursus arctos",
       "animalClass": "sisar",
       "biomes": ["tundra", "tajga", "listopadne-sume", "visokoplaninski"],
@@ -154,6 +194,10 @@
     {
       "id": "lisica",
       "name": "Riđa lisica",
+      "names": {
+        "ru": "Рыжая лисица",
+        "en": "Red fox"
+      },
       "scientificName": "Vulpes vulpes",
       "animalClass": "sisar",
       "biomes": ["tajga", "listopadne-sume", "stepe", "mediteranski"],
@@ -169,6 +213,10 @@
     {
       "id": "divlja-svinja",
       "name": "Divlja svinja",
+      "names": {
+        "ru": "Кабан",
+        "en": "Wild boar"
+      },
       "scientificName": "Sus scrofa",
       "animalClass": "sisar",
       "biomes": ["listopadne-sume", "mediteranski"],
@@ -184,6 +232,10 @@
     {
       "id": "ris",
       "name": "Evroazijski ris",
+      "names": {
+        "ru": "Рысь",
+        "en": "Eurasian lynx"
+      },
       "scientificName": "Lynx lynx",
       "animalClass": "sisar",
       "biomes": ["tajga", "listopadne-sume"],
@@ -199,6 +251,10 @@
     {
       "id": "vjeverica",
       "name": "Evropska vjeverica",
+      "names": {
+        "ru": "Обыкновенная белка",
+        "en": "Red squirrel"
+      },
       "scientificName": "Sciurus vulgaris",
       "animalClass": "sisar",
       "biomes": ["tajga", "listopadne-sume"],
@@ -214,6 +270,10 @@
     {
       "id": "hermelin",
       "name": "Hermelin",
+      "names": {
+        "ru": "Горностай",
+        "en": "Stoat"
+      },
       "scientificName": "Mustela erminea",
       "animalClass": "sisar",
       "biomes": ["tundra", "tajga", "listopadne-sume", "visokoplaninski"],
@@ -229,6 +289,10 @@
     {
       "id": "cagalj",
       "name": "Čagalj",
+      "names": {
+        "ru": "Шакал",
+        "en": "Golden jackal"
+      },
       "scientificName": "Canis aureus",
       "animalClass": "sisar",
       "biomes": ["stepe", "mediteranski"],
@@ -244,6 +308,10 @@
     {
       "id": "kojot",
       "name": "Kojot",
+      "names": {
+        "ru": "Койот",
+        "en": "Coyote"
+      },
       "scientificName": "Canis latrans",
       "animalClass": "sisar",
       "biomes": ["listopadne-sume", "stepe", "pustinje"],
@@ -259,6 +327,10 @@
     {
       "id": "leopard",
       "name": "Leopard",
+      "names": {
+        "ru": "Леопард",
+        "en": "Leopard"
+      },
       "scientificName": "Panthera pardus",
       "animalClass": "sisar",
       "biomes": ["savane", "tropske-kisne-sume"],
@@ -274,6 +346,10 @@
     {
       "id": "tigar",
       "name": "Tigar",
+      "names": {
+        "ru": "Тигр",
+        "en": "Tiger"
+      },
       "scientificName": "Panthera tigris",
       "animalClass": "sisar",
       "biomes": ["tajga", "listopadne-sume", "tropske-kisne-sume"],
@@ -289,6 +365,10 @@
     {
       "id": "puma",
       "name": "Puma",
+      "names": {
+        "ru": "Пума",
+        "en": "Puma"
+      },
       "scientificName": "Puma concolor",
       "animalClass": "sisar",
       "biomes": ["pustinje", "tropske-kisne-sume", "visokoplaninski"],
@@ -304,6 +384,10 @@
     {
       "id": "simpanza",
       "name": "Šimpanza",
+      "names": {
+        "ru": "Шимпанзе",
+        "en": "Chimpanzee"
+      },
       "scientificName": "Pan troglodytes",
       "animalClass": "sisar",
       "biomes": ["savane", "tropske-kisne-sume"],
@@ -319,6 +403,10 @@
     {
       "id": "africki-bivo",
       "name": "Afrički bivo",
+      "names": {
+        "ru": "Африканский буйвол",
+        "en": "African buffalo"
+      },
       "scientificName": "Syncerus caffer",
       "animalClass": "sisar",
       "biomes": ["savane", "tropske-kisne-sume"],
@@ -334,6 +422,10 @@
     {
       "id": "crveni-kengur",
       "name": "Crveni kengur",
+      "names": {
+        "ru": "Рыжий кенгуру",
+        "en": "Red kangaroo"
+      },
       "scientificName": "Osphranter rufus",
       "animalClass": "sisar",
       "biomes": ["pustinje", "savane"],
@@ -350,6 +442,10 @@
     {
       "id": "guanako",
       "name": "Gvanako",
+      "names": {
+        "ru": "Гуанако",
+        "en": "Guanaco"
+      },
       "scientificName": "Lama guanicoe",
       "animalClass": "sisar",
       "biomes": ["stepe", "pustinje", "visokoplaninski"],
@@ -365,6 +461,10 @@
     {
       "id": "suri-orao",
       "name": "Suri orao",
+      "names": {
+        "ru": "Беркут",
+        "en": "Golden eagle"
+      },
       "scientificName": "Aquila chrysaetos",
       "animalClass": "ptica",
       "biomes": ["tundra", "stepe", "visokoplaninski"],
@@ -380,6 +480,10 @@
     {
       "id": "sivi-soko",
       "name": "Sivi soko",
+      "names": {
+        "ru": "Сапсан",
+        "en": "Peregrine falcon"
+      },
       "scientificName": "Falco peregrinus",
       "animalClass": "ptica",
       "biomes": ["tundra", "mediteranski", "visokoplaninski"],
@@ -394,6 +498,10 @@
     {
       "id": "gavran",
       "name": "Gavran",
+      "names": {
+        "ru": "Ворон",
+        "en": "Raven"
+      },
       "scientificName": "Corvus corax",
       "animalClass": "ptica",
       "biomes": ["tundra", "tajga", "pustinje", "visokoplaninski"],
@@ -408,6 +516,10 @@
     {
       "id": "buljina",
       "name": "Buljina",
+      "names": {
+        "ru": "Филин",
+        "en": "Eagle-owl"
+      },
       "scientificName": "Bubo bubo",
       "animalClass": "ptica",
       "biomes": ["tajga", "listopadne-sume", "mediteranski", "visokoplaninski"],
@@ -423,6 +535,10 @@
     {
       "id": "bijela-roda",
       "name": "Bijela roda",
+      "names": {
+        "ru": "Белый аист",
+        "en": "White stork"
+      },
       "scientificName": "Ciconia ciconia",
       "animalClass": "ptica",
       "biomes": ["stepe", "savane", "kopnene-vode"],
@@ -438,6 +554,10 @@
     {
       "id": "arkticka-cigra",
       "name": "Arktička čigra",
+      "names": {
+        "ru": "Полярная крачка",
+        "en": "Arctic tern"
+      },
       "scientificName": "Sterna paradisaea",
       "animalClass": "ptica",
       "biomes": ["tundra", "mora-i-okeani"],
@@ -453,6 +573,10 @@
     {
       "id": "lasta",
       "name": "Seoska lasta",
+      "names": {
+        "ru": "Деревенская ласточка",
+        "en": "Barn swallow"
+      },
       "scientificName": "Hirundo rustica",
       "animalClass": "ptica",
       "biomes": ["stepe", "savane"],
@@ -468,6 +592,10 @@
     {
       "id": "sarka",
       "name": "Šarka",
+      "names": {
+        "ru": "Обыкновенная гадюка",
+        "en": "Adder"
+      },
       "scientificName": "Vipera berus",
       "animalClass": "gmizavac",
       "biomes": ["tajga", "listopadne-sume", "visokoplaninski"],
@@ -483,6 +611,10 @@
     {
       "id": "poskok",
       "name": "Poskok",
+      "names": {
+        "ru": "Носатая гадюка",
+        "en": "Nose-horned viper"
+      },
       "scientificName": "Vipera ammodytes",
       "animalClass": "gmizavac",
       "biomes": ["mediteranski", "visokoplaninski"],
@@ -499,6 +631,10 @@
     {
       "id": "bjelouska",
       "name": "Bjelouška",
+      "names": {
+        "ru": "Обыкновенный уж",
+        "en": "Grass snake"
+      },
       "scientificName": "Natrix natrix",
       "animalClass": "gmizavac",
       "biomes": ["listopadne-sume", "kopnene-vode"],
@@ -514,6 +650,10 @@
     {
       "id": "krastaca",
       "name": "Obična krastača",
+      "names": {
+        "ru": "Серая жаба",
+        "en": "Common toad"
+      },
       "scientificName": "Bufo bufo",
       "animalClass": "vodozemac",
       "biomes": ["tajga", "listopadne-sume", "kopnene-vode"],
@@ -529,6 +669,10 @@
     {
       "id": "atlantski-losos",
       "name": "Atlantski losos",
+      "names": {
+        "ru": "Атлантический лосось",
+        "en": "Atlantic salmon"
+      },
       "scientificName": "Salmo salar",
       "animalClass": "riba",
       "biomes": ["mora-i-okeani", "kopnene-vode"],
@@ -545,6 +689,10 @@
     {
       "id": "jegulja",
       "name": "Evropska jegulja",
+      "names": {
+        "ru": "Речной угорь",
+        "en": "European eel"
+      },
       "scientificName": "Anguilla anguilla",
       "animalClass": "riba",
       "biomes": ["mora-i-okeani", "kopnene-vode"],
@@ -561,6 +709,10 @@
     {
       "id": "pcela",
       "name": "Medonosna pčela",
+      "names": {
+        "ru": "Медоносная пчела",
+        "en": "Honey bee"
+      },
       "scientificName": "Apis mellifera",
       "animalClass": "beskicmenjak",
       "biomes": ["listopadne-sume", "stepe", "mediteranski"],

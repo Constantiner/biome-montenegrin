@@ -5,6 +5,7 @@ import type { MultiBiomeEntry, SpeciesEntry } from './types';
 const base: SpeciesEntry = {
   id: 'x',
   name: 'X',
+  names: { ru: 'икс', en: 'ex' },
   scientificName: 'Genus species',
   animalClass: 'sisar',
   rank: 5,

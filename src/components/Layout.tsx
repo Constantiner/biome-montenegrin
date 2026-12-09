@@ -10,10 +10,12 @@ function sectionOf(route: Route): Section {
     case 'start':
     case 'quiz':
     case 'results':
+    case 'meet':
       return 'quiz';
     case 'atlas':
     case 'biome':
     case 'species':
+    case 'biome-meet':
       return 'atlas';
     case 'sources':
     case 'credits':

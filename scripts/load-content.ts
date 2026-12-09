@@ -21,6 +21,8 @@ export const MULTI_BIOME_PATH = join(CONTENT_DIR, MULTI_BIOME_FILE);
 
 /** The multi-biome species file has at least this many species, every biome covered. */
 export const MIN_MULTI_BIOME_SPECIES = 30;
+/** Each biome needs this many core species, so level "Osnovno" can cover it. */
+export const MIN_CORE_SPECIES = 5;
 
 function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -61,6 +63,7 @@ export function loadValidationInput(): ValidationInput {
     speciesFiles: loadSpeciesFiles(),
     multiBiome: loadMultiBiomeFile(),
     minMultiBiomeSpecies: MIN_MULTI_BIOME_SPECIES,
+    minCoreSpecies: MIN_CORE_SPECIES,
     credits: loadCredits(),
     exceptions: readJson<ExceptionsFile>(join(CONTENT_DIR, 'exceptions.json')),
     photoExists: (id) => existsSync(join(IMAGES_DIR, `${id}.jpg`)),

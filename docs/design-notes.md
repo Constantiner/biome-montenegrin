@@ -34,10 +34,14 @@ Ratios computed with the WCAG (Web Content Accessibility Guidelines) 2.2 relativ
 | Missed biome mark on surface        | `#1b6e37` on `#ffffff` | 6.30 : 1  | `#7bd394` on `#1a232a` | 8.79 : 1  | 4.5 : 1 | yes |
 | "glavni biom" tag on right answer   | `#1d5f8c` on `#e3f3e8` | 5.95 : 1  | `#84bde6` on `#173323` | 6.78 : 1  | 4.5 : 1 | yes |
 | "glavni biom" tag on surface        | `#1d5f8c` on `#ffffff` | 6.85 : 1  | `#84bde6` on `#1a232a` | 7.89 : 1  | 4.5 : 1 | yes |
+| Core badge star on page (non-text)  | `#8a5300` on `#f5f7f8` | 5.89 : 1  | `#f0bd5e` on `#11181d` | 10.36 : 1 | 3 : 1   | yes |
+| "Core set finished" message         | `#18232b` on `#e3f3e8` | 13.89 : 1 | `#e5ebee` on `#173323` | 11.37 : 1 | 4.5 : 1 | yes |
 | Focus ring on page (non-text)       | `#1d5f8c` on `#f5f7f8` | 6.37 : 1  | `#9fd0f2` on `#11181d` | 10.90 : 1 | 3 : 1   | yes |
 
 Right and wrong answers are also marked with an icon and the words "Tačno" and "Netačno", so they can be told apart without colour. In a multi-biome question, a biome that was not ticked but is correct gets a dashed green border, a check icon and the words "tačan odgovor"; the "Skoro!" verdict has its own icon (an open circle) and word, besides its amber colour.
 
 In multi-biome questions the checkbox sits at the end of each row, so the key badge, swatch and biome name stay where they are in single-biome questions and the list does not move between kinds of question.
+
+In a reverse question the four species cards use the same marks as the biome rows: green border and fill with "Tačno", red with "Netačno", and for the right species when another was picked a dashed green border with "tačan odgovor". The core badge is a star icon with a text alternative ("osnovne životinje naučene"), so it does not rely on its amber colour either.
 
 If a colour token changes, recompute its row and update this table.

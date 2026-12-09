@@ -6,14 +6,18 @@ import { Credit } from '../components/Credit';
 import { AlmostIcon, CheckIcon, CrossIcon } from '../components/Icons';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { Photo } from '../components/Photo';
+import { RevealNames } from '../components/RevealNames';
 import {
   currentQuestion,
   currentStreak,
   isMultiQuestion,
+  isSpeciesQuestion,
   roundPosition,
   STREAK_MIN,
+  type BiomeQuestion,
   type QuizState,
 } from '../quiz/reducer';
+import { ReverseQuiz } from './ReverseQuiz';
 import { t } from '../texts';
 
 interface Props {
@@ -24,11 +28,13 @@ interface Props {
   onToggle: (biome: BiomeId) => void;
   /** Checks a multi-biome answer. */
   onCheck: () => void;
+  /** Answers a reverse question. */
+  onPick: (speciesId: string) => void;
   onNext: () => void;
 }
 
 /** Keys typed into these go to the field, not to the quiz. Checkboxes take quiz keys. */
-function isTyping(target: EventTarget | null): boolean {
+export function isTyping(target: EventTarget | null): boolean {
   return (
     target instanceof HTMLElement &&
     target.closest('input:not([type="checkbox"]), textarea, select, [contenteditable="true"]') !==
@@ -38,14 +44,57 @@ function isTyping(target: EventTarget | null): boolean {
 
 const names = (ids: readonly BiomeId[]) => ids.map((id) => getBiome(id).name).join(', ');
 
-export function QuizScreen({ state, onChoose, onToggle, onCheck, onNext }: Props) {
-  const question = currentQuestion(state);
-  const species = question ? findSpecies(question.speciesId) : undefined;
+/** "7 / 20", or the repeat badge with "1 / 3", with a full sentence for screen readers. */
+export function QuizProgress({ state }: { state: QuizState }) {
+  const pos = roundPosition(state);
+  return (
+    <p className="quiz__progress">
+      {state.stage === 'repeat' && <span className="badge">{t.quiz.repeatBadge}</span>}
+      <span aria-hidden="true">{t.quiz.progress(pos.n, pos.total)}</span>
+      <span className="visually-hidden">
+        {state.stage === 'repeat'
+          ? t.quiz.repeatLabel(pos.n, pos.total)
+          : t.quiz.progressLabel(pos.n, pos.total)}
+      </span>
+    </p>
+  );
+}
+
+/** True on the first question of a round: the page has just opened, so focus stays where it is. */
+export function isRoundStart(state: QuizState): boolean {
+  return state.stage === 'main' && state.index === 0;
+}
+
+/** The question on screen: a reverse question, or a question about the biomes of one species. */
+export function QuizScreen(props: Props) {
+  const question = currentQuestion(props.state);
+  if (!question) return null;
+  return isSpeciesQuestion(question) ? (
+    <ReverseQuiz
+      state={props.state}
+      question={question}
+      onPick={props.onPick}
+      onNext={props.onNext}
+    />
+  ) : (
+    <BiomeQuiz {...props} question={question} />
+  );
+}
+
+function BiomeQuiz({
+  state,
+  question,
+  onChoose,
+  onToggle,
+  onCheck,
+  onNext,
+}: Props & { question: BiomeQuestion }) {
+  const species = findSpecies(question.speciesId);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const verdictRef = useRef<HTMLHeadingElement>(null);
   const answered = state.status === 'answered';
-  const multi = question ? isMultiQuestion(question) : false;
+  const multi = isMultiQuestion(question);
   // The question a "tick at least one" message belongs to; a new question clears it.
   const questionKey = `${state.stage}-${state.index}`;
   const [needOneFor, setNeedOneFor] = useState<string | null>(null);
@@ -92,7 +141,8 @@ export function QuizScreen({ state, onChoose, onToggle, onCheck, onNext }: Props
   }, [state.status, state.chosen.length, multi, questionKey, onChoose, onToggle, onCheck, onNext]);
 
   // A new question: start reading at the species name.
-  const firstQuestion = useRef(true);
+  // Mounted again after a reverse question, so "first" is known from the round, not the mount.
+  const firstQuestion = useRef(isRoundStart(state));
   useEffect(() => {
     if (firstQuestion.current) {
       firstQuestion.current = false;
@@ -116,9 +166,8 @@ export function QuizScreen({ state, onChoose, onToggle, onCheck, onNext }: Props
     }
   }, [answered, multi]);
 
-  if (!question || !species) return null;
+  if (!species) return null;
 
-  const pos = roundPosition(state);
   const outcome = state.outcome;
   const congratulation = t.quiz.congratulations[state.index % t.quiz.congratulations.length];
   const streak = currentStreak(state);
@@ -163,15 +212,7 @@ export function QuizScreen({ state, onChoose, onToggle, onCheck, onNext }: Props
   return (
     <div className="quiz">
       <div className="quiz__question">
-        <p className="quiz__progress">
-          {state.stage === 'repeat' && <span className="badge">{t.quiz.repeatBadge}</span>}
-          <span aria-hidden="true">{t.quiz.progress(pos.n, pos.total)}</span>
-          <span className="visually-hidden">
-            {state.stage === 'repeat'
-              ? t.quiz.repeatLabel(pos.n, pos.total)
-              : t.quiz.progressLabel(pos.n, pos.total)}
-          </span>
-        </p>
+        <QuizProgress state={state} />
         <Photo key={species.id} species={species} className="quiz__photo" />
         <h1 ref={headingRef} tabIndex={-1} className="quiz__name">
           {species.name}
@@ -179,6 +220,7 @@ export function QuizScreen({ state, onChoose, onToggle, onCheck, onNext }: Props
         <p className="quiz__scientific">
           <i lang="la">{species.scientificName}</i>
         </p>
+        <RevealNames key={questionKey} names={species.names} />
         <p className="quiz__ask" id="pitanje">
           {multi ? t.quiz.questionMulti : t.quiz.question}
           {multi && <span className="quiz__hint"> {t.quiz.multiHint(question.biomes.length)}</span>}

@@ -42,7 +42,7 @@ Wherever one species is presented, on its atlas page and in "Upoznaj životinje"
 
 #### Scenario: Revealed on request
 - **WHEN** the pupil presses "Prikaži prevod" on the page of the wolf
-- **THEN** "волк" and "wolf" are shown, with no language labels
+- **THEN** "Волк" and "Wolf" are shown, with no language labels
 
 #### Scenario: Hidden again on the next species
 - **WHEN** the pupil has revealed the names and moves to the next species

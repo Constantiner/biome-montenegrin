@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { catalog, speciesOfBiome } from '../content/catalog';
+import { StarIcon } from '../components/Icons';
+import { catalog } from '../content/catalog';
 import type { BiomeId } from '../content/types';
 import { BIOME_GROUPS } from '../content/types';
+import { biomeCoreDone, biomeCount, levelCount, speciesAtLevel } from '../quiz/learning';
+import { ROUND_SIZES, type Level, type RoundSize, type Settings } from '../quiz/settings';
 import { t } from '../texts';
 
 interface Props {
@@ -9,6 +12,9 @@ interface Props {
   onChosenChange: (biomes: BiomeId[]) => void;
   /** Ids of the species learned on this device. */
   learned: ReadonlySet<string>;
+  /** Level and round length, remembered on the device. */
+  settings: Settings;
+  onSettingsChange: (settings: Settings) => void;
   roundInProgress: boolean;
   onStart: () => void;
   onReset: () => void;
@@ -18,6 +24,8 @@ export function StartScreen({
   chosen,
   onChosenChange,
   learned,
+  settings,
+  onSettingsChange,
   roundInProgress,
   onStart,
   onReset,
@@ -31,12 +39,15 @@ export function StartScreen({
     if (confirming) cancelRef.current?.focus();
   }, [confirming]);
   const chosenSet = new Set(chosen);
-  // A multi-biome species counts in each of its biomes, and once in the total.
-  const learnedCount = catalog.species.filter((s) => learned.has(s.id)).length;
-  function biomeCount(id: BiomeId) {
-    const list = speciesOfBiome(id);
-    return { n: list.filter((s) => learned.has(s.id)).length, total: list.length };
-  }
+  // A multi-biome species counts in each of its biomes, and once in each total.
+  const { level, roundSize } = settings;
+  const allCount = levelCount(catalog.species, 'all', learned);
+  const coreCount = levelCount(catalog.species, 'core', learned);
+  const coreOfChosen = speciesAtLevel(catalog.species, 'core').filter((s) =>
+    s.biomes.some((b) => chosenSet.has(b)),
+  );
+  const coreFinished =
+    level === 'core' && coreOfChosen.length > 0 && coreOfChosen.every((s) => learned.has(s.id));
   const all = catalog.biomes.map((b) => b.id);
 
   function toggle(id: BiomeId) {
@@ -99,7 +110,8 @@ export function StartScreen({
                 {catalog.biomes
                   .filter((b) => b.group === group)
                   .map((b) => {
-                    const { n, total } = biomeCount(b.id);
+                    const { learned: n, total } = biomeCount(catalog.species, b.id, level, learned);
+                    const done = biomeCoreDone(catalog.species, b.id, learned);
                     // The count sits outside the label, so the checkbox is named by the biome alone.
                     return (
                       <li key={b.id} className="start__biome">
@@ -112,6 +124,12 @@ export function StartScreen({
                           <span className="swatch" data-biome={b.id} aria-hidden="true" />
                           {b.name}
                         </label>
+                        {done && (
+                          <span className="start__badge" data-biome-done={b.id}>
+                            <StarIcon />
+                            <span className="visually-hidden">{t.start.biomeDone}</span>
+                          </span>
+                        )}
                         <span className="start__count" data-biome-count={b.id}>
                           <span aria-hidden="true">{t.start.learnedInBiome(n, total)}</span>
                           <span className="visually-hidden">
@@ -130,6 +148,46 @@ export function StartScreen({
             </p>
           )}
         </fieldset>
+        <div className="start__options">
+          <fieldset className="choice">
+            <legend>{t.start.level}</legend>
+            {(
+              [
+                ['core', t.start.levelCore, t.start.levelCoreHint],
+                ['all', t.start.levelAll, t.start.levelAllHint],
+              ] as const
+            ).map(([value, label, hint]) => (
+              <label key={value} className="choice__option">
+                <input
+                  type="radio"
+                  name="nivo"
+                  value={value}
+                  checked={level === value}
+                  onChange={() => onSettingsChange({ ...settings, level: value as Level })}
+                />
+                <span>
+                  {label} <span className="choice__hint">({hint})</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="choice">
+            <legend>{t.start.roundSize}</legend>
+            {ROUND_SIZES.map((n) => (
+              <label key={n} className="choice__option">
+                <input
+                  type="radio"
+                  name="broj-pitanja"
+                  value={n}
+                  checked={roundSize === n}
+                  onChange={() => onSettingsChange({ ...settings, roundSize: n as RoundSize })}
+                />
+                <span>{n}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        {coreFinished && <p className="start__finished">{t.start.coreDone}</p>}
         <p>
           <button type="submit" className="button button--primary button--large">
             {t.start.startRound}
@@ -137,8 +195,16 @@ export function StartScreen({
         </p>
       </form>
 
+      <p className="start__meet">
+        <a className="button button--quiet" href="#/upoznaj/1">
+          {t.meet.title}
+        </a>{' '}
+        <span className="start__hint">{t.meet.startHint}</span>
+      </p>
+
       <section className="start__progress">
-        <p>{t.start.learned(learnedCount, catalog.species.length)}</p>
+        <p className="start__goal">{t.start.coreGoal(coreCount.learned, coreCount.total)}</p>
+        <p>{t.start.learned(allCount.learned, allCount.total)}</p>
         {!confirming ? (
           <button
             type="button"

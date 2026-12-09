@@ -48,10 +48,21 @@ export interface Source {
   url: string;
 }
 
+/**
+ * The species' common name in Russian (Cyrillic) and English (Latin script). Shown only when
+ * the pupil asks for a translation; nothing else is translated, into no other language.
+ */
+export interface SpeciesNames {
+  ru: string;
+  en: string;
+}
+
 /** A species as the app uses it, whichever content file it comes from. */
 export interface Species {
   id: string;
   name: string;
+  /** Russian and English names, revealed on request. */
+  names: SpeciesNames;
   scientificName: string;
   animalClass: AnimalClass;
   /** Every biome the species regularly breeds or feeds in, in the fixed biome order. */
@@ -90,6 +101,14 @@ export interface MultiBiomeEntry extends SpeciesEntry {
 /** content/multi-biome-species.json */
 export interface MultiBiomeFile {
   species: MultiBiomeEntry[];
+}
+
+/** Species of this rank or higher form the core set: the animals to learn first. */
+export const CORE_RANK = 6;
+
+/** True for a core species (level "Osnovno"). */
+export function isCore(s: Pick<Species, 'rank'>): boolean {
+  return s.rank >= CORE_RANK;
 }
 
 /** True for a species that lives in more than one biome. */

@@ -4,6 +4,10 @@
     {
       "id": "orangutan",
       "name": "Bornejski orangutan",
+      "names": {
+        "ru": "Калимантанский орангутан",
+        "en": "Bornean orangutan"
+      },
       "scientificName": "Pongo pygmaeus",
       "animalClass": "sisar",
       "explanation": "Bornejski orangutan živi u tropskim kišnim šumama ostrva Borneo i najveća je životinja koja gotovo cijeli život provodi na drveću. Ruke su mu duže od nogu, pa se lako kreće sa grane na granu. Svake večeri pravi novo gnijezdo od grana u krošnjama. Hrani se uglavnom plodovima, a pošto se šume sijeku zbog plantaža palme uljarice, veoma je ugrožen.",
@@ -18,6 +22,10 @@
     {
       "id": "gorila",
       "name": "Zapadna gorila",
+      "names": {
+        "ru": "Западная горилла",
+        "en": "Western gorilla"
+      },
       "scientificName": "Gorilla gorilla",
       "animalClass": "sisar",
       "explanation": "Zapadna gorila živi u tropskim kišnim šumama i močvarnim šumama centralne Afrike. Najveći je primat na svijetu, ali je mirna biljojedka koja jede lišće, stabljike i plodove. Grupu vodi stariji mužjak, kome dlaka na leđima posijedi, pa ga zovu srebrnoleđi. Pošto u kišnoj šumi biljne hrane ima cijele godine, gorile ne moraju da sele.",
@@ -31,6 +39,10 @@
     {
       "id": "bonobo",
       "name": "Bonobo",
+      "names": {
+        "ru": "Бонобо",
+        "en": "Bonobo"
+      },
       "scientificName": "Pan paniscus",
       "animalClass": "sisar",
       "explanation": "Bonobo živi samo u tropskim kišnim šumama južno od rijeke Kongo. Srodnik je šimpanze, a ove dvije vrste su najbliži živi srodnici čovjeka. Hrani se uglavnom plodovima šume, a spava u gnijezdima na drveću. Grupe bonoba poznate su po tome što svađe rješavaju miroljubivo.",
@@ -44,6 +56,10 @@
     {
       "id": "okapi",
       "name": "Okapi",
+      "names": {
+        "ru": "Окапи",
+        "en": "Okapi"
+      },
       "scientificName": "Okapia johnstoni",
       "animalClass": "sisar",
       "explanation": "Okapi živi samo u gustim tropskim kišnim šumama Demokratske Republike Kongo. Srodnik je žirafe, a pruge na nogama skrivaju ga u šarenoj igri svjetla i sjenki u šumi. Dugim plavim jezikom kida lišće, a jezikom čisti i uši. Plah je i živi skriveno, pa su ga naučnici otkrili tek 1901. godine.",
@@ -58,6 +74,10 @@
     {
       "id": "lijenivac",
       "name": "Troprsti lijenivac",
+      "names": {
+        "ru": "Бурогорлый ленивец",
+        "en": "Brown-throated sloth"
+      },
       "scientificName": "Bradypus variegatus",
       "animalClass": "sisar",
       "explanation": "Troprsti lijenivac živi u krošnjama tropskih kišnih šuma Srednje i Južne Amerike. Hrani se lišćem, koje daje malo energije, pa se kreće veoma sporo i spava i po 15 sati dnevno. Visi na granama, zakačen dugim kandžama. U njegovom krznu rastu alge, pa je zelenkast i teško se uočava među lišćem.",
@@ -71,6 +91,10 @@
     {
       "id": "majmun-pauk",
       "name": "Crnoruki majmun pauk",
+      "names": {
+        "ru": "Коата Жоффруа",
+        "en": "Geoffroy's spider monkey"
+      },
       "scientificName": "Ateles geoffroyi",
       "animalClass": "sisar",
       "explanation": "Crnoruki majmun pauk živi u krošnjama tropskih kišnih šuma Srednje Amerike. Ima duge ruke i noge i rep kojim se hvata za grane kao petom rukom. Na donjoj strani repa nema dlake, pa rep čvrsto drži granu. Rijetko silazi na tlo, a hrani se zrelim plodovima i rasijava sjemenke drveća.",
@@ -84,6 +108,10 @@
     {
       "id": "gibon",
       "name": "Bjeloruki gibon",
+      "names": {
+        "ru": "Белорукий гиббон",
+        "en": "Lar gibbon"
+      },
       "scientificName": "Hylobates lar",
       "animalClass": "sisar",
       "explanation": "Bjeloruki gibon živi u krošnjama tropskih kišnih šuma jugoistočne Azije. Kreće se njišući se na dugim rukama sa grane na granu, i to brzinom do 50 kilometara na sat. Svakog jutra mužjak i ženka zajedno glasno pjevaju, da bi druge gibone upozorili da je to njihova teritorija. Gotovo nikad ne silazi na tlo.",
@@ -97,6 +125,10 @@
     {
       "id": "avetnjak",
       "name": "Filipinski avetnjak",
+      "names": {
+        "ru": "Филиппинский долгопят",
+        "en": "Philippine tarsier"
+      },
       "scientificName": "Carlito syrichta",
       "animalClass": "sisar",
       "explanation": "Filipinski avetnjak je mali primat iz tropskih kišnih šuma Filipina. Ima ogromne oči, od kojih je svako veće od njegovog mozga, pa odlično vidi noću, kad lovi insekte. Oči ne može da pokreće, ali okreće glavu za skoro pun krug. Dugim prstima i nogama skače sa stabla na stablo.",
@@ -110,6 +142,10 @@
     {
       "id": "malajski-tapir",
       "name": "Malajski tapir",
+      "names": {
+        "ru": "Чепрачный тапир",
+        "en": "Malayan tapir"
+      },
       "scientificName": "Tapirus indicus",
       "animalClass": "sisar",
       "explanation": "Malajski tapir živi u tropskim kišnim šumama Malajskog poluostrva i Sumatre. Crno-bijele šare ga u mraku šume čine neprimjetnim, jer razbijaju oblik tijela. Kratkom surlom kida lišće i plodove. Odlično pliva i bježi od opasnosti u vodu.",
@@ -124,6 +160,10 @@
     {
       "id": "tukan-duginog-kljuna",
       "name": "Tukan duginog kljuna",
+      "names": {
+        "ru": "Радужный тукан",
+        "en": "Keel-billed toucan"
+      },
       "scientificName": "Ramphastos sulfuratus",
       "animalClass": "ptica",
       "explanation": "Tukan duginog kljuna živi u tropskim kišnim šumama Srednje Amerike. Veliki šareni kljun je lagan jer je šupalj, a njime dohvata plodove na tankim granama do kojih ne može da priđe. Kroz kljun odaje toplotu, pa se lakše hladi. Gnijezdi se u dupljama drveća, a jedući plodove rasijava sjemenke po šumi.",
@@ -137,6 +177,10 @@
     {
       "id": "crvena-ara",
       "name": "Crvena ara (ara makao)",
+      "names": {
+        "ru": "Красный ара",
+        "en": "Scarlet macaw"
+      },
       "scientificName": "Ara macao",
       "animalClass": "ptica",
       "explanation": "Crvena ara je veliki papagaj iz tropskih kišnih šuma Srednje i Južne Amerike. Snažnim kljunom lomi i najtvrđe orahe. Grupe ara jedu glinu sa obala rijeka, koja im vjerovatno pomaže da neutrališu otrove iz nezrelih plodova i daje im so. Parovi ostaju zajedno cijeli život, a gnijezde se u dupljama visokih stabala.",
@@ -150,6 +194,10 @@
     {
       "id": "harpija",
       "name": "Harpija",
+      "names": {
+        "ru": "Гарпия",
+        "en": "Harpy eagle"
+      },
       "scientificName": "Harpia harpyja",
       "animalClass": "ptica",
       "explanation": "Harpija je jedan od najvećih i najjačih orlova na svijetu i živi u tropskim kišnim šumama Srednje i Južne Amerike. Kandže su joj duže od kandži medvjeda, a lovi lijenivce i majmune u krošnjama. Ima kratka i široka krila, pa se lako probija između grana. Gnijezdi se na najvišim stablima koja se izdižu iznad krošnji.",
@@ -163,6 +211,10 @@
     {
       "id": "rajska-ptica",
       "name": "Rajska ptica",
+      "names": {
+        "ru": "Райская птица",
+        "en": "Raggiana bird-of-paradise"
+      },
       "scientificName": "Paradisaea raggiana",
       "animalClass": "ptica",
       "explanation": "Rajska ptica živi u tropskim kišnim šumama Nove Gvineje. Mužjaci imaju dugo i raskošno perje, a da bi privukli ženke, okupljaju se na granama, plešu i pokazuju perje. U kišnoj šumi hrane ima cijele godine i grabljivaca je malo, pa mužjaci mogu da imaju tako upadljivo perje. Hrani se plodovima i insektima.",
@@ -176,6 +228,10 @@
     {
       "id": "kazuar",
       "name": "Kazuar",
+      "names": {
+        "ru": "Шлемоносный казуар",
+        "en": "Southern cassowary"
+      },
       "scientificName": "Casuarius casuarius",
       "animalClass": "ptica",
       "explanation": "Kazuar je velika ptica koja ne leti i živi u tropskim kišnim šumama Nove Gvineje i sjeveroistočne Australije. Na glavi ima rožnatu kapu koja ga štiti dok se probija kroz gustu šumu. Hrani se plodovima koji padnu na tlo, pa raznosi sjemenke stotina vrsta drveća. Unutrašnji prst ima kandžu dugu i desetak centimetara, pa može biti opasan.",
@@ -189,6 +245,10 @@
     {
       "id": "smaragdni-udav",
       "name": "Smaragdni udav",
+      "names": {
+        "ru": "Собакоголовый удав",
+        "en": "Emerald tree boa"
+      },
       "scientificName": "Corallus caninus",
       "animalClass": "gmizavac",
       "explanation": "Smaragdni udav živi u krošnjama tropskih kišnih šuma Amazonije. Jarko zelena boja sa bijelim šarama skriva ga u lišću. Danju se odmara obavijen oko grane, a noću lovi ptice i male sisare. Na usnama ima jamice koje osjećaju toplotu, pa plijen pronalazi i u potpunom mraku.",
@@ -202,6 +262,10 @@
     {
       "id": "leteci-zmaj",
       "name": "Leteći zmaj",
+      "names": {
+        "ru": "Летучий дракон",
+        "en": "Flying dragon"
+      },
       "scientificName": "Draco volans",
       "animalClass": "gmizavac",
       "explanation": "Leteći zmaj je gušter iz tropskih kišnih šuma jugoistočne Azije. Sa strane tijela ima kožnu opnu razapetu na produženim rebrima, koju raširi kao krila i klizi sa drveta na drvo i do 60 metara daleko. Tako ne mora da silazi na tlo, gdje ima više grabljivaca. Hrani se mravima koje lovi na stablima.",
@@ -215,6 +279,10 @@
     {
       "id": "otrovna-zaba",
       "name": "Plava otrovna žaba",
+      "names": {
+        "ru": "Пятнистый древолаз",
+        "en": "Dyeing poison dart frog"
+      },
       "scientificName": "Dendrobates tinctorius",
       "animalClass": "vodozemac",
       "explanation": "Plava otrovna žaba živi u tropskim kišnim šumama sjevera Južne Amerike. Njena koža luči jak otrov, a jarke boje upozoravaju grabljivce da je ne diraju. Otrov dobija iz otrovnih mrava i drugih insekata kojima se hrani, pa u zatočeništvu nije otrovna. Mužjak nosi punoglavce na leđima do malih bazena vode u biljkama.",
@@ -229,6 +297,10 @@
     {
       "id": "crvenooka-gatalinka",
       "name": "Crvenooka gatalinka",
+      "names": {
+        "ru": "Красноглазая квакша",
+        "en": "Red-eyed tree frog"
+      },
       "scientificName": "Agalychnis callidryas",
       "animalClass": "vodozemac",
       "explanation": "Crvenooka gatalinka živi u tropskim kišnim šumama Srednje Amerike. Danju spava na donjoj strani lista, sa nogama skupljenim uz zeleno tijelo, pa se teško vidi. Kad je grabljivac uznemiri, naglo otvori crvene oči i pokaže narandžaste noge, pa ga zbuni. Jaja polaže na lišće iznad vode, a punoglavci padaju pravo u vodu.",
@@ -242,6 +314,10 @@
     {
       "id": "plavi-morfo",
       "name": "Plavi morfo",
+      "names": {
+        "ru": "Голубая морфо",
+        "en": "Blue morpho"
+      },
       "scientificName": "Morpho peleides",
       "animalClass": "beskicmenjak",
       "explanation": "Plavi morfo je veliki leptir iz tropskih kišnih šuma Srednje i Južne Amerike. Plava boja krila ne potiče od pigmenta, nego od sitnih ljuspica koje odbijaju svjetlost. Kad leti, krila bljeskaju plavo, a kad sjedne i sklopi ih, vidi se smeđa donja strana sa šarama nalik očima. Odrasli leptiri piju sok trulog voća.",
@@ -255,6 +331,10 @@
     {
       "id": "mrav-lisnorezac",
       "name": "Mrav lisnorezac",
+      "names": {
+        "ru": "Муравей-листорез",
+        "en": "Leafcutter ant"
+      },
       "scientificName": "Atta cephalotes",
       "animalClass": "beskicmenjak",
       "explanation": "Mrav lisnorezac živi u tropskim kišnim šumama Srednje i Južne Amerike. Radnice sijeku komadiće lišća i nose ih u mravinjak, ali ga ne jedu: na sažvakanom lišću uzgajaju gljivu, kojom se hrane. Jedna kolonija može imati i nekoliko miliona mrava. Svaki mrav ima svoj posao: jedni sijeku, drugi nose, treći čuvaju vrt i brane koloniju.",
