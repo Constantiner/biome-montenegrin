@@ -15,7 +15,7 @@ const png = path.join(build, 'icon.png');
 const iconset = path.join(build, 'icon.iconset');
 
 if (process.platform !== 'darwin') {
-  console.error('icons: potreban je macOS (sips i iconutil).');
+  console.error('icons: needs macOS (sips and iconutil).');
   process.exit(1);
 }
 

@@ -17,7 +17,7 @@ function keyFor(biome: BiomeId): string {
 function askedBiome(): BiomeId {
   const name = screen.getByRole('heading', { level: 1 }).textContent;
   const s = catalog.species.find((x) => x.name === name);
-  if (!s) throw new Error(`Nepoznata vrsta na ekranu: ${name}`);
+  if (!s) throw new Error(`Unknown species on screen: ${name}`);
   return s.biome;
 }
 
@@ -34,7 +34,7 @@ async function tabTo(name: RegExp | string) {
       return;
     }
   }
-  throw new Error(`Nije pronađeno tabom: ${name}`);
+  throw new Error(`Not reached with Tab: ${name}`);
 }
 
 async function waitForQuestion(n: number, total = 20) {

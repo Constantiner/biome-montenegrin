@@ -2,7 +2,7 @@
 # No Apple Developer account is needed; see README for the first-launch approval.
 appId: me.biomi.app
 productName: Biomi
-copyright: Biomi. Fotografije sa Wikimedia Commons pod navedenim slobodnim licencama.
+copyright: Copyright (c) 2026 Konstantin Kovalev. MIT License; photos from Wikimedia Commons under their own free licences.
 
 directories:
   output: release

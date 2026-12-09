@@ -89,7 +89,7 @@ async function fetchWithRetry(url: string): Promise<Response> {
 
 async function download(info: ImageInfo, target: string): Promise<void> {
   const res = await fetchWithRetry(info.downloadUrl);
-  if (!res.ok) throw new Error(`${res.status} pri preuzimanju ${info.title}`);
+  if (!res.ok) throw new Error(`${res.status} while downloading ${info.title}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   if (info.mime === 'image/jpeg' && /\.jpe?g(\?|$)/i.test(info.downloadUrl)) {
     writeFileSync(target, bytes);
@@ -132,8 +132,8 @@ async function main() {
     const has = existsSync(join(IMAGES_DIR, `${s.id}.jpg`)) && credits[s.id];
     return refresh || !has;
   });
-  if (only && todo.length === 0) throw new Error(`Nema vrste sa id "${only}"`);
-  console.log(`Vrsta za obradu: ${todo.length}`);
+  if (only && todo.length === 0) throw new Error(`No species with id "${only}"`);
+  console.log(`Species to process: ${todo.length}`);
   if (todo.length === 0) return;
 
   const fromWikidata = await wikidataImages(
@@ -190,7 +190,7 @@ async function main() {
   saveCredits(credits, ids);
 
   if (failures.length > 0) {
-    console.error(`\nNije uspjelo za ${failures.length} vrsta:`);
+    console.error(`\nFailed for ${failures.length} species:`);
     for (const f of failures) console.error(`  - ${f}`);
     process.exitCode = 1;
   }

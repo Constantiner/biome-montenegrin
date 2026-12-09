@@ -8,7 +8,7 @@ import './contact-sheet.css';
 export default function ContactSheet() {
   return (
     <main className="contact-sheet">
-      <h1>Pregled fotografija (samo u razvoju)</h1>
+      <h1>Photo review (development only)</h1>
       {catalog.biomes.map((biome) => {
         const species = catalog.species.filter((s) => s.biome === biome.id);
         return (

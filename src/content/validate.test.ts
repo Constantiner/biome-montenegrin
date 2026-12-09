@@ -63,13 +63,13 @@ describe('validateContent', () => {
   it('rejects a wrong biome list or order', () => {
     const input = validInput();
     input.biomes = [...biomes].reverse();
-    expect(validateContent(input).join('\n')).toMatch(/biomi moraju biti/);
+    expect(validateContent(input).join('\n')).toMatch(/biomes must be exactly/);
   });
 
   it('rejects a species with a missing field, naming the entry', () => {
     const input = validInput();
     firstSpecies(input).name = '';
-    expect(validateContent(input).join('\n')).toMatch(/tundra-0: nedostaje polje "name"/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-0: missing field "name"/);
   });
 
   it('rejects a species file pointing to an unknown biome', () => {
@@ -78,13 +78,13 @@ describe('validateContent', () => {
       file: 'species/x.json',
       data: { ...speciesFor('tundra', 0), biome: 'sahara' as BiomeId },
     });
-    expect(validateContent(input).join('\n')).toMatch(/nepoznat biom "sahara"/);
+    expect(validateContent(input).join('\n')).toMatch(/unknown biome "sahara"/);
   });
 
   it('rejects an explanation outside three to five sentences', () => {
     const input = validInput();
     firstSpecies(input).explanation = 'Samo jedna rečenica.';
-    expect(validateContent(input).join('\n')).toMatch(/tundra-0: objašnjenje ima 1 rečenica/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-0: explanation has 1 sentence,/);
   });
 
   it('rejects a duplicate scientific name across biomes', () => {
@@ -93,13 +93,13 @@ describe('validateContent', () => {
     const b = input.speciesFiles[1]?.data.species[0];
     if (!b) throw new Error('no species');
     b.scientificName = a.scientificName;
-    expect(validateContent(input).join('\n')).toMatch(/je već navedena u species\/tundra.json/);
+    expect(validateContent(input).join('\n')).toMatch(/is already listed in species\/tundra.json/);
   });
 
   it('rejects a biome with fewer than 20 species and no documented reason', () => {
     const input = validInput();
     input.speciesFiles[0] = { file: 'species/tundra.json', data: speciesFor('tundra', 19) };
-    expect(validateContent(input).join('\n')).toMatch(/tundra: 19 vrsta umjesto 20/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra: 19 species instead of 20/);
   });
 
   it('accepts fewer than 20 species with a documented reason', () => {
@@ -112,13 +112,13 @@ describe('validateContent', () => {
   it('rejects a missing photo file', () => {
     const input = validInput();
     input.photoExists = (id) => id !== 'tundra-3';
-    expect(validateContent(input).join('\n')).toMatch(/tundra-3: nedostaje fotografija/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-3: missing photo/);
   });
 
   it('rejects a missing credit record', () => {
     const input = validInput();
     delete input.credits['tundra-4'];
-    expect(validateContent(input).join('\n')).toMatch(/tundra-4: nedostaju podaci o autoru/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-4: missing photo author/);
   });
 
   it('rejects a licence that does not allow redistribution', () => {
@@ -126,25 +126,25 @@ describe('validateContent', () => {
     const credit = input.credits['tundra-5'];
     if (!credit) throw new Error('no credit');
     credit.license = 'CC BY-NC 4.0';
-    expect(validateContent(input).join('\n')).toMatch(/tundra-5: licenca fotografije/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-5: photo licence/);
   });
 
   it('rejects a missing habitat source', () => {
     const input = validInput();
     firstSpecies(input).habitatSource = { title: '', url: '' };
-    expect(validateContent(input).join('\n')).toMatch(/tundra-0: nedostaje izvor za biom/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-0: missing biome source/);
   });
 
   it('rejects Cyrillic text', () => {
     const input = validInput();
     firstSpecies(input).name = 'Ирвас';
-    expect(validateContent(input).join('\n')).toMatch(/tundra-0: tekst sadrži ćirilicu/);
+    expect(validateContent(input).join('\n')).toMatch(/tundra-0: text contains Cyrillic/);
   });
 
   it('rejects ekavian forms, including in the interface texts', () => {
     const input = validInput();
     input.extraTexts = [{ source: 'src/texts.ts', text: 'Živi pored reke.' }];
-    expect(validateContent(input).join('\n')).toMatch(/src\/texts.ts: ekavski oblik "reke"/);
+    expect(validateContent(input).join('\n')).toMatch(/src\/texts.ts: ekavian form "reke"/);
   });
 });
 

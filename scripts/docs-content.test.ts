@@ -13,7 +13,7 @@ describe('docs/content.md', () => {
 
     const input = loadValidationInput();
     const file = {
-      file: 'species/primjer.json',
+      file: 'species/example.json',
       data: { biome: 'tundra' as const, species: [example] },
     };
     input.speciesFiles = [file];
@@ -21,13 +21,13 @@ describe('docs/content.md', () => {
     input.credits = {
       [example.id]: {
         file: 'File:X.jpg',
-        author: 'Autor',
+        author: 'Author',
         license: 'CC BY-SA 4.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
       },
     };
     // Only errors about the example itself matter; counts per biome are not the point here.
-    const errors = validateContent(input).filter((e) => e.includes('primjer'));
+    const errors = validateContent(input).filter((e) => e.includes('species/example.json'));
     expect(errors).toEqual([]);
   });
 });

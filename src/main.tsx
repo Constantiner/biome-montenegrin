@@ -8,7 +8,7 @@ import './styles.css';
 applyThemeChoice(readThemeChoice());
 
 const root = document.getElementById('root');
-if (!root) throw new Error('Nedostaje element #root');
+if (!root) throw new Error('Missing element #root');
 createRoot(root).render(
   <StrictMode>
     <App />

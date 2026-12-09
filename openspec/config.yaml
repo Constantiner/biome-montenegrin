@@ -2,6 +2,10 @@ schema: spec-driven
 githubCopilot:
   cloudAgent: true
 
+context: |
+  Write all OpenSpec artifacts in English. Montenegrin (ijekavian, Latin script) is only for
+  content shown to pupils; quote such strings verbatim when a spec needs them. See AGENTS.md.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

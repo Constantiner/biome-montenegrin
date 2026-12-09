@@ -1,108 +1,112 @@
 # Biomi
 
-Kviz i atlas bioma i karakterističnih životinjskih vrsta, za učenike IX razreda osnovne škole u Crnoj Gori.
+A quiz and atlas of biomes and their characteristic animal species, for 9th-grade pupils (IX razred osnovne škole) in Montenegro.
 
-- **Kviz:** aplikacija pokaže životinju (fotografiju, domaći i latinski naziv), a učenik bira biom iz cijelog spiska od dvanaest bioma. Poslije svakog odgovora vidi da li je odgovor tačan i kratko objašnjenje kako je životinja prilagođena svom staništu. Krug ima 20 pitanja; promašene životinje se na kraju pitaju još jednom.
-- **Atlas:** opis svakog bioma, njegovi regionalni nazivi (stepa, prerija, pampa…) i svih 20 životinja, bez ocjenjivanja.
-- **Izvori:** odakle su podaci i ko je autor svake fotografije.
+- **Quiz:** the app shows an animal (photo, local name and scientific name), and the pupil picks its biome from the full list of twelve. After each answer the pupil sees whether it was right and a short explanation of how the animal is adapted to its habitat. A round has 20 questions; animals answered wrongly are asked once more at the end.
+- **Atlas:** a description of every biome, its regional names (steppe, prairie, pampas…) and all 20 of its animals, with no scoring.
+- **Sources:** where the facts come from and who took each photo.
 
-Sav tekst je na crnogorskom/srpskom jeziku, ijekavicom i latinicom. Spisak bioma prati predmetni program Biologija za IX razred. Aplikacija radi bez interneta: sve fotografije i tekstovi su u njoj.
+Everything the pupils read is in Montenegrin (ijekavian, Latin script); the list of biomes follows the Montenegrin 9th-grade biology programme. The rest of the repository, including this file, is in English (see [AGENTS.md](AGENTS.md)). The app works offline: all photos and texts are bundled with it.
 
-Aplikacija postoji u dva oblika iz istog koda: kao **web aplikacija** u pregledaču i kao **Mac aplikacija** koja se instalira iz disk slike (`.dmg`).
+The same code builds two forms of the app: a **web app** for the browser and a **Mac app** installed from a disk image (DMG, `.dmg`).
 
-## Instalacija Mac aplikacije
+## Installing the Mac app
 
-1. Otvori fajl `Biomi-1.0.0-universal.dmg` (nalazi se u folderu `release/` poslije komande `npm run electron:build`).
-2. U prozoru koji se otvori prevuci ikonicu **Biomi** na folder **Applications**.
-3. Izbaci disk sliku (u Finderu, dugme ⏏ pored „Biomi”).
+1. Open `Biomi-1.0.0-universal.dmg` (it is in `release/` after `npm run electron:build`).
+2. In the window that opens, drag the **Biomi** icon onto the **Applications** folder.
+3. Eject the disk image (in Finder, the ⏏ button next to "Biomi").
 
-Aplikacija radi na Mac računarima sa Apple Silicon i Intel procesorom, na macOS 13 (Ventura) ili novijem.
+The app runs on Macs with Apple Silicon and with Intel processors, on macOS 13 (Ventura) or newer.
 
-### Prvo pokretanje: odobrenje u System Settings
+### First launch: approval in System Settings
 
-Aplikacija nije potpisana Apple Developer ID sertifikatom niti notarizovana (za to je potreban plaćeni Apple Developer nalog). Ima samo takozvani ad-hoc potpis, koji je dovoljan da se pokrene.
+The app is not signed with an Apple Developer ID certificate and not notarized (both need a paid Apple Developer account). It has only an ad-hoc signature, which is enough for it to run.
 
-- **Ako je aplikacija napravljena na istom Mac računaru** ili prenesena USB diskom, obično se otvara odmah, bez upozorenja.
-- **Ako je stigla preuzimanjem sa interneta, mejlom ili kroz aplikaciju za poruke,** macOS je označi kao preuzetu i prvi put je ne otvara. Tada:
-  1. Otvori **Biomi** iz foldera Applications. Pojaviće se poruka da macOS ne može da provjeri aplikaciju. Klikni **Done** (Gotovo).
-  2. Otvori **System Settings → Privacy & Security** (Podešavanja sistema → Privatnost i bezbjednost).
-  3. Pri dnu, u odjeljku **Security**, stoji da je „Biomi” blokiran. Klikni **Open Anyway** (Ipak otvori) i potvrdi lozinkom ili Touch ID-jem.
-  4. U sljedećoj poruci klikni **Open**.
+- **If the app was built on the same Mac** or copied over on a USB drive, it usually opens straight away, with no warning.
+- **If it was downloaded from the internet, received by email or through a messaging app,** macOS marks it as downloaded and refuses to open it the first time. Then:
+  1. Open **Biomi** from the Applications folder. A message says macOS cannot verify the app. Click **Done**.
+  2. Open **System Settings → Privacy & Security**.
+  3. Near the bottom, in the **Security** section, it says "Biomi" was blocked. Click **Open Anyway** and confirm with your password or Touch ID.
+  4. In the next message, click **Open**.
 
-  Ovo se radi samo jednom; poslije se aplikacija otvara normalno.
+  This is needed only once; afterwards the app opens normally.
 
-## Razvoj
+## Development
 
-### Šta je potrebno
+### Requirements
 
-- macOS (za Mac aplikaciju i za komandu `npm run icons`; web aplikacija se može razvijati i na drugim sistemima)
-- [Node.js](https://nodejs.org/) 22.12 ili noviji, sa npm-om
-- Bez Apple Developer naloga i bez sertifikata za potpisivanje
+- macOS (for the Mac app and for `npm run icons`; the web app can be developed on other systems too)
+- [Node.js](https://nodejs.org/) 22.12 or newer, with npm
+- No Apple Developer account and no signing certificate
 
-### Prvi koraci
+### Getting started
 
 ```sh
 npm install
 npm run dev
 ```
 
-Web aplikacija se otvara na adresi koju ispiše `npm run dev` (obično `http://localhost:5173/`). Pri prvom pokretanju Electrona (`npm run electron:dev`) preuzima se njegov program, pa to potraje malo duže.
+The web app opens at the address that `npm run dev` prints (usually `http://localhost:5173/`). The first run of Electron (`npm run electron:dev`) downloads its binary, so it takes a little longer.
 
-### Skripte
+### Scripts
 
-| Skripta                  | Šta radi                                                                                             |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `npm run dev`            | Pokreće web aplikaciju za razvoj, sa automatskim osvježavanjem                                       |
-| `npm run build`          | Provjerava sadržaj i tipove, pa pravi web aplikaciju u folderu `dist/`; staje ako sadržaj ima grešku |
-| `npm run preview`        | Lokalno poslužuje napravljenu web aplikaciju iz `dist/` (prvo `npm run build`)                       |
-| `npm run electron:dev`   | Pokreće web aplikaciju za razvoj i otvara je u Electronu                                             |
-| `npm run electron:build` | Pravi web aplikaciju i pakuje Mac disk sliku (`.dmg`) u folder `release/`                            |
-| `npm run test`           | Jednom pokreće sve testove                                                                           |
-| `npm run test:watch`     | Pokreće testove pri svakoj izmjeni                                                                   |
-| `npm run typecheck`      | Provjerava tipove bez pravljenja aplikacije                                                          |
-| `npm run lint`           | Provjerava stil koda                                                                                 |
-| `npm run format`         | Preformatira fajlove po dogovorenom stilu                                                            |
-| `npm run format:check`   | Provjerava formatiranje bez izmjena                                                                  |
-| `npm run content:check`  | Provjerava pravila sadržaja (biomi, vrste, fotografije, licence, jezik)                              |
-| `npm run content:images` | Preuzima fotografije koje nedostaju, sa podacima o autorima i licencama                              |
-| `npm run icons`          | Pravi ikonicu aplikacije (`build/icon.icns`) i ikonicu za pregledač iz `build/icon.svg`              |
-| `npm run check`          | Pokreće `typecheck`, `lint`, `content:check` i `test` zajedno                                        |
+| Script                   | What it does                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| `npm run dev`            | Starts the web app for development, with live reload                                            |
+| `npm run build`          | Checks content and types, then builds the web app into `dist/`; stops if the content has errors |
+| `npm run preview`        | Serves the built web app from `dist/` locally (run `npm run build` first)                       |
+| `npm run electron:dev`   | Starts the web app for development and opens it in Electron                                     |
+| `npm run electron:build` | Builds the web app and packages the Mac disk image (`.dmg`) into `release/`                     |
+| `npm run test`           | Runs all tests once                                                                             |
+| `npm run test:watch`     | Runs the tests on every change                                                                  |
+| `npm run typecheck`      | Checks types without building                                                                   |
+| `npm run lint`           | Lints the code                                                                                  |
+| `npm run format`         | Reformats files in the agreed style                                                             |
+| `npm run format:check`   | Checks formatting without changing files                                                        |
+| `npm run content:check`  | Checks the content rules (biomes, species, photos, licences, language)                          |
+| `npm run content:images` | Downloads missing photos, with author and licence details                                       |
+| `npm run icons`          | Makes the app icon (`build/icon.icns`) and the browser icon from `build/icon.svg`               |
+| `npm run check`          | Runs `typecheck`, `lint`, `content:check` and `test` together                                   |
 
-Web aplikacija iz `dist/` radi sa bilo kog običnog web servera, i iz podfoldera sajta.
+The web app in `dist/` works from any plain web server, including from a subfolder of a site.
 
-### Kako je napravljena
+### How it is built
 
-- React i TypeScript, Vite za pravljenje, obični CSS bez biblioteka.
-- Ekrani se biraju adresom poslije znaka `#` (na primjer `#/atlas/stepe`), pa radi i iz fajla u Mac aplikaciji i dugme „nazad” u pregledaču.
-- Napredak (koje je životinje učenik naučio) i izbor izgleda čuvaju se samo na tom računaru.
-- Mac aplikacija (Electron) prikazuje samo svoje fajlove; spoljne veze (izvori fotografija) otvaraju se u pregledaču.
-- Odluke o dizajnu i kontrast boja: [docs/design-notes.md](docs/design-notes.md).
+- React and TypeScript, built with Vite; plain CSS, no style libraries.
+- Screens are chosen by the part of the address after `#` (for example `#/atlas/stepe`), so routing works when the app is loaded from a file in the Mac app, and the browser's back button works.
+- Progress (which animals the pupil has learned) and the theme choice are stored only on that computer.
+- The Mac app (Electron) shows only its own files; outside links (photo sources) open in the browser.
+- Design decisions and colour contrast: [docs/design-notes.md](docs/design-notes.md).
 
-## Sadržaj: dodavanje i ispravke
+## Content: adding and correcting
 
-Sav sadržaj je u običnim JSON fajlovima koje može da pročita i ispravi i neko ko ne programira:
+All content is in plain JSON (JavaScript Object Notation) files that someone who does not program can read and correct:
 
-- `content/biomes.json`: dvanaest bioma, njihovi opisi i regionalni nazivi;
-- `content/species/<biom>.json`: po 20 životinja za svaki biom, sa objašnjenjem i izvorom;
-- `content/credits.json` i `public/images/species/`: fotografije i podaci o autorima (pravi ih `npm run content:images`).
+- `content/biomes.json`: the twelve biomes, their descriptions and regional names;
+- `content/species/<biome>.json`: 20 animals per biome, each with an explanation and a source;
+- `content/credits.json` and `public/images/species/`: photos and their author details (made by `npm run content:images`).
 
-Ispravka teksta: izmijeni fajl, pa pokreni `npm run content:check`. Za novu ili zamijenjenu životinju upiši je u fajl bioma, pa pokreni `npm run content:images` (preuzima samo fotografije koje nedostaju; za drugu fotografiju upiši polje `commonsFile` i dodaj `-- --only <id> --refresh`). Format, pravila izbora vrsta i provjera izvora opisani su u [docs/content.md](docs/content.md).
+To correct a text, edit the file, then run `npm run content:check`. For a new or replaced animal, add it to the biome's file, then run `npm run content:images` (it downloads only missing photos; for a different photo, set the `commonsFile` field and add `-- --only <id> --refresh`). The format, the rules for choosing species and how sources are checked are in [docs/content.md](docs/content.md).
 
-`npm run build` neće napraviti aplikaciju ako sadržaj krši neko pravilo; poruka kaže koja životinja i šta treba ispraviti.
+`npm run build` refuses to build the app if the content breaks a rule; the message names the animal and what to fix.
 
-## Provjera prije predaje
+## Checks before handing over
 
-Automatske provjere: `npm run check` i `npm run build`. Ručne provjere, sa rezultatom posljednjeg prolaza (9. decembar 2026). „✓” znači provjereno; prazno polje čeka provjeru osobe za računarom.
+Automated checks: `npm run check` and `npm run build`. Manual checks, with the result of the last pass (9 December 2026). "✓" means checked; an empty cell is waiting for a person at the computer.
 
-| Provjera                                                                    | Web                      | Mac aplikacija                                                        |
-| --------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------- |
-| Svijetla i tamna tema, i praćenje teme sistema                              | ✓                        |                                                                       |
-| Prozor širok 360 piksela: bez pomjeranja u stranu, svih 12 bioma dostupno   | ✓                        |                                                                       |
-| Cio krug samo tastaturom (brojevi, Enter)                                   | ✓ (i automatski test)    | ✓ (kroz alat za otklanjanje grešaka)                                  |
-| Čitač ekrana (VoiceOver) najavi da li je odgovor tačan i koji je biom tačan | najava provjerena testom |                                                                       |
-| Rad bez interneta (Wi-Fi isključen)                                         | –                        | nijedan zahtjev van aplikacije; sa isključenim Wi-Fi-jem nije probano |
-| Nijedan zahtjev prema drugim sajtovima tokom kruga i posjete atlasu         | ✓                        | ✓                                                                     |
-| Instalacija iz disk slike i prvo pokretanje                                 | –                        | sadržaj disk slike ✓; prevlačenje i odobrenje nisu probani            |
-| Pokretanje na Apple Silicon i na Intel procesoru                            | –                        | ✓ (Intel dio kroz Rosettu)                                            |
-| Veza na izvor fotografije otvara se u pregledaču                            |                          | zabrana napuštanja prozora ✓; otvaranje u pregledaču nije probano     |
-| Ikonica u Docku i u folderu Applications                                    | –                        |                                                                       |
+| Check                                                                              | Web                    | Mac app                                                           |
+| ---------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------- |
+| Light and dark theme, and following the system theme                               | ✓                      |                                                                   |
+| Window 360 pixels wide: no sideways scrolling, all 12 biomes reachable             | ✓                      |                                                                   |
+| A whole round with the keyboard only (numbers, Enter)                              | ✓ (and automated test) | ✓ (through the debugging tools)                                   |
+| Screen reader (VoiceOver) announces whether the answer is right and which biome is | announcement tested    |                                                                   |
+| Works offline (Wi-Fi off)                                                          | –                      | no requests outside the app; not tried with Wi-Fi off             |
+| No requests to other sites during a round and an atlas visit                       | ✓                      | ✓                                                                 |
+| Install from the disk image and first launch                                       | –                      | disk image contents ✓; dragging and approval not tried            |
+| Runs on Apple Silicon and on Intel                                                 | –                      | ✓ (Intel slice under Rosetta)                                     |
+| A photo source link opens in the browser                                           |                        | leaving the window is blocked ✓; opening in the browser not tried |
+| Icon in the Dock and in the Applications folder                                    | –                      |                                                                   |
+
+## Licence
+
+The code and texts are released under the [MIT License](LICENSE). The photos are not covered by it: each keeps its own free licence (public domain, CC0, CC BY or CC BY-SA, that is Creative Commons), with its author and source listed in `content/credits.json` and on the app's "Izvori" screen.

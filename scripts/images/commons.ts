@@ -120,13 +120,13 @@ export type CreditDecision = { ok: true; credit: PhotoCredit } | { ok: false; re
 /** Decides whether an image may be used and, if so, builds its credit record. */
 export function toCredit(info: ImageInfo): CreditDecision {
   if (!isAllowedLicense(info.license)) {
-    return { ok: false, reason: `licenca "${info.license || 'nepoznata'}" nije dozvoljena` };
+    return { ok: false, reason: `licence "${info.license || 'unknown'}" is not allowed` };
   }
   const isPublicDomain = /^(public domain|pd-|cc0)/i.test(info.license);
   const author = info.author || (isPublicDomain ? 'nepoznat autor (javno vlasništvo)' : '');
   if (!author) return { ok: false, reason: 'nema podatka o autoru' };
   if (!/^image\/(jpeg|png|webp|tiff)$/.test(info.mime)) {
-    return { ok: false, reason: `vrsta fajla ${info.mime} nije fotografija` };
+    return { ok: false, reason: `file type ${info.mime} is not a photo` };
   }
   return {
     ok: true,

@@ -2,7 +2,8 @@
   "name": "biomi",
   "productName": "Biomi",
   "version": "1.0.0",
-  "description": "Kviz i atlas bioma i karakterističnih životinjskih vrsta za IX razred.",
+  "description": "Biome quiz and atlas for 9th-grade pupils in Montenegro.",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -49,5 +50,5 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
-  "author": "Biomi"
+  "author": "Konstantin Kovalev"
 }

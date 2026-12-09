@@ -6,8 +6,8 @@ const errors = validateContent(input);
 const speciesCount = input.speciesFiles.reduce((n, f) => n + f.data.species.length, 0);
 
 if (errors.length > 0) {
-  console.error(`content:check: ${errors.length} grešaka\n`);
+  console.error(`content:check: ${errors.length} errors\n`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`content:check: u redu (${input.biomes.length} bioma, ${speciesCount} vrsta).`);
+console.log(`content:check: OK (${input.biomes.length} biomes, ${speciesCount} species).`);

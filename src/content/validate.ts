@@ -188,17 +188,17 @@ export function validateContent(input: ValidationInput): string[] {
   const ids = input.biomes.map((b) => b.id);
   if (ids.join(',') !== BIOME_IDS.join(',')) {
     errors.push(
-      `biomes.json: biomi moraju biti tačno ${BIOME_IDS.join(', ')}, tim redom (ima: ${ids.join(', ')})`,
+      `biomes.json: biomes must be exactly ${BIOME_IDS.join(', ')}, in this order (found: ${ids.join(', ')})`,
     );
   }
   for (const b of input.biomes) {
     if (!(BIOME_GROUPS as readonly string[]).includes(b.group)) {
-      errors.push(`biomes.json/${b.id}: nepoznata grupa "${b.group}"`);
+      errors.push(`biomes.json/${b.id}: unknown group "${b.group}"`);
     }
-    if (!isNonEmptyString(b.name)) errors.push(`biomes.json/${b.id}: nedostaje naziv`);
-    if (!isNonEmptyString(b.description)) errors.push(`biomes.json/${b.id}: nedostaje opis`);
+    if (!isNonEmptyString(b.name)) errors.push(`biomes.json/${b.id}: missing name`);
+    if (!isNonEmptyString(b.description)) errors.push(`biomes.json/${b.id}: missing description`);
     if (!Array.isArray(b.regionalNames) || b.regionalNames.length === 0) {
-      errors.push(`biomes.json/${b.id}: nedostaju regionalni nazivi`);
+      errors.push(`biomes.json/${b.id}: missing regional names`);
     }
     texts.push({
       source: `biomes.json/${b.id}`,
@@ -218,11 +218,11 @@ export function validateContent(input: ValidationInput): string[] {
 
   for (const { file, data } of input.speciesFiles) {
     if (!knownBiomes.has(data.biome)) {
-      errors.push(`${file}: nepoznat biom "${data.biome}"`);
+      errors.push(`${file}: unknown biome "${data.biome}"`);
       continue;
     }
     if (!Array.isArray(data.species)) {
-      errors.push(`${file}: nedostaje lista "species"`);
+      errors.push(`${file}: missing list "species"`);
       continue;
     }
     counts.set(data.biome, (counts.get(data.biome) ?? 0) + data.species.length);
@@ -230,53 +230,55 @@ export function validateContent(input: ValidationInput): string[] {
     for (const s of data.species) {
       const where = `${file}/${s.id ?? '?'}`;
       for (const field of ['id', 'name', 'scientificName', 'explanation'] as const) {
-        if (!isNonEmptyString(s[field])) errors.push(`${where}: nedostaje polje "${field}"`);
+        if (!isNonEmptyString(s[field])) errors.push(`${where}: missing field "${field}"`);
       }
       if (typeof s.inMontenegro !== 'boolean')
-        errors.push(`${where}: nedostaje polje "inMontenegro"`);
+        errors.push(`${where}: missing field "inMontenegro"`);
       if (!(ANIMAL_CLASSES as readonly string[]).includes(s.animalClass)) {
-        errors.push(`${where}: nepoznata grupa životinja "${s.animalClass}"`);
+        errors.push(`${where}: unknown animal class "${s.animalClass}"`);
       }
       if (
         !isNonEmptyString(s.habitatSource?.title) ||
         !/^https:\/\//.test(s.habitatSource?.url ?? '')
       ) {
-        errors.push(`${where}: nedostaje izvor za biom (habitatSource s naslovom i https adresom)`);
+        errors.push(`${where}: missing biome source (habitatSource with a title and an https URL)`);
       }
       if (isNonEmptyString(s.id) && !SLUG.test(s.id))
-        errors.push(`${where}: id mora biti oblika "mala-slova-i-crtice"`);
+        errors.push(`${where}: id must look like "lowercase-with-hyphens"`);
       if (isNonEmptyString(s.scientificName) && !SCIENTIFIC_NAME.test(s.scientificName)) {
-        errors.push(`${where}: naučni naziv "${s.scientificName}" nije oblika "Rod vrsta"`);
+        errors.push(
+          `${where}: scientific name "${s.scientificName}" is not of the form "Genus species"`,
+        );
       }
       if (isNonEmptyString(s.explanation)) {
         const n = countSentences(s.explanation);
-        if (n < 3 || n > 5) errors.push(`${where}: objašnjenje ima ${n} rečenica, a treba 3 do 5`);
+        if (n < 3 || n > 5)
+          errors.push(`${where}: explanation has ${n} sentence${n === 1 ? '' : 's'}, needs 3 to 5`);
       }
 
       if (isNonEmptyString(s.id)) {
         const prev = seenIds.get(s.id);
-        if (prev) errors.push(`${where}: id je već korišćen u ${prev}`);
+        if (prev) errors.push(`${where}: id already used in ${prev}`);
         seenIds.set(s.id, file);
 
         const credit = input.credits[s.id];
         if (!input.photoExists(s.id))
-          errors.push(`${where}: nedostaje fotografija public/images/species/${s.id}.jpg`);
+          errors.push(`${where}: missing photo public/images/species/${s.id}.jpg`);
         if (!credit) {
-          errors.push(`${where}: nedostaju podaci o autoru i licenci fotografije (credits.json)`);
+          errors.push(`${where}: missing photo author and licence (credits.json)`);
         } else {
-          if (!isNonEmptyString(credit.author))
-            errors.push(`${where}: fotografiji nedostaje autor`);
+          if (!isNonEmptyString(credit.author)) errors.push(`${where}: photo has no author`);
           if (!/^https:\/\//.test(credit.sourceUrl ?? ''))
-            errors.push(`${where}: fotografiji nedostaje izvor`);
+            errors.push(`${where}: photo has no source`);
           if (!isAllowedLicense(credit.license ?? '')) {
-            errors.push(`${where}: licenca fotografije "${credit.license}" nije dozvoljena`);
+            errors.push(`${where}: photo licence "${credit.license}" is not allowed`);
           }
         }
       }
       if (isNonEmptyString(s.scientificName)) {
         const key = s.scientificName.toLowerCase();
         const prev = seenScientific.get(key);
-        if (prev) errors.push(`${where}: vrsta ${s.scientificName} je već navedena u ${prev}`);
+        if (prev) errors.push(`${where}: species ${s.scientificName} is already listed in ${prev}`);
         seenScientific.set(key, file);
       }
       texts.push({ source: where, text: [s.name, s.explanation].join(' ') });
@@ -287,23 +289,23 @@ export function validateContent(input: ValidationInput): string[] {
     const n = counts.get(id) ?? 0;
     const reason = input.exceptions[id];
     if (n > SPECIES_PER_BIOME) {
-      errors.push(`${id}: ${n} vrsta, a najviše je ${SPECIES_PER_BIOME}`);
+      errors.push(`${id}: ${n} species, the maximum is ${SPECIES_PER_BIOME}`);
     } else if (n < SPECIES_PER_BIOME && !isNonEmptyString(reason)) {
       errors.push(
-        `${id}: ${n} vrsta umjesto ${SPECIES_PER_BIOME}, bez obrazloženja u exceptions.json`,
+        `${id}: ${n} species instead of ${SPECIES_PER_BIOME}, with no reason in exceptions.json`,
       );
     } else if (n === SPECIES_PER_BIOME && reason) {
       errors.push(
-        `exceptions.json/${id}: izuzetak je naveden, a biom ima punih ${SPECIES_PER_BIOME} vrsta`,
+        `exceptions.json/${id}: an exception is listed, but the biome has all ${SPECIES_PER_BIOME} species`,
       );
     }
   }
 
   // Language
   for (const t of texts) {
-    if (CYRILLIC.test(t.text)) errors.push(`${t.source}: tekst sadrži ćirilicu`);
+    if (CYRILLIC.test(t.text)) errors.push(`${t.source}: text contains Cyrillic`);
     const ek = findEkavian(t.text);
-    if (ek) errors.push(`${t.source}: ekavski oblik "${ek}"`);
+    if (ek) errors.push(`${t.source}: ekavian form "${ek}"`);
   }
 
   return errors;

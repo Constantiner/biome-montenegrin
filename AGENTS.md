@@ -1,0 +1,30 @@
+# Agent instructions
+
+Biomi is a biome quiz and atlas for 9th-grade pupils in Montenegro, built as a React web app and an Electron Mac app.
+
+## Language
+
+The pupils are the only audience that reads Montenegrin. Everything else is written in English.
+
+**Montenegrin (ijekavian, Latin script)** is used only for content the pupils see:
+
+- interface texts in `src/texts.ts`;
+- biome and species content in `content/` (names, descriptions, regional names, explanations);
+- the desktop app's menu and About panel labels in `electron/main.cjs`;
+- the page's `lang`, title and meta description in `index.html`;
+- values written into `content/credits.json` and shown to pupils (for example the fallback author text in `scripts/images/commons.ts`).
+
+Rules for that content: ijekavian forms only (rijeka, mlijeko, vrijeme), never ekavian; Latin script only, never Cyrillic; the terms of the Montenegrin biology programme. `npm run content:check` enforces part of this.
+
+**English** is used for everything else:
+
+- all documentation: `README.md`, `docs/`, OpenSpec artifacts in `openspec/`;
+- code, identifiers, comments, commit messages and pull requests;
+- messages for developers: errors and output of scripts, the content check, the build, and development-only screens;
+- `package.json` and build configuration metadata.
+
+Quoting a Montenegrin interface string inside English text is fine, for example: the button "Dalje" moves to the next question. URL path segments that pupils see in the address bar (`#/atlas`, `#/izvori`) count as content.
+
+## Checks
+
+Run `npm run check` before finishing a change; `npm run build` must also pass, since it stops on broken content. See `README.md` for every script and `docs/content.md` for the content rules.

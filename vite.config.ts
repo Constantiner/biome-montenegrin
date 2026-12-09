@@ -15,7 +15,7 @@ function contentSecurityPolicy(): Plugin {
     apply: 'build',
     transformIndexHtml(html) {
       const match = /<script id="theme-init">([\s\S]*?)<\/script>/.exec(html);
-      if (!match?.[1]) throw new Error('index.html: nedostaje <script id="theme-init">');
+      if (!match?.[1]) throw new Error('index.html: missing <script id="theme-init">');
       const hash = createHash('sha256').update(match[1]).digest('base64');
       const policy = [
         "default-src 'self'",

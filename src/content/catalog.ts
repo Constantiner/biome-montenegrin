@@ -28,7 +28,7 @@ const speciesById = new Map(catalog.species.map((s) => [s.id, s]));
 
 export function getBiome(id: BiomeId): Biome {
   const biome = biomeById.get(id);
-  if (!biome) throw new Error(`Nepoznat biom: ${id}`);
+  if (!biome) throw new Error(`Unknown biome: ${id}`);
   return biome;
 }
 

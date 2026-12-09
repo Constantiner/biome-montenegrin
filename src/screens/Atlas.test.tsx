@@ -19,7 +19,7 @@ const keyFor = (b: BiomeId) => BIOME_KEYS[catalog.biomes.findIndex((x) => x.id =
 function askedBiome(): BiomeId {
   const name = screen.getByRole('heading', { level: 1 }).textContent;
   const s = catalog.species.find((x) => x.name === name);
-  if (!s) throw new Error(`Nepoznata vrsta: ${name}`);
+  if (!s) throw new Error(`Unknown species on screen: ${name}`);
   return s.biome;
 }
 
