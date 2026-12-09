@@ -49,6 +49,8 @@ export const t = {
     continueRound: 'Nastavi započeti kviz',
     needOneBiome: 'Izaberi bar jedan biom.',
     learned: (n: number, total: number) => `Naučeno: ${n} od ${total} životinja`,
+    learnedInBiome: (n: number, total: number) => `${n}/${total}`,
+    learnedInBiomeLabel: (n: number, total: number) => `naučeno ${n} od ${total}`,
     reset: 'Počni ispočetka',
     resetConfirm:
       'Da li sigurno želiš da obrišeš zapamćeni napredak? Sve životinje će ponovo biti nenaučene.',
@@ -59,6 +61,22 @@ export const t = {
 
   quiz: {
     question: 'U kom biomu živi?',
+    questionMulti: 'U kojim biomima živi?',
+    multiHint: (n: number) => `Živi u ${n} bioma. Označi ih sve, pa provjeri.`,
+    check: 'Provjeri',
+    needOne: 'Označi bar jedan biom.',
+    almost: 'Skoro!',
+    primary: 'glavni biom',
+    allBiomes: (list: string) => `Biomi ove životinje: ${list}.`,
+    primaryLead: (biome: string) => `Glavni biom: ${biome}.`,
+    rightLeadMulti: 'Da, označio si sve biome ove životinje.',
+    almostLead: (missed: string) => `Dobro je, ali nisi označio: ${missed}.`,
+    wrongLeadMulti: 'Nije tačno.',
+    streak: (n: number) => `${n} zaredom!`,
+    announceMulti: (verdict: string, list: string, primary: string | null) =>
+      `${verdict} Biomi: ${list}.${primary ? ` Glavni biom: ${primary}.` : ''}`,
+    multiKeyboardHint:
+      'Biome označavaš i tasterima 1–9, 0, Q i W, a odgovor provjeravaš tasterom Enter.',
     progress: (n: number, total: number) => `${n} / ${total}`,
     progressLabel: (n: number, total: number) => `Pitanje ${n} od ${total}`,
     repeatBadge: 'Ponavljanje',
@@ -105,6 +123,8 @@ export const t = {
     biome: 'Biom',
     animalClass: 'Grupa',
     habitatSource: 'Izvor za biom',
+    biomes: 'Biomi',
+    multiBiome: 'više bioma',
     close: 'Zatvori',
   },
 
@@ -128,6 +148,7 @@ export const t = {
       'Sve fotografije su sa Wikimedia Commons, pod slobodnim licencama. Hvala autorima!',
     creditsColumns: { species: 'Životinja', author: 'Autor', license: 'Licenca', source: 'Izvor' },
     habitatSourcesTitle: 'Izvor za biom svake životinje',
+    multiSourcesTitle: 'Životinje koje žive u više bioma',
     open: 'otvori',
     generalTitle: 'Glavni izvori',
     general: [

@@ -1,5 +1,6 @@
 import { catalog, speciesOfBiome } from '../content/catalog';
 import { Photo } from '../components/Photo';
+import { isMultiBiome } from '../content/types';
 import { t } from '../texts';
 
 export function BiomeScreen({ biomeId }: { biomeId: string }) {
@@ -37,6 +38,7 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
               <i lang="la" className="species-card__scientific">
                 {s.scientificName}
               </i>
+              {isMultiBiome(s) && <span className="species-card__multi">{t.atlas.multiBiome}</span>}
             </a>
           </li>
         ))}

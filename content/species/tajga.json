@@ -2,24 +2,13 @@
   "biome": "tajga",
   "species": [
     {
-      "id": "los",
-      "name": "Los",
-      "scientificName": "Alces alces",
-      "animalClass": "sisar",
-      "explanation": "Los je najveći jelen na svijetu i tipičan stanovnik tajge Evrope, Azije i Sjeverne Amerike. Duge noge mu omogućavaju da gazi kroz dubok snijeg i močvare kojih u tajgi ima mnogo. Zimi jede grančice, koru i iglice, a ljeti vodene biljke iz jezera, za kojima roni i po nekoliko metara. Gusto krzno sa šupljim dlakama štiti ga od velike hladnoće, a lošije podnosi vrućinu.",
-      "inMontenegro": false,
-      "habitatSource": {
-        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Alces alces",
-        "url": "https://animaldiversity.org/accounts/Alces_alces/"
-      }
-    },
-    {
       "id": "kanadski-ris",
       "name": "Kanadski ris",
       "scientificName": "Lynx canadensis",
       "animalClass": "sisar",
       "explanation": "Kanadski ris živi u tajgi Kanade i Aljaske. Ogromne šape obrasle krznom rade kao krplje, pa ne propada u dubok snijeg dok juri plijen. Hrani se gotovo samo američkim zecom bjelakom, pa kad zečeva ima malo, i risova je manje. Dugo zimsko krzno i čuperci na ušima pomažu mu da preživi duge zime.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Lynx canadensis",
         "url": "https://animaldiversity.org/accounts/Lynx_canadensis/"
@@ -32,6 +21,7 @@
       "animalClass": "sisar",
       "explanation": "Američki zec bjelak živi u tajgi Sjeverne Amerike. Ime je dobio po krupnim zadnjim šapama koje mu služe kao krplje na snijegu. Ljeti je smeđ, a za zimu mu izraste bijelo krzno, pa se na snijegu teško uočava. Zimi jede grančice, koru i iglice, a glavna je hrana kanadskog risa.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Lepus americanus",
         "url": "https://animaldiversity.org/accounts/Lepus_americanus/"
@@ -44,6 +34,7 @@
       "animalClass": "sisar",
       "explanation": "Žderavac je najveća kopnena životinja iz porodice kuna i živi u tajgi i na rubu tundre. Snažan je i neustrašiv, pa otima plijen čak i od vukova. Široke šape mu omogućavaju da hoda po snijegu, a krzno mu ne prima vodu i ne zaleđuje se. Hranu zakopava u snijeg i vraća joj se kad lov ne uspije, pa tako preživljava duge zime.",
       "inMontenegro": false,
+      "rank": 7,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Gulo gulo",
         "url": "https://animaldiversity.org/accounts/Gulo_gulo/"
@@ -56,6 +47,7 @@
       "animalClass": "sisar",
       "explanation": "Samur je mala kuna iz tajge Sibira, poznata po veoma gustom i mekom krznu. Šape su mu obrasle dlakom i zimi, pa lako trči po snijegu. Živi na tlu i drveću tajge, a jede glodare, ptice, bobice i sjemenke četinara. Zbog krzna su ga ljudi vjekovima lovili, pa je danas zaštićen u mnogim oblastima.",
       "inMontenegro": false,
+      "rank": 9,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Martes zibellina",
         "url": "https://animaldiversity.org/accounts/Martes_zibellina/"
@@ -69,6 +61,7 @@
       "animalClass": "sisar",
       "explanation": "Američka kuna živi u starim četinarskim šumama tajge Kanade i Aljaske. Odlično se penje i lovi vjeverice u krošnjama, a zimi i voluharice ispod snijega. U oborenim stablima i pod snijegom pravi zaklone, u kojima je toplije nego napolju. Bez starih šuma sa mnogo oborenih stabala ne može da opstane.",
       "inMontenegro": false,
+      "rank": 4,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Martes americana",
         "url": "https://animaldiversity.org/accounts/Martes_americana/"
@@ -81,6 +74,7 @@
       "animalClass": "sisar",
       "explanation": "Sibirski mošusni jelen je mali jelen iz planinske tajge Sibira i istočne Azije. Nema rogove, a mužjaci imaju duge očnjake koji vire iz usta. Zimi se hrani uglavnom lišajevima koji vise sa grana četinara. Lagano tijelo i široka kopita omogućavaju mu da se kreće po dubokom snijegu i strmim stijenama.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Moschus moschiferus",
         "url": "https://animaldiversity.org/accounts/Moschus_moschiferus/"
@@ -93,6 +87,7 @@
       "animalClass": "sisar",
       "explanation": "Sibirska leteća vjeverica živi u tajgi od Finske do Japana. Između prednjih i zadnjih nogu ima kožnu opnu kojom klizi s drveta na drvo i do 50 metara daleko. Aktivna je noću, a krupne oči joj pomažu da vidi u mraku. Gnijezdo pravi u dupljama starih stabala, a zimi jede pupoljke i rese breze i johe.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Pteromys volans",
         "url": "https://animaldiversity.org/accounts/Pteromys_volans/"
@@ -105,6 +100,7 @@
       "animalClass": "sisar",
       "explanation": "Američka crvena vjeverica živi u četinarskim šumama tajge Sjeverne Amerike. Hrani se sjemenkama iz šišarki smrče i bora, koje tokom jeseni skuplja u velike gomile i čuva za zimu. Jedna takva ostava može imati hiljade šišarki. Ne spava zimski san, nego je aktivna i po velikoj hladnoći.",
       "inMontenegro": false,
+      "rank": 4,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Tamiasciurus hudsonicus",
         "url": "https://animaldiversity.org/accounts/Tamiasciurus_hudsonicus/"
@@ -117,6 +113,7 @@
       "animalClass": "ptica",
       "explanation": "Veliki tetrijeb (gluhan) je najveća koka u Evropi i živi u tajgi i u planinskim četinarskim šumama. U Crnoj Gori ga ima u četinarskim šumama visokih planina, koje po uslovima liče na tajgu. Zimi jede gotovo samo iglice bora i smrče, a za to ima dugo crijevo i jak mišićni želudac. Noge su mu obrasle perjem, a na prstima mu zimi izrastu rožnate resice koje služe kao krplje.",
       "inMontenegro": true,
+      "rank": 10,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Tetrao urogallus",
         "url": "https://animaldiversity.org/accounts/Tetrao_urogallus/"
@@ -129,6 +126,7 @@
       "animalClass": "ptica",
       "explanation": "Krstokljun ima kljun čiji su se vrhovi ukrstili, i to je savršen alat za vađenje sjemenki iz šišarki četinara. Zato živi tamo gdje ima mnogo četinara, prije svega u tajgi, a u Crnoj Gori u smrčevim i jelovim šumama planina. Gnijezdi se čak i zimi, kad ima dovoljno šišarki. Kad šišarki nestane, jata kreću u potragu za novim šumama.",
       "inMontenegro": true,
+      "rank": 8,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Loxia curvirostra",
         "url": "https://animaldiversity.org/accounts/Loxia_curvirostra/"
@@ -141,6 +139,7 @@
       "animalClass": "ptica",
       "explanation": "Laponska sova je jedna od najvećih sova na svijetu i živi u tajgi Evrope, Azije i Sjeverne Amerike. Ispod gustog perja tijelo joj je zapravo malo, pa je perje prije svega zaštita od hladnoće. Ima izvanredan sluh: čuje voluharicu ispod snijega i zaroni kandžama kroz snijeg debeo i pola metra. Gnijezdi se u starim gnijezdima drugih ptica na četinarima.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Strix nebulosa",
         "url": "https://animaldiversity.org/accounts/Strix_nebulosa/"
@@ -153,6 +152,7 @@
       "animalClass": "ptica",
       "explanation": "Gaćasta kukumavka je mala sova četinarskih šuma tajge, a u Crnoj Gori živi u starim smrčevim i jelovim šumama visokih planina. Ime je dobila po gustom perju koje joj pokriva noge do kandži, kao gaćice. Gnijezdi se u dupljama koje su izdubili djetlići. Lovi noću, a uši su joj postavljene nesimetrično, pa precizno odredi odakle dolazi zvuk plijena.",
       "inMontenegro": true,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Aegolius funereus",
         "url": "https://animaldiversity.org/accounts/Aegolius_funereus/"
@@ -165,6 +165,7 @@
       "animalClass": "ptica",
       "explanation": "Sibirska šojka živi u gustim i starim četinarskim šumama tajge, od Skandinavije do istočnog Sibira. Tokom ljeta i jeseni skriva hranu ispod lišajeva i kore drveća, a ljepljiva pljuvačka joj pomaže da zalijepi zalogaje. Zimu preživljava zahvaljujući tim zalihama. Perje joj je gusto i mekano, a nozdrve pokrivene perjem, što je štiti od mraza.",
       "inMontenegro": false,
+      "rank": 4,
       "habitatSource": {
         "title": "IUCN Crvena lista: Perisoreus infaustus",
         "url": "https://www.iucnredlist.org/search?query=Perisoreus%20infaustus&searchType=species"
@@ -177,6 +178,7 @@
       "animalClass": "ptica",
       "explanation": "Troprsti djetlić ima samo tri prsta na nozi, a ne četiri kao većina djetlića. Živi u tajgi i u planinskim smrčevim šumama, pa i u Crnoj Gori, na primjer u Biogradskoj gori i na Durmitoru. Hrani se larvama potkornjaka ispod kore smrče, pa pomaže da se šuma ne osuši. Najčešće ga ima tamo gdje ima mnogo suvih i starih stabala.",
       "inMontenegro": true,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Picoides tridactylus",
         "url": "https://animaldiversity.org/accounts/Picoides_tridactylus/"
@@ -189,6 +191,7 @@
       "animalClass": "ptica",
       "explanation": "Svilorepa kugara gnijezdi se u tajgi Evrope, Azije i Sjeverne Amerike. Ljeti jede insekte, a zimi bobice, kojih može da pojede više nego što je sama teška. Kad u tajgi nema dovoljno bobica, velika jata zimi stižu daleko na jug, ponekad i do Crne Gore. Ime je dobila po mekom perju i crvenim voštanim vrhovima pera na krilima.",
       "inMontenegro": false,
+      "rank": 3,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Bombycilla garrulus",
         "url": "https://animaldiversity.org/accounts/Bombycilla_garrulus/"
@@ -201,6 +204,7 @@
       "animalClass": "ptica",
       "explanation": "Lješnikara je ptica iz porodice vrana koja živi u tajgi i u četinarskim šumama planina, pa i u Crnoj Gori. Jakim kljunom vadi sjemenke iz šišarki, a ispod jezika ima kesu u koju ih stane i stotinu. Tokom jeseni sakrije desetine hiljada sjemenki u tlo i zimi ih pronalazi i ispod snijega. Sjemenke koje zaboravi niknu, pa tako pomaže širenju četinara.",
       "inMontenegro": true,
+      "rank": 6,
       "habitatSource": {
         "title": "IUCN Crvena lista: Nucifraga caryocatactes",
         "url": "https://www.iucnredlist.org/search?query=Nucifraga%20caryocatactes&searchType=species"
@@ -213,6 +217,7 @@
       "animalClass": "vodozemac",
       "explanation": "Sibirski daždevnjak živi u tajgi Sibira i tundri, sjevernije od svih drugih repatih vodozemaca. Može da preživi zimu smrznut, na temperaturi i do minus 35 stepeni. Njegovo tijelo tada proizvodi glicerol, materiju koja sprečava da led ošteti ćelije. U proljeće se otopi i nastavi da živi kao da se ništa nije dogodilo.",
       "inMontenegro": false,
+      "rank": 4,
       "habitatSource": {
         "title": "IUCN Crvena lista: Salamandrella keyserlingii",
         "url": "https://www.iucnredlist.org/search?query=Salamandrella%20keyserlingii&searchType=species"
@@ -225,6 +230,7 @@
       "animalClass": "ptica",
       "explanation": "Laponska sjenica živi u najsjevernijim četinarskim i brezovim šumama tajge, od Skandinavije do Aljaske. Zimu provodi u tajgi, gdje dan traje samo nekoliko sati, a temperatura pada i ispod minus 40 stepeni. Ljeti skriva sjemenke i insekte u pukotine kore i noću štedi energiju tako što spusti temperaturu tijela. Noći provodi u dupljama, a perje joj je duže i gušće nego kod drugih sjenica.",
       "inMontenegro": false,
+      "rank": 3,
       "habitatSource": {
         "title": "Wikipedia (engleski): Poecile cinctus",
         "url": "https://en.wikipedia.org/wiki/Poecile_cinctus"
@@ -237,6 +243,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Smrčin potkornjak je mala buba koja živi ispod kore smrče, u tajgi i u planinskim smrčevim šumama, pa i u Crnoj Gori. Ženke polažu jaja u hodnike koje izgrizu ispod kore, a larve se hrane tkivom kroz koje stablo provodi hranu. Obično napada oslabljena i oborena stabla, ali kad poslije suše ili oluje ima mnogo takvih stabala, može da osuši cijele šume. Tako u prirodi pomaže obnovi šume, ali je i velika šteta za šumarstvo.",
       "inMontenegro": true,
+      "rank": 6,
       "habitatSource": {
         "title": "Wikipedia (engleski): Ips typographus",
         "url": "https://en.wikipedia.org/wiki/Ips_typographus"

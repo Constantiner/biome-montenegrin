@@ -2,26 +2,12 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
-import { BIOME_KEYS } from '../components/BiomePicker';
-import { catalog } from '../content/catalog';
+import { catalog, speciesOfBiome } from '../content/catalog';
 import type { BiomeId } from '../content/types';
 import { PROGRESS_KEY, readProgress } from '../quiz/progress';
 import { mockSystemTheme } from '../test/matchMedia';
+import { answerAndNext, askedSpecies, keyFor } from '../test/quiz';
 import { seeded } from '../test/random';
-
-function keyFor(biome: BiomeId): string {
-  return BIOME_KEYS[catalog.biomes.findIndex((b) => b.id === biome)] ?? '';
-}
-
-/** The biome of the species currently asked, read from its name on screen. */
-function askedBiome(): BiomeId {
-  const name = screen.getByRole('heading', { level: 1 }).textContent;
-  const s = catalog.species.find((x) => x.name === name);
-  if (!s) throw new Error(`Unknown species on screen: ${name}`);
-  return s.biome;
-}
-
-const wrongFor = (b: BiomeId): BiomeId => (b === 'tundra' ? 'tajga' : 'tundra');
 
 async function tabTo(name: RegExp | string) {
   for (let i = 0; i < 60; i++) {
@@ -54,18 +40,15 @@ describe('a whole round', () => {
 
     for (let n = 1; n <= 20; n++) {
       await waitForQuestion(n);
-      const biome = askedBiome();
       // Miss questions 3 and 9; answer everything else right.
-      await userEvent.keyboard(n === 3 || n === 9 ? keyFor(wrongFor(biome)) : keyFor(biome));
-      await userEvent.keyboard('{Enter}');
+      await answerAndNext(n !== 3 && n !== 9);
     }
 
     // The two missed species come back once each, marked as repeats.
     for (let n = 1; n <= 2; n++) {
       await waitForQuestion(n, 2);
       expect(screen.getByText('Ponavljanje')).toBeInTheDocument();
-      await userEvent.keyboard(keyFor(askedBiome()));
-      await userEvent.keyboard('{Enter}');
+      await answerAndNext();
     }
 
     await screen.findByRole('heading', { level: 1, name: 'Rezultat' });
@@ -88,11 +71,60 @@ describe('a whole round', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Počni kviz' }));
     for (let n = 1; n <= 20; n++) {
       await waitForQuestion(n);
-      await userEvent.keyboard(keyFor(askedBiome()));
-      await userEvent.keyboard('{Enter}');
+      await answerAndNext();
     }
     await screen.findByText('20 od 20');
     expect(screen.queryByRole('heading', { name: 'Promašene životinje' })).not.toBeInTheDocument();
+  });
+});
+
+describe('learning progress', () => {
+  it('"Skoro!" with the primary biome ticked is learned; a wrong biome ticked is not', async () => {
+    render(<App random={seeded(21)} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Počni kviz' }));
+    let almost: string | undefined;
+    let wrong: string | undefined;
+    for (let n = 1; n <= 20; n++) {
+      await waitForQuestion(n);
+      const s = askedSpecies();
+      const primary = s.primaryBiome;
+      if (s.biomes.length > 1 && primary && (!almost || !wrong)) {
+        await userEvent.keyboard(keyFor(primary));
+        if (!almost) {
+          // Only the primary biome: "Skoro!", and learned.
+          almost = s.id;
+        } else {
+          // The primary biome and one it does not live in: "Netačno", not learned.
+          wrong = s.id;
+          const other = catalog.biomes.find((b) => !s.biomes.includes(b.id));
+          await userEvent.keyboard(keyFor(other?.id ?? 'tundra'));
+        }
+        await userEvent.keyboard('{Enter}');
+        expect(
+          screen.getByRole('heading', { level: 2, name: s.id === almost ? 'Skoro!' : 'Netačno' }),
+        ).toBeInTheDocument();
+        await userEvent.keyboard('{Enter}');
+      } else {
+        await answerAndNext();
+      }
+    }
+    expect(almost).toBeDefined();
+    expect(wrong).toBeDefined();
+    const learned = readProgress();
+    expect(learned.has(almost ?? '')).toBe(true);
+    expect(learned.has(wrong ?? '')).toBe(false);
+  });
+
+  it('progress stored before multi-biome species existed is still read', () => {
+    // "los" and "jelen" were single-biome species then; they keep their ids.
+    localStorage.setItem(
+      PROGRESS_KEY,
+      JSON.stringify({ version: 1, learned: ['sajga', 'los', 'jelen'] }),
+    );
+    render(<App />);
+    expect(
+      screen.getByText(`Naučeno: 3 od ${catalog.species.length} životinja`),
+    ).toBeInTheDocument();
   });
 });
 
@@ -108,10 +140,9 @@ describe('start screen', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Počni kviz' }));
     for (let n = 1; n <= 20; n++) {
       await waitForQuestion(n);
-      expect(['tundra', 'tajga']).toContain(askedBiome());
+      expect(askedSpecies().biomes.some((b) => b === 'tundra' || b === 'tajga')).toBe(true);
       expect(document.querySelectorAll('.biome-option')).toHaveLength(12);
-      await userEvent.keyboard(keyFor(askedBiome()));
-      await userEvent.keyboard('{Enter}');
+      await answerAndNext();
     }
   });
 
@@ -135,6 +166,23 @@ describe('start screen', () => {
     expect(screen.getByText(/Naučeno: 0 od/)).toBeInTheDocument();
     expect(screen.getByText('Napredak je obrisan.')).toBeInTheDocument();
     expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
+  });
+
+  it('counts a learned multi-biome species in each of its biomes and once in the total', () => {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ version: 1, learned: ['vuk', 'sajga'] }));
+    render(<App />);
+    expect(
+      screen.getByText(`Naučeno: 2 od ${catalog.species.length} životinja`),
+    ).toBeInTheDocument();
+    const count = (id: string) => document.querySelector(`[data-biome-count="${id}"]`);
+    const total = (id: BiomeId) => speciesOfBiome(id).length;
+    for (const id of ['tundra', 'tajga', 'listopadne-sume'] as const) {
+      expect(count(id)).toHaveTextContent(`naučeno 1 od ${total(id)}`);
+    }
+    expect(count('stepe')).toHaveTextContent(`naučeno 1 od ${total('stepe')}`);
+    expect(count('savane')).toHaveTextContent(`naučeno 0 od ${total('savane')}`);
+    // The count does not change the checkbox's name.
+    expect(screen.getByRole('checkbox', { name: 'Tundra' })).toBeInTheDocument();
   });
 
   it('the quiz address without a round leads back to the start', async () => {

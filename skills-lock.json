@@ -20,6 +20,13 @@
       "skillPath": "electron-development/SKILL.md",
       "source": "Mindrally/skills",
       "sourceType": "github"
+    },
+    "quiz-maker": {
+      "commit": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+      "computedHash": "95689040c0b7444060e194c2cf5d54c8c5d8b86b9fa11e22fd315ae020b31bf3",
+      "skillPath": "quiz-maker/SKILL.md",
+      "source": "OneWave-AI/claude-skills",
+      "sourceType": "github"
     }
   },
   "version": 2

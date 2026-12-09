@@ -1,0 +1,565 @@
+{
+  "species": [
+    {
+      "id": "jelen",
+      "name": "Obični jelen",
+      "scientificName": "Cervus elaphus",
+      "animalClass": "sisar",
+      "biomes": ["listopadne-sume", "visokoplaninski"],
+      "primaryBiome": "listopadne-sume",
+      "explanation": "Obični jelen je najveći sisar listopadnih i mješovitih šuma Evrope, a ljeti izlazi i na planinske livade iznad granice šume. Mužjaci svake godine odbace rogove i za nekoliko mjeseci im izrastu novi, još veći. U jesen se mužjaci glasno riču i bore za ženke. Jelen pase na šumskim čistinama i planinskim pašnjacima, a zimi silazi u šumu, gdje jede pupoljke, koru i žir.",
+      "inMontenegro": false,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Cervus elaphus",
+        "url": "https://animaldiversity.org/accounts/Cervus_elaphus/"
+      },
+      "commonsFile": "Red deer stag (Cervus elaphus) in Sweden 2010-10-13 001 (cropped).jpg"
+    },
+    {
+      "id": "plavi-kit",
+      "name": "Plavi kit",
+      "scientificName": "Balaenoptera musculus",
+      "animalClass": "sisar",
+      "biomes": ["mora-i-okeani", "polarne-oblasti"],
+      "primaryBiome": "mora-i-okeani",
+      "explanation": "Plavi kit je najveća životinja koja je ikada živjela na Zemlji, dug i do 30 metara. Živi u otvorenim okeanima i hrani se sitnim rakovima, krilom, koje procjeđuje kroz rožnate ploče u ustima, takozvane kitove usi. Dnevno pojede i nekoliko tona krila. Ljeti se hrani u hladnim polarnim morima, oko Antarktika i na sjeveru, gdje krila ima najviše, a zimi odlazi u tople vode, gdje rađa mlade.",
+      "inMontenegro": false,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Balaenoptera musculus",
+        "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/"
+      }
+    },
+    {
+      "id": "grbavi-kit",
+      "name": "Grbavi kit",
+      "scientificName": "Megaptera novaeangliae",
+      "animalClass": "sisar",
+      "biomes": ["mora-i-okeani", "polarne-oblasti"],
+      "primaryBiome": "mora-i-okeani",
+      "explanation": "Grbavi kit ljeti se hrani u hladnim polarnim morima, a zimi seli u tople vode, prelazeći i do osam hiljada kilometara, što je jedna od najdužih seoba sisara. Ima veoma duga prsna peraja i često iskače iz vode. Mužjaci pjevaju duge pjesme koje se pod vodom čuju kilometrima daleko. Grupe kitova love ribu tako što je okruže zavjesom od mjehurića vazduha.",
+      "inMontenegro": false,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Megaptera novaeangliae",
+        "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/"
+      }
+    },
+    {
+      "id": "orka",
+      "name": "Orka (kit ubica)",
+      "scientificName": "Orcinus orca",
+      "animalClass": "sisar",
+      "biomes": ["mora-i-okeani", "polarne-oblasti"],
+      "primaryBiome": "mora-i-okeani",
+      "explanation": "Orka ili kit ubica je najveći delfin i živi u svim okeanima, a najviše ih ima u hladnim polarnim morima oko Antarktika i na sjeveru. Živi u porodičnim grupama koje zajedno love ribu, foke, pa čak i velike kitove. Svaka grupa ima svoj \"dijalekt\", poseban skup zvukova. Iako je zovu kitom ubicom, ljude u prirodi ne napada.",
+      "inMontenegro": false,
+      "rank": 9,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Orcinus orca",
+        "url": "https://en.wikipedia.org/wiki/Orca"
+      }
+    },
+    {
+      "id": "gepard",
+      "name": "Gepard",
+      "scientificName": "Acinonyx jubatus",
+      "animalClass": "sisar",
+      "biomes": ["savane", "pustinje"],
+      "primaryBiome": "savane",
+      "explanation": "Gepard je najbrža kopnena životinja: na kratko trči i do 100 kilometara na sat. Za to ima vitko tijelo, duge noge, savitljivu kičmu i kandže koje se ne uvlače, kao krampone. Lovi danju, na otvorenoj savani gdje može da razvije brzinu, a živi i u polupustinjama južne Afrike i Irana, gdje dugo izdržava bez vode. Crne pruge ispod očiju smanjuju odsjaj sunca.",
+      "inMontenegro": false,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Acinonyx jubatus",
+        "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/"
+      }
+    },
+    {
+      "id": "los",
+      "name": "Los",
+      "scientificName": "Alces alces",
+      "animalClass": "sisar",
+      "biomes": ["tajga", "listopadne-sume"],
+      "primaryBiome": "tajga",
+      "explanation": "Los je najveći jelen na svijetu i tipičan stanovnik tajge Evrope, Azije i Sjeverne Amerike, a južnije živi i u mješovitim i listopadnim šumama. Duge noge mu omogućavaju da gazi kroz dubok snijeg i močvare kojih u tajgi ima mnogo. Zimi jede grančice, koru i iglice, a ljeti vodene biljke iz jezera, za kojima roni i po nekoliko metara. Gusto krzno sa šupljim dlakama štiti ga od velike hladnoće, a lošije podnosi vrućinu.",
+      "inMontenegro": false,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Alces alces",
+        "url": "https://animaldiversity.org/accounts/Alces_alces/"
+      }
+    },
+    {
+      "id": "sjeverni-jelen",
+      "name": "Sjeverni jelen (irvas)",
+      "scientificName": "Rangifer tarandus",
+      "animalClass": "sisar",
+      "biomes": ["tundra", "tajga"],
+      "primaryBiome": "tundra",
+      "explanation": "Sjeverni jelen je simbol tundre: ljeti velika krda pasu na njenim otvorenim prostranstvima, a zimi se sklanjaju na rub tajge. Krzno ima šuplje dlake ispunjene vazduhom, koje odlično čuvaju toplotu. Široka kopita mu služe kao krplje na snijegu i kao lopate kojima otkopava lišaj ispod snijega. Neka krda prelaze i više od 1000 kilometara godišnje, što je najduža seoba nekog kopnenog sisara.",
+      "inMontenegro": false,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Rangifer tarandus",
+        "url": "https://animaldiversity.org/accounts/Rangifer_tarandus/"
+      }
+    },
+    {
+      "id": "arkticka-lisica",
+      "name": "Polarna (arktička) lisica",
+      "scientificName": "Vulpes lagopus",
+      "animalClass": "sisar",
+      "biomes": ["tundra", "polarne-oblasti"],
+      "primaryBiome": "tundra",
+      "explanation": "Polarna lisica je prilagođena najhladnijim krajevima kopna: preživljava i temperature od minus 50 stepeni. Ima kratke uši i njušku i zdepasto tijelo, pa gubi malo toplote, a krzno joj je i na tabanima. Zimi je bijela, a ljeti smeđa, kao tlo tundre. Zimi često ide za polarnim medvjedom po morskom ledu i jede ostatke njegovog plijena, ali gnijezdo i mladunce ima na tundri.",
+      "inMontenegro": false,
+      "rank": 9,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Vulpes lagopus",
+        "url": "https://animaldiversity.org/accounts/Vulpes_lagopus/"
+      }
+    },
+    {
+      "id": "vuk",
+      "name": "Vuk",
+      "scientificName": "Canis lupus",
+      "animalClass": "sisar",
+      "biomes": ["tundra", "tajga", "listopadne-sume"],
+      "primaryBiome": "tajga",
+      "explanation": "Vuk živi u tajgi, listopadnim šumama i tundri, jer može da lovi gotovo svaki plijen, od zeca do jelena i irvasa. Lovi u čoporu, pa zajedno savladava i životinje mnogo veće od sebe. Gusto zimsko krzno čuva ga od hladnoće na sjeveru, a ljeti se proređuje. Najviše vukova danas živi u prostranim šumama tajge, a ima ih i na planinama Crne Gore.",
+      "inMontenegro": true,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Canis lupus",
+        "url": "https://animaldiversity.org/accounts/Canis_lupus/"
+      }
+    },
+    {
+      "id": "mrki-medvjed",
+      "name": "Mrki medvjed",
+      "scientificName": "Ursus arctos",
+      "animalClass": "sisar",
+      "biomes": ["tundra", "tajga", "listopadne-sume", "visokoplaninski"],
+      "primaryBiome": "tajga",
+      "explanation": "Mrki medvjed živi u tajgi, listopadnim šumama, na visokim planinama i na tundri Aljaske i Sibira. Svaštojed je: jede travu, korijenje, bobice, žir, insekte, ribu i strvine, pa nalazi hranu u vrlo različitim krajevima. Na jesen se ugoji i zimu prespava u brlogu, pa mu hladna zima bez hrane ne smeta. Najviše medvjeda ima u šumama tajge, a u Crnoj Gori živi u planinskim šumama Durmitora, Bjelasice i Prokletija.",
+      "inMontenegro": true,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Ursus arctos",
+        "url": "https://animaldiversity.org/accounts/Ursus_arctos/"
+      }
+    },
+    {
+      "id": "lisica",
+      "name": "Riđa lisica",
+      "scientificName": "Vulpes vulpes",
+      "animalClass": "sisar",
+      "biomes": ["tajga", "listopadne-sume", "stepe", "mediteranski"],
+      "primaryBiome": "listopadne-sume",
+      "explanation": "Riđa lisica ima najveće rasprostranjenje od svih zvijeri: živi u listopadnim šumama, tajgi, stepama i mediteranskim makijama. Jede miševe, zečeve, ptice, insekte, voće i otpatke, pa se lako snalazi u svakom od tih bioma. Odličan sluh joj pomaže da čuje miša i ispod snijega, a onda skoči i probije snijeg njuškom. Najčešća je na rubovima listopadnih šuma, gdje se šuma smjenjuje sa livadama i poljima.",
+      "inMontenegro": true,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Vulpes vulpes",
+        "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/"
+      }
+    },
+    {
+      "id": "divlja-svinja",
+      "name": "Divlja svinja",
+      "scientificName": "Sus scrofa",
+      "animalClass": "sisar",
+      "biomes": ["listopadne-sume", "mediteranski"],
+      "primaryBiome": "listopadne-sume",
+      "explanation": "Divlja svinja živi u listopadnim šumama i u gustim mediteranskim makijama. Svaštojed je: rije zemlju jakom njuškom i nalazi korijenje, gomolje, crve i žir, kojeg u hrastovim šumama ima u izobilju. Gusta čekinjasta dlaka štiti je od trnja, a u blatu se kupa da se ohladi i oslobodi parazita. Najviše ih ima u listopadnim šumama, ali su česte i u primorskim šumama Crne Gore.",
+      "inMontenegro": true,
+      "rank": 9,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Sus scrofa",
+        "url": "https://animaldiversity.org/accounts/Sus_scrofa/"
+      }
+    },
+    {
+      "id": "ris",
+      "name": "Evroazijski ris",
+      "scientificName": "Lynx lynx",
+      "animalClass": "sisar",
+      "biomes": ["tajga", "listopadne-sume"],
+      "primaryBiome": "tajga",
+      "explanation": "Evroazijski ris živi u tajgi i u listopadnim i mješovitim šumama, u nizinama i na planinama. Široke, krznom obrasle šape služe mu kao krplje na dubokom snijegu. Lovi iz zasjede, najčešće srne i zečeve, a dobar vid i sluh pomažu mu da ih otkrije. Najviše risova živi u tajgi Sibira, a balkanski ris, jedan od najrjeđih sisara Evrope, živi i u šumama Crne Gore.",
+      "inMontenegro": true,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Lynx lynx",
+        "url": "https://animaldiversity.org/accounts/Lynx_lynx/"
+      }
+    },
+    {
+      "id": "vjeverica",
+      "name": "Evropska vjeverica",
+      "scientificName": "Sciurus vulgaris",
+      "animalClass": "sisar",
+      "biomes": ["tajga", "listopadne-sume"],
+      "explanation": "Evropska vjeverica živi u četinarskim šumama tajge i u listopadnim šumama Evrope i Azije. Hrani se sjemenkama iz šišarki, lješnicima, žirom i gljivama, pa nalazi hranu u obje vrste šume. Na jesen zakopava zalihe hrane, a zimi ih pronalazi i ispod snijega. Dugi čupavi rep joj služi za ravnotežu pri skakanju sa grane na granu i kao pokrivač dok spava.",
+      "inMontenegro": true,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Sciurus vulgaris",
+        "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/"
+      }
+    },
+    {
+      "id": "hermelin",
+      "name": "Hermelin",
+      "scientificName": "Mustela erminea",
+      "animalClass": "sisar",
+      "biomes": ["tundra", "tajga", "listopadne-sume", "visokoplaninski"],
+      "explanation": "Hermelin je mala zvijer koja živi na tundri, u tajgi, u listopadnim šumama i na visokim planinama. Vitko tijelo mu omogućava da ulazi u mišje rupe i hodnike pod snijegom i lovi glodare. Zimi postaje potpuno bijel, osim crnog vrha repa, pa ga na snijegu teško primijetiš, a ljeti je smeđ. Zbog te promjene boje može da živi i tamo gdje snijeg pada samo zimi i tamo gdje ga ima veći dio godine.",
+      "inMontenegro": true,
+      "rank": 6,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Mustela erminea",
+        "url": "https://animaldiversity.org/accounts/Mustela_erminea/"
+      }
+    },
+    {
+      "id": "cagalj",
+      "name": "Čagalj",
+      "scientificName": "Canis aureus",
+      "animalClass": "sisar",
+      "biomes": ["stepe", "mediteranski"],
+      "explanation": "Čagalj živi u mediteranskim makijama i u stepama, od Balkana do srednje Azije. Jede sve što nađe: glodare, ptice, insekte, voće i ostatke plijena drugih zvijeri. Najaktivniji je noću, a parovi se dozivaju glasnim zavijanjem. Posljednjih decenija se širi prema sjeveru, a u Crnoj Gori živi uz obalu i u dolinama rijeka.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Canis aureus",
+        "url": "https://animaldiversity.org/accounts/Canis_aureus/"
+      }
+    },
+    {
+      "id": "kojot",
+      "name": "Kojot",
+      "scientificName": "Canis latrans",
+      "animalClass": "sisar",
+      "biomes": ["listopadne-sume", "stepe", "pustinje"],
+      "primaryBiome": "stepe",
+      "explanation": "Kojot živi u prerijama Sjeverne Amerike, ali i u pustinjama i šumama, pa čak i u velikim gradovima. Jede gotovo sve: glodare, zečeve, insekte, voće i otpatke. U pustinji lovi noću, kada je hladnije, a vodu dobija iz plijena i plodova. Najtipičniji je za otvorenu preriju, odakle se proširio na skoro cio kontinent.",
+      "inMontenegro": false,
+      "rank": 6,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Canis latrans",
+        "url": "https://animaldiversity.org/accounts/Canis_latrans/"
+      }
+    },
+    {
+      "id": "leopard",
+      "name": "Leopard",
+      "scientificName": "Panthera pardus",
+      "animalClass": "sisar",
+      "biomes": ["savane", "tropske-kisne-sume"],
+      "primaryBiome": "savane",
+      "explanation": "Leopard živi u savanama i u tropskim kišnim šumama Afrike i Azije. Odličan je penjač: plijen odnosi visoko na drvo, gdje mu ga lavovi i hijene ne mogu oteti. Pjegavo krzno ga skriva i u visokoj travi savane i u sjenci šume. Jede gotovo sve, od insekata do antilopa, pa se snalazi u vrlo različitim staništima.",
+      "inMontenegro": false,
+      "rank": 9,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Panthera pardus",
+        "url": "https://animaldiversity.org/accounts/Panthera_pardus/"
+      }
+    },
+    {
+      "id": "tigar",
+      "name": "Tigar",
+      "scientificName": "Panthera tigris",
+      "animalClass": "sisar",
+      "biomes": ["tajga", "listopadne-sume", "tropske-kisne-sume"],
+      "primaryBiome": "tropske-kisne-sume",
+      "explanation": "Tigar je najveća mačka na svijetu i živi u tropskim kišnim šumama južne Azije, ali i u hladnoj tajgi i mješovitim šumama ruskog Dalekog istoka. Sibirski tigar ima gušće i duže krzno i debeo sloj sala, koji ga čuvaju od zime. Pruge ga skrivaju u visokoj travi i među drvećem, gdje vreba plijen. Najviše tigrova danas živi u tropskim šumama Indije.",
+      "inMontenegro": false,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Panthera tigris",
+        "url": "https://animaldiversity.org/accounts/Panthera_tigris/"
+      }
+    },
+    {
+      "id": "puma",
+      "name": "Puma",
+      "scientificName": "Puma concolor",
+      "animalClass": "sisar",
+      "biomes": ["pustinje", "tropske-kisne-sume", "visokoplaninski"],
+      "explanation": "Puma živi od Kanade do juga Južne Amerike: na visokim planinama, u pustinjama i u tropskim kišnim šumama. Nijedan drugi veliki sisar Amerike nema tako veliko rasprostranjenje. Snažne zadnje noge joj omogućavaju da skoči i do pet metara uvis, što joj pomaže u lovu na strmim stijenama. Lovi jelene i druge sisare, a ostatke plijena zakopa i kasnije im se vraća.",
+      "inMontenegro": false,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Puma concolor",
+        "url": "https://animaldiversity.org/accounts/Puma_concolor/"
+      }
+    },
+    {
+      "id": "simpanza",
+      "name": "Šimpanza",
+      "scientificName": "Pan troglodytes",
+      "animalClass": "sisar",
+      "biomes": ["savane", "tropske-kisne-sume"],
+      "primaryBiome": "tropske-kisne-sume",
+      "explanation": "Šimpanza živi u tropskim kišnim šumama Afrike, a neke grupe i u savanama sa pojedinačnim drvećem. Spava u gnijezdu od grana koje svako veče napravi na drvetu. Koristi alatke: štapićima vadi termite iz termitnjaka, a kamenom razbija orahe. U savani prelazi veće razdaljine i češće traži vodu, ali najviše šimpanzi živi u kišnoj šumi.",
+      "inMontenegro": false,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Pan troglodytes",
+        "url": "https://animaldiversity.org/accounts/Pan_troglodytes/"
+      }
+    },
+    {
+      "id": "africki-bivo",
+      "name": "Afrički bivo",
+      "scientificName": "Syncerus caffer",
+      "animalClass": "sisar",
+      "biomes": ["savane", "tropske-kisne-sume"],
+      "primaryBiome": "savane",
+      "explanation": "Afrički bivo živi u savanama i u tropskim kišnim šumama srednje Afrike. Savanski bivoli žive u velikim krdima, a šumski su manji, crvenkasti i žive u malim grupama. Mora da pije vodu svaki dan, pa se drži blizu rijeka i bara. Krdo zajedno brani telad od lavova, a odrasli bivo je jedna od najopasnijih životinja savane.",
+      "inMontenegro": false,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Syncerus caffer",
+        "url": "https://animaldiversity.org/accounts/Syncerus_caffer/"
+      }
+    },
+    {
+      "id": "crveni-kengur",
+      "name": "Crveni kengur",
+      "scientificName": "Osphranter rufus",
+      "animalClass": "sisar",
+      "biomes": ["pustinje", "savane"],
+      "primaryBiome": "pustinje",
+      "explanation": "Crveni kengur je najveći torbar na svijetu i živi u pustinjama i suvim savanama Australije. Skakanjem troši malo energije, pa prelazi velike udaljenosti u potrazi za travom i vodom. Najtoplji dio dana provodi u hladovini, a liže prednje šape da se rashladi. Bubrezi mu štede vodu, pa može dugo da izdrži bez pića.",
+      "inMontenegro": false,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Osphranter rufus",
+        "url": "https://en.wikipedia.org/wiki/Red_kangaroo"
+      },
+      "commonsFile": "Red Kangaroos at Sturt National Park NSW.jpg"
+    },
+    {
+      "id": "guanako",
+      "name": "Gvanako",
+      "scientificName": "Lama guanicoe",
+      "animalClass": "sisar",
+      "biomes": ["stepe", "pustinje", "visokoplaninski"],
+      "explanation": "Gvanako je divlji srodnik lame i živi na visokim Andima, u stepama Patagonije i u pustinji Atakami. U krvi ima mnogo crvenih krvnih zrnaca, pa lako diše i na velikim visinama, gdje je vazduh rijedak. Može dugo bez vode, jer vlagu dobija iz biljaka koje jede. Gusto vunasto krzno ga čuva od hladnih noći, i u planinama i u pustinji.",
+      "inMontenegro": false,
+      "rank": 5,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Lama guanicoe",
+        "url": "https://animaldiversity.org/accounts/Lama_guanicoe/"
+      }
+    },
+    {
+      "id": "suri-orao",
+      "name": "Suri orao",
+      "scientificName": "Aquila chrysaetos",
+      "animalClass": "ptica",
+      "biomes": ["tundra", "stepe", "visokoplaninski"],
+      "primaryBiome": "visokoplaninski",
+      "explanation": "Suri orao se gnijezdi na stijenama visokih planina, ali lovi i na tundri i u stepama. Raspon krila mu je i do dva metra, a oštar vid mu omogućava da zeca ili mrmota primijeti sa više kilometara. Snažnim kandžama hvata plijen veličine lisice. U Crnoj Gori živi na Durmitoru, Prokletijama i drugim visokim planinama.",
+      "inMontenegro": true,
+      "rank": 9,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Aquila chrysaetos",
+        "url": "https://animaldiversity.org/accounts/Aquila_chrysaetos/"
+      }
+    },
+    {
+      "id": "sivi-soko",
+      "name": "Sivi soko",
+      "scientificName": "Falco peregrinus",
+      "animalClass": "ptica",
+      "biomes": ["tundra", "mediteranski", "visokoplaninski"],
+      "explanation": "Sivi soko je najbrža životinja na svijetu: kada se obrušava na plijen, leti brže od 300 kilometara na sat. Gnijezdi se na liticama, pa živi i na tundri, i na visokim planinama, i na stjenovitim mediteranskim obalama. Lovi ptice u letu, pa mu je važniji otvoren prostor nego određeni biom. Ptice sa sjevera zimi sele na jug, sve do Afrike i Južne Amerike.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Falco peregrinus",
+        "url": "https://animaldiversity.org/accounts/Falco_peregrinus/"
+      }
+    },
+    {
+      "id": "gavran",
+      "name": "Gavran",
+      "scientificName": "Corvus corax",
+      "animalClass": "ptica",
+      "biomes": ["tundra", "tajga", "pustinje", "visokoplaninski"],
+      "explanation": "Gavran je najveća ptica pjevačica i živi na tundri, u tajgi, na visokim planinama i u pustinjama. Jede gotovo sve: strvine, glodare, jaja, insekte i otpatke, pa preživljava i tamo gdje je hrane malo. Veoma je pametan: pamti mjesta gdje je sakrio hranu i rješava zadatke koji su teški i za neke sisare. Zbog toga se snalazi i u najhladnijim i u najtoplijim krajevima sjeverne polulopte.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Corvus corax",
+        "url": "https://animaldiversity.org/accounts/Corvus_corax/"
+      }
+    },
+    {
+      "id": "buljina",
+      "name": "Buljina",
+      "scientificName": "Bubo bubo",
+      "animalClass": "ptica",
+      "biomes": ["tajga", "listopadne-sume", "mediteranski", "visokoplaninski"],
+      "explanation": "Buljina je najveća sova Evrope i živi u listopadnim šumama, u tajgi, u mediteranskim krajevima i na planinama. Gnijezdi se na stijenama i liticama, a lovi u šumi i na otvorenom. Hrani se ježevima, zečevima, pacovima, pa čak i manjim sovama. Velike narandžaste oči i perjem obrasle noge pomažu joj da lovi noću i po hladnom vremenu.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Bubo bubo",
+        "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+      },
+      "commonsFile": "Bubo bubo portrait.jpg"
+    },
+    {
+      "id": "bijela-roda",
+      "name": "Bijela roda",
+      "scientificName": "Ciconia ciconia",
+      "animalClass": "ptica",
+      "biomes": ["stepe", "savane", "kopnene-vode"],
+      "primaryBiome": "kopnene-vode",
+      "explanation": "Bijela roda se hrani na vlažnim livadama, barama i uz rijeke, gdje lovi žabe, ribe i insekte. Gnijezdi se u Evropi, u ravnicama i na rubu stepa, često na krovovima i dimnjacima. Zimu provodi u afričkim savanama, gdje prati jata skakavaca. Na dugu seobu kreće u jatima, a da bi uštedjela snagu, jedri na toplim strujama vazduha.",
+      "inMontenegro": false,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Ciconia ciconia",
+        "url": "https://animaldiversity.org/accounts/Ciconia_ciconia/"
+      }
+    },
+    {
+      "id": "arkticka-cigra",
+      "name": "Arktička čigra",
+      "scientificName": "Sterna paradisaea",
+      "animalClass": "ptica",
+      "biomes": ["tundra", "mora-i-okeani"],
+      "explanation": "Arktička čigra se gnijezdi na tundri, a ostatak godine provodi nad otvorenim morima i okeanima. Svake godine leti od Arktika do Antarktika i nazad, više od 70 hiljada kilometara, što je najduža seoba neke životinje. Tako dva puta godišnje dočeka ljeto i ima više sunčanih dana od bilo koje druge životinje. Hrani se malim ribama koje hvata kratkim zaronom u more.",
+      "inMontenegro": false,
+      "rank": 6,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Sterna paradisaea",
+        "url": "https://animaldiversity.org/accounts/Sterna_paradisaea/"
+      }
+    },
+    {
+      "id": "lasta",
+      "name": "Seoska lasta",
+      "scientificName": "Hirundo rustica",
+      "animalClass": "ptica",
+      "biomes": ["stepe", "savane"],
+      "explanation": "Seoska lasta se gnijezdi u selima, na otvorenim poljima i u stepama Evrope, Azije i Sjeverne Amerike. Hrani se insektima koje hvata u letu, pa joj trebaju otvoreni prostori bogati insektima. Kada na jesen insekata nestane, seli se u afričke savane, gdje provodi zimu. Gnijezdo od blata i slame pravi pod strehama i u štalama.",
+      "inMontenegro": true,
+      "rank": 8,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Hirundo rustica",
+        "url": "https://animaldiversity.org/accounts/Hirundo_rustica/"
+      }
+    },
+    {
+      "id": "sarka",
+      "name": "Šarka",
+      "scientificName": "Vipera berus",
+      "animalClass": "gmizavac",
+      "biomes": ["tajga", "listopadne-sume", "visokoplaninski"],
+      "explanation": "Šarka živi u tajgi, u listopadnim šumama i na visokim planinama, a ima je čak i iza polarnog kruga. Nijedna druga zmija ne živi tako daleko na sjeveru. Tamna boja joj pomaže da se brzo zagrije na suncu, a mlade rađa žive, pa jaja ne moraju da sazrijevaju u hladnom tlu. U Crnoj Gori živi na planinskim livadama Durmitora, Bjelasice i Prokletija.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Vipera berus",
+        "url": "https://animaldiversity.org/accounts/Vipera_berus/"
+      }
+    },
+    {
+      "id": "poskok",
+      "name": "Poskok",
+      "scientificName": "Vipera ammodytes",
+      "animalClass": "gmizavac",
+      "biomes": ["mediteranski", "visokoplaninski"],
+      "primaryBiome": "mediteranski",
+      "explanation": "Poskok je najotrovnija zmija Evrope i živi na suvim, kamenitim padinama mediteranskih krajeva, ali i visoko u planinama, iznad 2000 metara. Lako ga je prepoznati po rožnatom izraštaju na vrhu njuške. Siva ili smeđa boja sa tamnom cik-cak prugom krije ga među kamenjem. U Crnoj Gori je čest, od primorja do planina, ali ujeda samo kada je uznemiren.",
+      "inMontenegro": true,
+      "rank": 10,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Vipera ammodytes",
+        "url": "https://en.wikipedia.org/wiki/Vipera_ammodytes"
+      },
+      "commonsFile": "Benny Trapp Vipera ammodytes.jpg"
+    },
+    {
+      "id": "bjelouska",
+      "name": "Bjelouška",
+      "scientificName": "Natrix natrix",
+      "animalClass": "gmizavac",
+      "biomes": ["listopadne-sume", "kopnene-vode"],
+      "explanation": "Bjelouška živi uz bare, jezera i rijeke, ali i u svijetlim listopadnim šumama i na njihovim rubovima. Odlično pliva i hrani se uglavnom žabama i krastačama, koje lovi i u vodi i na kopnu. Prepoznaje se po dvije žute ili bijele mrlje iza glave. Nije otrovna, a kada je uplašena, pravi se mrtva i ispušta neprijatan miris.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Natrix natrix",
+        "url": "https://en.wikipedia.org/wiki/Grass_snake"
+      }
+    },
+    {
+      "id": "krastaca",
+      "name": "Obična krastača",
+      "scientificName": "Bufo bufo",
+      "animalClass": "vodozemac",
+      "biomes": ["tajga", "listopadne-sume", "kopnene-vode"],
+      "primaryBiome": "listopadne-sume",
+      "explanation": "Obična krastača živi u listopadnim i četinarskim šumama, od Evrope do Sibira, a u proljeće dolazi u bare i jezera da položi jaja. Punoglavci se razvijaju u vodi, a odrasle krastače veći dio godine provode na kopnu, često daleko od vode. Suva, bradavičasta koža čuva je od isušivanja, a žlijezde iza očiju luče gorak otrov koji tjera neprijatelje. Zimu prespava zakopana u zemlju ili pod lišćem.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Bufo bufo",
+        "url": "https://en.wikipedia.org/wiki/Common_toad"
+      }
+    },
+    {
+      "id": "atlantski-losos",
+      "name": "Atlantski losos",
+      "scientificName": "Salmo salar",
+      "animalClass": "riba",
+      "biomes": ["mora-i-okeani", "kopnene-vode"],
+      "explanation": "Atlantski losos se izleže u hladnim rijekama, a odrasta u moru. Poslije jedne do tri godine u rijeci odlazi u Atlantski okean, gdje brzo raste hraneći se ribom i rakovima. Kada odraste, vraća se u istu rijeku u kojoj se izlegao i pliva uzvodno, preskačući i vodopade. Tijelo mu se prilagođava i slatkoj i slanoj vodi, pa mu trebaju oba vodena bioma.",
+      "inMontenegro": false,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Salmo salar",
+        "url": "https://animaldiversity.org/accounts/Salmo_salar/"
+      },
+      "commonsFile": "Salmo salar-Atlantic Salmon-Atlanterhavsparken Norway (cropped).JPG"
+    },
+    {
+      "id": "jegulja",
+      "name": "Evropska jegulja",
+      "scientificName": "Anguilla anguilla",
+      "animalClass": "riba",
+      "biomes": ["mora-i-okeani", "kopnene-vode"],
+      "explanation": "Evropska jegulja živi u rijekama i jezerima, a mrijesti se daleko u Atlantskom okeanu, u Sargaškom moru. Mlade jegulje putuju morem hiljadama kilometara do obala Evrope i ulaze u rijeke. U slatkoj vodi žive i po deset godina, a zatim se vraćaju u okean da polože ikru i uginu. Ima ih i u Skadarskom jezeru i u rijekama Crne Gore.",
+      "inMontenegro": true,
+      "rank": 7,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Anguilla anguilla",
+        "url": "https://animaldiversity.org/accounts/Anguilla_anguilla/"
+      },
+      "commonsFile": "European Eel (Anguilla anguilla) (13532974394).jpg"
+    },
+    {
+      "id": "pcela",
+      "name": "Medonosna pčela",
+      "scientificName": "Apis mellifera",
+      "animalClass": "beskicmenjak",
+      "biomes": ["listopadne-sume", "stepe", "mediteranski"],
+      "explanation": "Medonosna pčela živi u listopadnim šumama, u stepama i u mediteranskim krajevima, svuda gdje ima mnogo cvijeća. Živi u zajednicama od više desetina hiljada pčela, sa jednom maticom. Plesom pokazuje drugim pčelama u kom pravcu i koliko daleko je cvijeće. Zimu preživljava u košnici ili u šupljini drveta, gdje se pčele zbiju i griju jedna drugu, hraneći se medom.",
+      "inMontenegro": true,
+      "rank": 9,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Apis mellifera",
+        "url": "https://animaldiversity.org/accounts/Apis_mellifera/"
+      }
+    }
+  ]
+}

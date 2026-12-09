@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { catalog } from '../content/catalog';
+import { catalog, speciesOfBiome } from '../content/catalog';
 import type { BiomeId } from '../content/types';
 import { BIOME_GROUPS } from '../content/types';
 import { t } from '../texts';
@@ -7,7 +7,8 @@ import { t } from '../texts';
 interface Props {
   chosen: readonly BiomeId[];
   onChosenChange: (biomes: BiomeId[]) => void;
-  learnedCount: number;
+  /** Ids of the species learned on this device. */
+  learned: ReadonlySet<string>;
   roundInProgress: boolean;
   onStart: () => void;
   onReset: () => void;
@@ -16,7 +17,7 @@ interface Props {
 export function StartScreen({
   chosen,
   onChosenChange,
-  learnedCount,
+  learned,
   roundInProgress,
   onStart,
   onReset,
@@ -30,6 +31,12 @@ export function StartScreen({
     if (confirming) cancelRef.current?.focus();
   }, [confirming]);
   const chosenSet = new Set(chosen);
+  // A multi-biome species counts in each of its biomes, and once in the total.
+  const learnedCount = catalog.species.filter((s) => learned.has(s.id)).length;
+  function biomeCount(id: BiomeId) {
+    const list = speciesOfBiome(id);
+    return { n: list.filter((s) => learned.has(s.id)).length, total: list.length };
+  }
   const all = catalog.biomes.map((b) => b.id);
 
   function toggle(id: BiomeId) {
@@ -91,19 +98,29 @@ export function StartScreen({
               <ul>
                 {catalog.biomes
                   .filter((b) => b.group === group)
-                  .map((b) => (
-                    <li key={b.id}>
-                      <label className="check">
-                        <input
-                          type="checkbox"
-                          checked={chosenSet.has(b.id)}
-                          onChange={() => toggle(b.id)}
-                        />
-                        <span className="swatch" data-biome={b.id} aria-hidden="true" />
-                        {b.name}
-                      </label>
-                    </li>
-                  ))}
+                  .map((b) => {
+                    const { n, total } = biomeCount(b.id);
+                    // The count sits outside the label, so the checkbox is named by the biome alone.
+                    return (
+                      <li key={b.id} className="start__biome">
+                        <label className="check">
+                          <input
+                            type="checkbox"
+                            checked={chosenSet.has(b.id)}
+                            onChange={() => toggle(b.id)}
+                          />
+                          <span className="swatch" data-biome={b.id} aria-hidden="true" />
+                          {b.name}
+                        </label>
+                        <span className="start__count" data-biome-count={b.id}>
+                          <span aria-hidden="true">{t.start.learnedInBiome(n, total)}</span>
+                          <span className="visually-hidden">
+                            {t.start.learnedInBiomeLabel(n, total)}
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
           ))}

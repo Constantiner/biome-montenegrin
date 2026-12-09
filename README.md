@@ -94,18 +94,22 @@ To correct a text, edit the file, then run `npm run content:check`. For a new or
 
 Automated checks: `npm run check` and `npm run build`. Manual checks, with the result of the last pass (9 December 2026). "✓" means checked; an empty cell is waiting for a person at the computer.
 
-| Check                                                                              | Web                    | Mac app                                                           |
-| ---------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------- |
-| Light and dark theme, and following the system theme                               | ✓                      |                                                                   |
-| Window 360 pixels wide: no sideways scrolling, all 12 biomes reachable             | ✓                      |                                                                   |
-| A whole round with the keyboard only (numbers, Enter)                              | ✓ (and automated test) | ✓ (through the debugging tools)                                   |
-| Screen reader (VoiceOver) announces whether the answer is right and which biome is | announcement tested    |                                                                   |
-| Works offline (Wi-Fi off)                                                          | –                      | no requests outside the app; not tried with Wi-Fi off             |
-| No requests to other sites during a round and an atlas visit                       | ✓                      | ✓                                                                 |
-| Install from the disk image and first launch                                       | –                      | disk image contents ✓; dragging and approval not tried            |
-| Runs on Apple Silicon and on Intel                                                 | –                      | ✓ (Intel slice under Rosetta)                                     |
-| A photo source link opens in the browser                                           |                        | leaving the window is blocked ✓; opening in the browser not tried |
-| Icon in the Dock and in the Applications folder                                    | –                      |                                                                   |
+| Check                                                                                                                        | Web                    | Mac app                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------- |
+| Light and dark theme, and following the system theme                                                                         | ✓                      |                                                                   |
+| Window 360 pixels wide: no sideways scrolling, all 12 biomes reachable                                                       | ✓                      |                                                                   |
+| A whole round with the keyboard only (numbers, Enter)                                                                        | ✓ (and automated test) | ✓ (through the debugging tools)                                   |
+| Screen reader (VoiceOver) announces whether the answer is right and which biome is                                           | announcement tested    |                                                                   |
+| Works offline (Wi-Fi off)                                                                                                    | –                      | no requests outside the app; not tried with Wi-Fi off             |
+| No requests to other sites during a round and an atlas visit                                                                 | ✓                      | ✓                                                                 |
+| Multi-biome questions: checkboxes, "Provjeri", "Skoro!", "glavni biom", light and dark, 360 pixels and desktop               | ✓                      |                                                                   |
+| Round with all biomes (mouse): both kinds of question, at most 8 multi-biome, "Skoro!" and wrong answers repeated at the end | ✓ (4 multi-biome)      |                                                                   |
+| Round narrowed to one biome (keyboard events): only its species, cap of 8 holds, "Skoro!" repeated                           | ✓ (8 multi-biome)      |                                                                   |
+| Screen reader (VoiceOver) reads the checkboxes, the hint "Živi u N bioma" and the "Skoro!" announcement                      | announcement tested    |                                                                   |
+| Install from the disk image and first launch                                                                                 | –                      | disk image contents ✓; dragging and approval not tried            |
+| Runs on Apple Silicon and on Intel                                                                                           | –                      | ✓ (Intel slice under Rosetta)                                     |
+| A photo source link opens in the browser                                                                                     |                        | leaving the window is blocked ✓; opening in the browser not tried |
+| Icon in the Dock and in the Applications folder                                                                              | –                      |                                                                   |
 
 ## Licence
 

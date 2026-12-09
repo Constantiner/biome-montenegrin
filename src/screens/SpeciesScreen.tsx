@@ -2,12 +2,15 @@ import { catalog, findSpecies, getBiome } from '../content/catalog';
 import { Credit } from '../components/Credit';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { Photo } from '../components/Photo';
+import { isMultiBiome, livesIn } from '../content/types';
 import { t } from '../texts';
 
 export function SpeciesScreen({ biomeId, speciesId }: { biomeId: string; speciesId: string }) {
   const species = findSpecies(speciesId);
-  if (!species || species.biome !== biomeId) return null;
-  const biome = getBiome(species.biome);
+  if (!species || !livesIn(species, biomeId)) return null;
+  // The biome the page was opened from: the way back leads there.
+  const biome = getBiome(biomeId);
+  const several = isMultiBiome(species);
   return (
     <article className="species">
       <p className="backlink">
@@ -20,10 +23,19 @@ export function SpeciesScreen({ biomeId, speciesId }: { biomeId: string; species
       </p>
       <dl className="species__facts">
         <div>
-          <dt>{t.atlas.biome}</dt>
+          <dt>{several ? t.atlas.biomes : t.atlas.biome}</dt>
           <dd>
-            <span className="swatch" data-biome={biome.id} aria-hidden="true" />{' '}
-            <a href={`#/atlas/${biome.id}`}>{biome.name}</a>
+            <ul className="species__biomes">
+              {species.biomes.map((id) => (
+                <li key={id}>
+                  <span className="swatch" data-biome={id} aria-hidden="true" />{' '}
+                  <a href={`#/atlas/${id}`}>{getBiome(id).name}</a>
+                  {several && species.primaryBiome === id && (
+                    <span className="biome-tag">{t.quiz.primary}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </dd>
         </div>
         <div>

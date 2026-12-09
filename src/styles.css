@@ -22,6 +22,8 @@
   --right-bg: #e3f3e8;
   --wrong: #b3261e;
   --wrong-bg: #fbe7e5;
+  --almost: #8a5300;
+  --almost-bg: #fdf1d8;
 
   /* Legend colours of the twelve biomes, after school vegetation maps. */
   --biome-tundra: #a99bc4;
@@ -63,6 +65,8 @@
     --right-bg: #173323;
     --wrong: #ff9a90;
     --wrong-bg: #3d1d1b;
+    --almost: #f0bd5e;
+    --almost-bg: #3a2b10;
     --biome-polarne-oblasti: #c9dbe8;
     --biome-tajga: #3f8a66;
     --biome-tropske-kisne-sume: #23864a;
@@ -84,6 +88,8 @@
   --right-bg: #173323;
   --wrong: #ff9a90;
   --wrong-bg: #3d1d1b;
+  --almost: #f0bd5e;
+  --almost-bg: #3a2b10;
   --biome-polarne-oblasti: #c9dbe8;
   --biome-tajga: #3f8a66;
   --biome-tropske-kisne-sume: #23864a;
@@ -156,7 +162,8 @@ select {
   outline-offset: 2px;
 }
 main:focus,
-h1:focus {
+h1:focus,
+.feedback__verdict:focus {
   outline: none;
 }
 
@@ -486,6 +493,19 @@ main {
   font-weight: 600;
   margin-bottom: 0;
 }
+.quiz__hint {
+  font-weight: 400;
+}
+.quiz__check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+.quiz__check .form-error {
+  margin: 0;
+}
 .quiz__keys {
   margin-top: 0.75rem;
   font-size: var(--step--1);
@@ -579,6 +599,58 @@ main {
 .biome-option.is-wrong .biome-option__mark {
   color: var(--wrong);
 }
+/* A biome the species lives in that was not ticked: green, but dashed and unfilled. */
+.biome-option.is-missed {
+  border-style: dashed;
+  background: var(--surface);
+}
+.biome-option__marks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+.biome-option__primary,
+.biome-tag {
+  display: inline-block;
+  padding: 0 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.biome-tag {
+  margin-left: 0.4em;
+}
+
+/* Multi mode: the same rows as labels, with the checkbox at the end, so the key badge,
+   swatch and names stay exactly where they are in single mode. */
+.biome-option--check .biome-option__check {
+  order: 2;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+.biome-option--check .biome-option__marks {
+  order: 1;
+}
+.biome-option--check:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.biome-option--check :focus-visible {
+  outline: none;
+}
+.biome-option--check:has(:checked):not(.is-right, .is-wrong) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
 
 /* Feedback after an answer */
 .quiz {
@@ -606,6 +678,9 @@ main {
 .feedback--wrong {
   border-color: var(--wrong);
 }
+.feedback--almost {
+  border-color: var(--almost);
+}
 .feedback__verdict {
   display: flex;
   align-items: center;
@@ -617,6 +692,21 @@ main {
 }
 .feedback--wrong .feedback__verdict {
   color: var(--wrong);
+}
+.feedback--almost .feedback__verdict {
+  color: var(--almost);
+}
+.feedback__streak {
+  display: inline-block;
+  margin: 0 0 0.25rem;
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  background: var(--right-bg);
+  color: var(--right);
+  font-weight: 700;
+}
+.feedback__biomes {
+  margin-top: 0;
 }
 .feedback__lead {
   font-weight: 600;
@@ -665,6 +755,19 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 0 1rem;
+}
+.start__biome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.start__biome .check {
+  flex: 1;
+}
+.start__count {
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .check {
   display: flex;
@@ -717,8 +820,14 @@ main {
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--line);
 }
-.results__biome {
+.results__biomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
   margin-left: auto;
+}
+.results__biome {
+  white-space: nowrap;
 }
 .results__actions {
   display: flex;
@@ -857,6 +966,15 @@ main {
   font-size: var(--step--1);
   color: var(--muted);
 }
+.species-card__multi {
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  padding: 0 0.45em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
 
 /* Species page */
 .species {
@@ -881,6 +999,11 @@ main {
 .species__facts dd {
   margin: 0;
   font-weight: 600;
+}
+.species__biomes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .species__explanation {
   font-size: var(--step-1);

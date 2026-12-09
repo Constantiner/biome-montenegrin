@@ -12,42 +12,75 @@ export function biomeForKey(biomes: readonly Biome[], key: string): BiomeId | un
   return i >= 0 ? biomes[i]?.id : undefined;
 }
 
-export interface PickerFeedback {
-  chosen: BiomeId;
-  correct: BiomeId;
+/** The right answer, given once the question is answered; the picker is then locked. */
+export interface PickerAnswer {
+  correct: readonly BiomeId[];
+  /** Shown as "glavni biom" in multi mode. */
+  primary: BiomeId | null;
 }
 
 interface Props {
   biomes: readonly Biome[];
-  /** Set once the question is answered; the picker is then locked. */
-  feedback: PickerFeedback | null;
-  onChoose: (biome: BiomeId) => void;
+  /** single: each biome is a button that answers; multi: each biome is a checkbox. */
+  mode: 'single' | 'multi';
+  /** The biome chosen (single, once answered) or the biomes ticked (multi). */
+  chosen: readonly BiomeId[];
+  answer: PickerAnswer | null;
+  /** A biome was chosen (single) or ticked or unticked (multi). */
+  onPick: (biome: BiomeId) => void;
+  /** Id of the element that explains the question, for the group's description. */
+  describedBy?: string;
 }
 
-/** All twelve biomes in their groups and fixed order, with regional names visible. */
-export function BiomePicker({ biomes, feedback, onChoose }: Props) {
-  const locked = feedback !== null;
+type Mark = 'right' | 'missed' | 'wrong' | null;
 
-  function onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+function markOf(id: BiomeId, chosen: readonly BiomeId[], answer: PickerAnswer | null): Mark {
+  if (!answer) return null;
+  const isCorrect = answer.correct.includes(id);
+  const isChosen = chosen.includes(id);
+  if (isCorrect) return isChosen ? 'right' : 'missed';
+  return isChosen ? 'wrong' : null;
+}
+
+const MARK_CLASS: Record<Exclude<Mark, null>, string> = {
+  right: 'is-right',
+  missed: 'is-right is-missed',
+  wrong: 'is-wrong',
+};
+
+/**
+ * All twelve biomes in their groups and fixed order, with regional names visible. The rows
+ * look the same in both modes, so the list does not move between kinds of question.
+ */
+export function BiomePicker({ biomes, mode, chosen, answer, onPick, describedBy }: Props) {
+  const locked = answer !== null;
+  const control = mode === 'single' ? 'button.biome-option' : 'input.biome-option__check';
+
+  function onKeyDown(e: KeyboardEvent<HTMLElement>) {
     const container = e.currentTarget.closest('.picker');
     if (!container) return;
-    const buttons = [...container.querySelectorAll<HTMLButtonElement>('button.biome-option')];
-    const i = buttons.indexOf(e.currentTarget);
+    const items = [...container.querySelectorAll<HTMLElement>(control)];
+    const i = items.indexOf(e.currentTarget);
     if (i < 0) return;
     let next: number | undefined;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % buttons.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % items.length;
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft')
-      next = (i - 1 + buttons.length) % buttons.length;
+      next = (i - 1 + items.length) % items.length;
     else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = buttons.length - 1;
+    else if (e.key === 'End') next = items.length - 1;
     if (next !== undefined) {
       e.preventDefault();
-      buttons[next]?.focus();
+      items[next]?.focus();
     }
   }
 
   return (
-    <div className="picker" role="group" aria-label={t.quiz.biomesLabel}>
+    <div
+      className={`picker picker--${mode}`}
+      role="group"
+      aria-label={t.quiz.biomesLabel}
+      aria-describedby={describedBy}
+    >
       {BIOME_GROUPS.map((group) => (
         <section key={group} className="picker__group" aria-labelledby={`grupa-${group}`}>
           <h2 id={`grupa-${group}`} className="picker__group-title">
@@ -58,51 +91,73 @@ export function BiomePicker({ biomes, feedback, onChoose }: Props) {
             {biomes
               .filter((b) => b.group === group)
               .map((b) => {
-                const index = biomes.indexOf(b);
-                const key = BIOME_KEYS[index] ?? '';
-                const isChosen = feedback?.chosen === b.id;
-                const isCorrect = feedback?.correct === b.id;
-                const state = !feedback
-                  ? ''
-                  : isCorrect
-                    ? 'is-right'
-                    : isChosen
-                      ? 'is-wrong'
-                      : 'is-other';
+                const key = BIOME_KEYS[biomes.indexOf(b)] ?? '';
+                const mark = markOf(b.id, chosen, answer);
+                const className = `biome-option ${mark ? MARK_CLASS[mark] : ''}`;
+                const isPrimary = mode === 'multi' && answer?.primary === b.id;
+                const content = (
+                  <>
+                    <span className="biome-option__key" aria-hidden="true">
+                      {key.toUpperCase()}
+                    </span>
+                    <span className="swatch" data-biome={b.id} aria-hidden="true" />
+                    <span className="biome-option__text">
+                      <span className="biome-option__name">{b.name}</span>
+                      <span className="biome-option__regional">
+                        {b.regionalNames.map((r) => r.name).join(', ')}
+                      </span>
+                    </span>
+                    {(mark || isPrimary) && (
+                      <span className="biome-option__marks">
+                        {mark && (
+                          <span className="biome-option__mark">
+                            {mark === 'wrong' ? <CrossIcon /> : <CheckIcon />}
+                            {mark === 'right'
+                              ? t.quiz.correct
+                              : mark === 'missed'
+                                ? t.quiz.rightAnswer
+                                : t.quiz.wrong}
+                          </span>
+                        )}
+                        {isPrimary && (
+                          <span className="biome-option__primary">{t.quiz.primary}</span>
+                        )}
+                      </span>
+                    )}
+                  </>
+                );
                 return (
                   <li key={b.id}>
-                    <button
-                      type="button"
-                      className={`biome-option ${state}`}
-                      data-biome={b.id}
-                      aria-disabled={locked || undefined}
-                      aria-keyshortcuts={key.toUpperCase()}
-                      onKeyDown={onKeyDown}
-                      onClick={() => {
-                        if (!locked) onChoose(b.id);
-                      }}
-                    >
-                      <span className="biome-option__key" aria-hidden="true">
-                        {key.toUpperCase()}
-                      </span>
-                      <span className="swatch" data-biome={b.id} aria-hidden="true" />
-                      <span className="biome-option__text">
-                        <span className="biome-option__name">{b.name}</span>
-                        <span className="biome-option__regional">
-                          {b.regionalNames.map((r) => r.name).join(', ')}
-                        </span>
-                      </span>
-                      {feedback && (isCorrect || isChosen) && (
-                        <span className="biome-option__mark">
-                          {isCorrect ? <CheckIcon /> : <CrossIcon />}
-                          {isCorrect
-                            ? isChosen
-                              ? t.quiz.correct
-                              : t.quiz.rightAnswer
-                            : t.quiz.wrong}
-                        </span>
-                      )}
-                    </button>
+                    {mode === 'single' ? (
+                      <button
+                        type="button"
+                        className={className}
+                        data-biome={b.id}
+                        aria-disabled={locked || undefined}
+                        aria-keyshortcuts={key.toUpperCase()}
+                        onKeyDown={onKeyDown}
+                        onClick={() => {
+                          if (!locked) onPick(b.id);
+                        }}
+                      >
+                        {content}
+                      </button>
+                    ) : (
+                      <label className={`${className} biome-option--check`} data-biome={b.id}>
+                        <input
+                          type="checkbox"
+                          className="biome-option__check"
+                          checked={chosen.includes(b.id)}
+                          aria-disabled={locked || undefined}
+                          aria-keyshortcuts={key.toUpperCase()}
+                          onKeyDown={onKeyDown}
+                          onChange={() => {
+                            if (!locked) onPick(b.id);
+                          }}
+                        />
+                        {content}
+                      </label>
+                    )}
                   </li>
                 );
               })}

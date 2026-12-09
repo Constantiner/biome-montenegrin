@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { BiomeId } from '../content/types';
 import {
   currentQuestion,
+  currentStreak,
   quizReducer,
   roundPosition,
   roundScore,
@@ -10,11 +11,19 @@ import {
   type QuizState,
 } from './reducer';
 
-const Q: Question[] = [
-  { speciesId: 'a', biome: 'tundra' },
-  { speciesId: 'b', biome: 'stepe' },
-  { speciesId: 'c', biome: 'savane' },
-];
+const single = (speciesId: string, biome: BiomeId): Question => ({
+  speciesId,
+  biomes: [biome],
+  primaryBiome: biome,
+});
+
+const Q: Question[] = [single('a', 'tundra'), single('b', 'stepe'), single('c', 'savane')];
+
+const WOLF: Question = {
+  speciesId: 'vuk',
+  biomes: ['tundra', 'tajga', 'listopadne-sume'],
+  primaryBiome: 'tajga',
+};
 
 function play(state: QuizState, ...choices: BiomeId[]): QuizState {
   for (const biome of choices) {
@@ -35,13 +44,14 @@ describe('quizReducer', () => {
   it('a right choice is recorded as correct', () => {
     const s = quizReducer(startRound(Q), { type: 'choose', biome: 'tundra' });
     expect(s.status).toBe('answered');
-    expect(s.chosen).toBe('tundra');
-    expect(s.firstAnswers).toEqual([{ speciesId: 'a', chosen: 'tundra', correct: true }]);
+    expect(s.chosen).toEqual(['tundra']);
+    expect(s.outcome).toBe('exact');
+    expect(s.firstAnswers).toEqual([{ speciesId: 'a', chosen: ['tundra'], outcome: 'exact' }]);
   });
 
   it('a wrong choice is recorded as wrong', () => {
     const s = quizReducer(startRound(Q), { type: 'choose', biome: 'tajga' });
-    expect(s.firstAnswers).toEqual([{ speciesId: 'a', chosen: 'tajga', correct: false }]);
+    expect(s.firstAnswers).toEqual([{ speciesId: 'a', chosen: ['tajga'], outcome: 'wrong' }]);
   });
 
   it('an answer is final: a second choice changes nothing', () => {
@@ -58,7 +68,8 @@ describe('quizReducer', () => {
   it('"next" moves to the following question with no choice marked', () => {
     const s = play(startRound(Q), 'tundra');
     expect(s.status).toBe('asking');
-    expect(s.chosen).toBeNull();
+    expect(s.chosen).toEqual([]);
+    expect(s.outcome).toBeNull();
     expect(currentQuestion(s)?.speciesId).toBe('b');
     expect(roundPosition(s)).toEqual({ n: 2, total: 3 });
   });
@@ -93,5 +104,105 @@ describe('quizReducer', () => {
     const done = play(startRound(Q), 'tundra', 'stepe', 'savane');
     expect(quizReducer(done, { type: 'choose', biome: 'tundra' })).toBe(done);
     expect(quizReducer(done, { type: 'next' })).toBe(done);
+  });
+});
+
+describe('multi-biome questions', () => {
+  const round = () => startRound([WOLF, ...Q]);
+  const tick = (s: QuizState, ...biomes: BiomeId[]) =>
+    biomes.reduce((x, biome) => quizReducer(x, { type: 'toggle', biome }), s);
+
+  it('ticking does not answer, and a second tick unticks', () => {
+    let s = tick(round(), 'tajga', 'tundra');
+    expect(s.status).toBe('asking');
+    expect(s.chosen).toEqual(['tajga', 'tundra']);
+    s = tick(s, 'tundra');
+    expect(s.chosen).toEqual(['tajga']);
+    expect(s.firstAnswers).toEqual([]);
+  });
+
+  it('"check" with nothing ticked does nothing', () => {
+    const s = round();
+    expect(quizReducer(s, { type: 'check' })).toBe(s);
+  });
+
+  it('"choose" is ignored in a multi-biome question, "toggle" and "check" in a single one', () => {
+    const multi = round();
+    expect(quizReducer(multi, { type: 'choose', biome: 'tajga' })).toBe(multi);
+    const one = startRound(Q);
+    expect(quizReducer(one, { type: 'toggle', biome: 'tundra' })).toBe(one);
+    expect(quizReducer(one, { type: 'check' })).toBe(one);
+  });
+
+  it('checking records the ticked biomes and the outcome', () => {
+    const s = quizReducer(tick(round(), 'tajga', 'tundra'), { type: 'check' });
+    expect(s.status).toBe('answered');
+    expect(s.outcome).toBe('almost');
+    expect(s.firstAnswers).toEqual([
+      { speciesId: 'vuk', chosen: ['tajga', 'tundra'], outcome: 'almost' },
+    ]);
+  });
+
+  it('ticks are locked after checking', () => {
+    const checked = quizReducer(tick(round(), 'tajga'), { type: 'check' });
+    expect(tick(checked, 'tundra')).toBe(checked);
+    expect(quizReducer(checked, { type: 'check' })).toBe(checked);
+  });
+
+  it('"almost" comes back at the end and does not score', () => {
+    let s = quizReducer(tick(round(), 'tajga', 'tundra'), { type: 'check' });
+    s = quizReducer(s, { type: 'next' });
+    expect(s.chosen).toEqual([]);
+    s = play(s, 'tundra', 'stepe', 'savane');
+    expect(s.stage).toBe('repeat');
+    expect(s.repeats.map((q) => q.speciesId)).toEqual(['vuk']);
+    expect(roundScore(s)).toEqual({ correct: 3, total: 4 });
+  });
+
+  it('an exact multi-biome answer scores', () => {
+    let s = quizReducer(tick(round(), 'tundra', 'tajga', 'listopadne-sume'), { type: 'check' });
+    expect(s.outcome).toBe('exact');
+    s = play(quizReducer(s, { type: 'next' }), 'tundra', 'stepe', 'savane');
+    expect(s.status).toBe('done');
+    expect(roundScore(s)).toEqual({ correct: 4, total: 4 });
+  });
+});
+
+describe('currentStreak', () => {
+  const many = Array.from({ length: 8 }, (_, i) => single(`s${i}`, 'tundra'));
+
+  function answerAll(...right: boolean[]): QuizState {
+    let s = startRound(many);
+    right.forEach((r, i) => {
+      if (i > 0) s = quizReducer(s, { type: 'next' });
+      s = quizReducer(s, { type: 'choose', biome: r ? 'tundra' : 'tajga' });
+    });
+    return s;
+  }
+
+  it('counts exact answers in a row, ending with the current one', () => {
+    expect(currentStreak(answerAll(true, true, true, true, true))).toBe(5);
+  });
+
+  it('a non-exact answer ends the streak', () => {
+    expect(currentStreak(answerAll(true, true, true, false))).toBe(0);
+    expect(currentStreak(answerAll(true, true, true, false, true))).toBe(1);
+  });
+
+  it('an "almost" answer ends the streak', () => {
+    let s = startRound([single('a', 'tundra'), single('b', 'tundra'), WOLF]);
+    s = play(s, 'tundra', 'tundra');
+    s = quizReducer(quizReducer(s, { type: 'toggle', biome: 'tajga' }), { type: 'check' });
+    expect(s.outcome).toBe('almost');
+    expect(currentStreak(s)).toBe(0);
+  });
+
+  it('there is no streak before answering or in the repeat stage', () => {
+    let s = startRound([single('a', 'tundra'), single('b', 'stepe')]);
+    expect(currentStreak(s)).toBe(0);
+    s = play(s, 'tundra', 'tundra');
+    expect(s.stage).toBe('repeat');
+    s = quizReducer(s, { type: 'choose', biome: 'stepe' });
+    expect(currentStreak(s)).toBe(0);
   });
 });

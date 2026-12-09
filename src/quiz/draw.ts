@@ -1,6 +1,13 @@
 import type { BiomeId, Species } from '../content/types';
+import { isMultiBiome } from '../content/types';
 
 export const ROUND_SIZE = 20;
+/** At most this many learned species come back in a round, as review. */
+export const REVIEW_MAX = 5;
+/** One review slot per this many learned species, so a pupil who knows few is not drilled on them. */
+export const LEARNED_PER_REVIEW_SLOT = 4;
+/** At most this many multi-biome questions in a round, while single-biome species can fill the rest. */
+export const MULTI_MAX = 8;
 
 /** A function returning numbers in [0, 1), like Math.random; injected so tests are repeatable. */
 export type Random = () => number;
@@ -15,9 +22,25 @@ function shuffle<T>(items: readonly T[], random: Random): T[] {
 }
 
 /**
- * Draws a round: species of the chosen biomes, those not yet learned first, at most `size`,
- * without repeats. The drawn species are shuffled again so learned ones do not all come last.
- * A pool smaller than `size` gives a shorter round.
+ * Orders species at random, weighted by rank, without repeats (Efraimidis and Spirakis):
+ * each gets the key u^(1/rank) and the highest keys come first. Taking the first k of the
+ * order is drawing k species where each draw favours higher ranks in proportion to rank.
+ */
+export function weightedOrder(species: readonly Species[], random: Random): Species[] {
+  return species
+    .map((s) => ({ s, key: random() ** (1 / Math.max(1, s.rank)) }))
+    .sort((a, b) => b.key - a.key)
+    .map((x) => x.s);
+}
+
+/**
+ * Draws a round from the species that live in at least one chosen biome:
+ *  1. learned species are drawn for up to REVIEW_MAX review slots (one per
+ *     LEARNED_PER_REVIEW_SLOT learned species), unlearned species for the rest;
+ *     whichever group runs short is topped up from the other;
+ *  2. within each group, higher ranks are drawn more often;
+ *  3. no more than MULTI_MAX multi-biome species, unless single-biome species run out.
+ * The round is shuffled at the end. A pool smaller than `size` gives a shorter round.
  */
 export function drawRound(
   species: readonly Species[],
@@ -27,14 +50,34 @@ export function drawRound(
   size = ROUND_SIZE,
 ): Species[] {
   const chosen = new Set(chosenBiomes);
-  const pool = species.filter((s) => chosen.has(s.biome));
-  const fresh = shuffle(
+  const pool = species.filter((s) => s.biomes.some((b) => chosen.has(b)));
+  const fresh = weightedOrder(
     pool.filter((s) => !learned.has(s.id)),
     random,
   );
-  const known = shuffle(
+  const known = weightedOrder(
     pool.filter((s) => learned.has(s.id)),
     random,
   );
-  return shuffle([...fresh, ...known].slice(0, size), random);
+  const reviewSlots = Math.min(REVIEW_MAX, Math.floor(known.length / LEARNED_PER_REVIEW_SLOT));
+
+  // In order of preference: the review share, then unlearned species, then more learned ones.
+  const preference = [...known.slice(0, reviewSlots), ...fresh, ...known.slice(reviewSlots)];
+  const round: Species[] = [];
+  const overCap: Species[] = [];
+  let multi = 0;
+  for (const s of preference) {
+    if (round.length === size) break;
+    if (isMultiBiome(s)) {
+      if (multi === MULTI_MAX) {
+        overCap.push(s);
+        continue;
+      }
+      multi++;
+    }
+    round.push(s);
+  }
+  // Not enough single-biome species: the cap gives way.
+  round.push(...overCap.slice(0, size - round.length));
+  return shuffle(round, random);
 }

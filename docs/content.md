@@ -9,14 +9,15 @@ Content is what the pupils read, so it is written in Montenegrin: ijekavian, Lat
 | File                                     | Content                                                                                            |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `content/biomes.json`                    | The 12 biomes: `id`, `name`, `group`, `description`, `regionalNames` (name and region)             |
-| `content/species/<biome-id>.json`        | The 20 species of one biome                                                                        |
+| `content/species/<biome-id>.json`        | The single-biome species of one biome                                                              |
+| `content/multi-biome-species.json`       | Species that live in two or more biomes                                                            |
 | `content/credits.json`                   | Author, licence and source of every photo. Written by `npm run content:images`; not edited by hand |
-| `content/exceptions.json`                | Biomes with fewer than 20 species, with the reason                                                 |
+| `content/exceptions.json`                | Biomes below the species counts (see "What the check verifies"), with the reason                   |
 | `public/images/species/<species-id>.jpg` | Photo of the species, at most 960 pixels wide                                                      |
 
 ## One species
 
-An entry in `content/species/tundra.json`:
+A single-biome species is an entry in the file of its biome, for example `content/species/tundra.json`:
 
 ```json
 {
@@ -26,6 +27,7 @@ An entry in `content/species/tundra.json`:
   "animalClass": "ptica",
   "explanation": "Snježna jarebica mijenja perje: zimi je potpuno bijela, a ljeti smeđe-siva, pa se uvijek stapa sa okolinom. Noge su joj do prstiju obrasle perjem, koje grije i služi kao krplje na snijegu. Po najvećoj hladnoći ukopava se u snijeg, gdje je toplije nego na površini.",
   "inMontenegro": false,
+  "rank": 6,
   "habitatSource": {
     "title": "Animal Diversity Web (Univerzitet u Mičigenu): Lagopus muta",
     "url": "https://animaldiversity.org/accounts/Lagopus_muta/"
@@ -44,12 +46,55 @@ An entry in `content/species/tundra.json`:
 | `habitatSource`  | The source that supports the biome: Animal Diversity Web, or where it has no page, an IUCN Red List search or English Wikipedia. The title is shown to pupils, so it is written in Montenegrin                                                                                     |
 | `commonsFile`    | Optional: the exact Wikimedia Commons file name, when the Wikidata image is not suitable                                                                                                                                                                                           |
 
+A multi-biome species is an entry in `content/multi-biome-species.json`. It has the same fields, plus `biomes` and, when one biome stands out, `primaryBiome`:
+
+```json
+{
+  "id": "vuk",
+  "name": "Vuk",
+  "scientificName": "Canis lupus",
+  "animalClass": "sisar",
+  "biomes": ["tundra", "tajga", "listopadne-sume"],
+  "primaryBiome": "tajga",
+  "explanation": "Vuk živi u tajgi, listopadnim šumama i tundri, jer može da lovi gotovo svaki plijen, od zeca do jelena i irvasa. Lovi u čoporu, pa zajedno savladava i životinje mnogo veće od sebe. Gusto zimsko krzno čuva ga od hladnoće na sjeveru, a ljeti se proređuje. Najviše vukova danas živi u prostranim šumama tajge, a ima ih i na planinama Crne Gore.",
+  "inMontenegro": true,
+  "rank": 10,
+  "habitatSource": {
+    "title": "Animal Diversity Web (Univerzitet u Mičigenu): Canis lupus",
+    "url": "https://animaldiversity.org/accounts/Canis_lupus/"
+  }
+}
+```
+
+| Field          | Rule                                                                                                                                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `biomes`       | Two or more different biome ids. List a biome only when the species regularly breeds or feeds there; leave out biomes it reaches only now and then                                                   |
+| `primaryBiome` | Optional: one of `biomes`, the one that holds most of the range or shaped the most visible adaptations. Leave it out when no biome stands out (for example a salmon, which needs both sea and river) |
+| `explanation`  | As for every species, and it also says what lets the animal live in several biomes (a varied diet, migration, thick fur…)                                                                            |
+
+In the quiz a multi-biome species is answered with checkboxes. It counts as learned when the pupil ticks its primary biome and no wrong biome; with no primary biome, only the exact set counts. The rules are in `openspec/specs/biome-quiz/spec.md`.
+
+## Rank
+
+Every species has a `rank` from 1 to 10: how likely it is to come up in a 9th-grade biology class in Montenegro. The quiz draws higher ranks more often (a rank 10 species about ten times as often as a rank 1 species). The pupil never sees the rank.
+
+| Rank | Meaning                                                                                                         |
+| ---- | --------------------------------------------------------------------------------------------------------------- |
+| 10   | Flagship of its biome, the example a lesson on that biome starts with (polar bear, camel, lion, reindeer, wolf) |
+| 8–9  | Well-known, typical example a teacher is likely to name                                                         |
+| 6–7  | Familiar animal, less emblematic of the biome                                                                   |
+| 4–5  | Recognisable, rarely used as a class example                                                                    |
+| 2–3  | Specialist example                                                                                              |
+| 1    | Obscure; included for variety                                                                                   |
+
+A species that lives in Montenegro goes one step up (never above 10), because local animals come up in class more often. Among the single-biome species of each biome, at least one is at 9 or 10 and no more than a quarter are, so the ranks still separate the important from the rest. The ranks follow the subject programme and general familiarity, not the textbook itself; when the textbook or a teacher's list is available, adjust the numbers to match.
+
 ## Rules for choosing species
 
-1. **One biome per species.** A species belongs to the biome where it mainly breeds and feeds and whose conditions shaped it. If two biomes are equally good answers (wolf, red fox, wild boar), the species is left out.
-2. **Checking.** The biome is checked on Animal Diversity Web (ADW), run by the University of Michigan Museum of Zoology, in its habitat tags (Terrestrial Biomes, Aquatic Biomes) and habitat description. The IUCN (International Union for Conservation of Nature) Red List website refuses automated access, so species with no ADW page link to an IUCN Red List search or an English Wikipedia article. The source goes into `habitatSource`. The script `npx tsx scripts/verify-species.ts` (add `--json <file>` for machine-readable output) reads the ADW habitat tags and the Wikidata names of every species, so biome and name can be compared with the content. ADW often does not tell steppe from savanna, or temperate forest from taiga; the species' range then decides.
+1. **Every biome the species lives in.** List each biome where the species regularly breeds or feeds. A biome it reaches only rarely is left out; when in doubt, keep the list shorter, because every listed biome is an answer the pupil must find. A species that lives in one biome goes in that biome's file; a species that lives in several goes in `content/multi-biome-species.json` and names its primary biome when one stands out.
+2. **Checking.** The biome is checked on Animal Diversity Web (ADW), run by the University of Michigan Museum of Zoology, in its habitat tags (Terrestrial Biomes, Aquatic Biomes) and habitat description. The IUCN (International Union for Conservation of Nature) Red List website refuses automated access, so species with no ADW page link to an IUCN Red List search or an English Wikipedia article. The source goes into `habitatSource`; for a multi-biome species it must support every listed biome. The script `npx tsx scripts/verify-species.ts` (add `--json <file>` for machine-readable output) reads the ADW habitat tags and the Wikidata names of every species and says, for each listed biome, whether the tags support it. Add `--file <entries.json>` to check draft multi-biome entries before they go into the content. ADW often does not tell steppe from savanna, or temperate forest from taiga; the species' range then decides.
 3. **Established name.** Species with an established local name are preferred. The name comes from the Serbian Wikidata label or Wikipedia title, converted to Latin script and to ijekavian, and is checked against a second source when it looks unusual.
-4. **Variety.** The 20 species of a biome cover different continents (so the regional names of the biome are represented) and different animal groups: mammals, birds, reptiles, amphibians, fish and invertebrates.
+4. **Variety.** The species of a biome cover different continents (so the regional names of the biome are represented) and different animal groups: mammals, birds, reptiles, amphibians, fish and invertebrates.
 5. **Boundary cases.**
    - Animals that depend on sea ice or the Antarctic coast go to _Polarne oblasti_ (polar regions): polar bear, emperor penguin.
    - Ocean animals that only pass through polar waters go to _Mora i okeani_ (seas and oceans).
@@ -72,9 +117,11 @@ Every photo is checked by eye on the review page (in development: `npm run dev`,
 ## What `npm run content:check` verifies
 
 - exactly 12 biomes, in the right order and groups;
-- every species has all fields, a known biome and an explanation of 3 to 5 sentences;
+- every species has all fields, a known biome, a rank from 1 to 10 and an explanation of 3 to 5 sentences;
+- a multi-biome species lists two or more different biomes, and its primary biome, if any, is one of them;
 - no scientific name and no `id` occurs twice;
-- 20 species per biome, or fewer with a reason in `exceptions.json`;
+- every biome is listed by at least 20 species, at least 15 of them single-biome, or by fewer with a reason in `exceptions.json`;
+- at least 30 multi-biome species, and every biome listed by at least one of them;
 - every species has a photo, an author, a source and an allowed licence;
 - no Cyrillic and no common ekavian forms (reka, vreme, sever…) anywhere in the content or the interface texts (`src/texts.ts`).
 

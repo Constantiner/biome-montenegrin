@@ -2,26 +2,18 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
-import { BIOME_KEYS } from '../components/BiomePicker';
-import { catalog, findSpecies } from '../content/catalog';
-import type { BiomeId } from '../content/types';
+import { catalog, findSpecies, speciesOfBiome } from '../content/catalog';
 import { expectNoAxeViolations } from '../test/axe';
 import { mockSystemTheme } from '../test/matchMedia';
+import { answerAndNext } from '../test/quiz';
 import { seeded } from '../test/random';
 import { REPOSITORY_URL } from './SourcesScreen';
+import { homeBiome } from '../content/types';
 
 function go(hash: string) {
   act(() => {
     window.location.hash = hash;
   });
-}
-
-const keyFor = (b: BiomeId) => BIOME_KEYS[catalog.biomes.findIndex((x) => x.id === b)] ?? '';
-function askedBiome(): BiomeId {
-  const name = screen.getByRole('heading', { level: 1 }).textContent;
-  const s = catalog.species.find((x) => x.name === name);
-  if (!s) throw new Error(`Unknown species on screen: ${name}`);
-  return s.biome;
 }
 
 beforeEach(() => {
@@ -30,7 +22,7 @@ beforeEach(() => {
 });
 
 describe('atlas', () => {
-  it('lists the twelve biomes in groups and opens one with its 20 species', async () => {
+  it('lists the twelve biomes in groups and opens one with all its species', async () => {
     window.location.hash = '#/atlas';
     const { container } = render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'Atlas bioma' })).toBeInTheDocument();
@@ -48,7 +40,7 @@ describe('atlas', () => {
     const grid = screen.getByRole('heading', { name: 'Životinje ovog bioma' })
       .nextElementSibling as HTMLElement;
     const cards = within(grid).getAllByRole('listitem');
-    expect(cards).toHaveLength(20);
+    expect(cards).toHaveLength(speciesOfBiome('stepe').length);
     for (const card of cards) {
       const s = findSpecies(card.dataset.species ?? '');
       expect(within(card).getByRole('img')).toHaveAccessibleName(`Fotografija: ${s?.name}`);
@@ -93,9 +85,64 @@ describe('atlas', () => {
     );
   });
 
+  it('shows the wolf under each of its biomes, and closing returns to the biome it came from', async () => {
+    window.location.hash = '#/atlas/tundra';
+    const { container } = render(<App />);
+    for (const id of ['tundra', 'tajga', 'listopadne-sume']) {
+      go(`#/atlas/${id}`);
+      const card = await waitFor(() => {
+        const el = container.querySelector('[data-species="vuk"]');
+        if (!el) throw new Error(`No wolf in ${id}`);
+        return el as HTMLElement;
+      });
+      expect(card).toHaveTextContent('više bioma');
+    }
+    // A single-biome species has no mark.
+    const single = speciesOfBiome('listopadne-sume').find((s) => s.biomes.length === 1);
+    expect(container.querySelector(`[data-species="${single?.id}"]`)).not.toHaveTextContent(
+      'više bioma',
+    );
+
+    go('#/atlas/tundra/vuk');
+    await screen.findByRole('heading', { level: 1, name: 'Vuk' });
+    await userEvent.click(screen.getByRole('link', { name: 'Nazad: Tundra' }));
+    await screen.findByRole('heading', { level: 1, name: 'Tundra' });
+    await waitFor(() =>
+      expect(document.activeElement?.closest('[data-species]')).toHaveAttribute(
+        'data-species',
+        'vuk',
+      ),
+    );
+  });
+
+  it('the species page lists all biomes and tags the primary one', async () => {
+    window.location.hash = '#/atlas/tundra/vuk';
+    const { container } = render(<App />);
+    const term = screen.getByText('Biomi', { selector: 'dt' });
+    const biomes = within(term.nextElementSibling as HTMLElement).getAllByRole('listitem');
+    expect(biomes.map((li) => li.textContent)).toEqual([
+      ' Tundra',
+      ' Tajgaglavni biom',
+      ' Listopadne šume umjerenog pojasa',
+    ]);
+    expect(within(biomes[1] as HTMLElement).getByRole('link', { name: 'Tajga' })).toHaveAttribute(
+      'href',
+      '#/atlas/tajga',
+    );
+    await expectNoAxeViolations(container);
+
+    // No primary biome: all biomes, no tag.
+    go('#/atlas/kopnene-vode/atlantski-losos');
+    await screen.findByRole('heading', { level: 1, name: 'Atlantski losos' });
+    expect(screen.getByRole('link', { name: 'Mora i okeani' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Kopnene vode' })).toBeInTheDocument();
+    expect(screen.queryByText('glavni biom')).not.toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
+
   it('marks species living in Montenegro', async () => {
     const local = catalog.species.find((s) => s.inMontenegro);
-    window.location.hash = `#/atlas/${local?.biome}/${local?.id}`;
+    window.location.hash = `#/atlas/${local ? homeBiome(local) : ''}/${local?.id}`;
     render(<App />);
     expect(screen.getByText('Živi u Crnoj Gori')).toBeInTheDocument();
   });
@@ -113,9 +160,7 @@ describe('round kept while visiting the atlas', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Počni kviz' }));
     for (let n = 1; n <= 6; n++) {
       await waitFor(() => expect(screen.getByText(`${n} / 20`)).toBeInTheDocument());
-      const b = askedBiome();
-      await userEvent.keyboard(n === 2 ? keyFor(b === 'tundra' ? 'tajga' : 'tundra') : keyFor(b));
-      await userEvent.keyboard('{Enter}');
+      await answerAndNext(n !== 2);
     }
     await waitFor(() => expect(screen.getByText('7 / 20')).toBeInTheDocument());
     const seventh = screen.getByRole('heading', { level: 1 }).textContent;
@@ -130,12 +175,10 @@ describe('round kept while visiting the atlas', () => {
     // Finish and check the score kept the earlier answers: one miss among the first six.
     for (let n = 7; n <= 20; n++) {
       await waitFor(() => expect(screen.getByText(`${n} / 20`)).toBeInTheDocument());
-      await userEvent.keyboard(keyFor(askedBiome()));
-      await userEvent.keyboard('{Enter}');
+      await answerAndNext();
     }
     await waitFor(() => expect(screen.getByText('1 / 1')).toBeInTheDocument());
-    await userEvent.keyboard(keyFor(askedBiome()));
-    await userEvent.keyboard('{Enter}');
+    await answerAndNext();
     await screen.findByText('19 od 20');
   });
 });
@@ -170,6 +213,18 @@ describe('information pages', () => {
       );
     }
     await expectNoAxeViolations(container);
+  });
+
+  it('"Izvori" lists multi-biome species once, with all biomes and the primary marked', () => {
+    window.location.hash = '#/izvori';
+    const { container } = render(<App />);
+    const multi = catalog.species.filter((s) => s.biomes.length > 1);
+    expect(container.querySelectorAll('[data-multi-source]')).toHaveLength(multi.length);
+    const wolf = container.querySelector('[data-multi-source="vuk"]');
+    expect(wolf).toHaveTextContent(/Vuk \(Tundra, Tajgaglavni biom, Listopadne/);
+    // Under the biome headings, only single-biome species are listed.
+    const tundra = screen.getByRole('region', { name: 'Tundra' });
+    expect(tundra).not.toHaveTextContent('Vuk');
   });
 
   it('"Izvori" links to the source code repository', () => {

@@ -1,10 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Layout } from './components/Layout';
 import { catalog, findSpecies } from './content/catalog';
-import type { BiomeId } from './content/types';
+import { livesIn, type BiomeId } from './content/types';
 import { drawRound, type Random } from './quiz/draw';
 import { readProgress, resetProgress, writeProgress } from './quiz/progress';
-import { currentQuestion, quizReducer, startRound, type QuizState } from './quiz/reducer';
+import { learnedAfter } from './quiz/learning';
+import { quizReducer, startRound, type QuizAction, type QuizState } from './quiz/reducer';
 import { navigate, useRoute, type Route } from './router';
 import { AtlasScreen } from './screens/AtlasScreen';
 import { BiomeScreen } from './screens/BiomeScreen';
@@ -28,27 +29,36 @@ const ALL_BIOMES = catalog.biomes.map((b) => b.id);
 function useQuiz(random: Random) {
   const [round, setRound] = useState<QuizState | null>(null);
   const [chosenBiomes, setChosenBiomes] = useState<BiomeId[]>(ALL_BIOMES);
-  const [learned, setLearned] = useState<Set<string>>(() => readProgress());
+  const [learned, setLearned] = useState<ReadonlySet<string>>(() => readProgress());
 
   const start = useCallback(() => {
     const drawn = drawRound(catalog.species, chosenBiomes, learned, random);
-    setRound(startRound(drawn.map((s) => ({ speciesId: s.id, biome: s.biome }))));
+    setRound(
+      startRound(
+        drawn.map((s) => ({ speciesId: s.id, biomes: s.biomes, primaryBiome: s.primaryBiome })),
+      ),
+    );
   }, [chosenBiomes, learned, random]);
 
-  const choose = useCallback(
-    (biome: BiomeId) => {
-      if (!round || round.status !== 'asking') return;
-      const q = currentQuestion(round);
-      // Only a first-attempt right answer counts as learned.
-      if (q && round.stage === 'main' && q.biome === biome && !learned.has(q.speciesId)) {
-        const next = new Set(learned).add(q.speciesId);
-        writeProgress(next);
-        setLearned(next);
+  /** Applies an action; a first answer in the main stage may make the species learned. */
+  const dispatch = useCallback(
+    (action: QuizAction) => {
+      if (!round) return;
+      const next = quizReducer(round, action);
+      if (next === round) return;
+      const nextLearned = learnedAfter(round, next, learned);
+      if (nextLearned !== learned) {
+        writeProgress(nextLearned);
+        setLearned(nextLearned);
       }
-      setRound(quizReducer(round, { type: 'choose', biome }));
+      setRound(next);
     },
     [round, learned],
   );
+
+  const choose = useCallback((biome: BiomeId) => dispatch({ type: 'choose', biome }), [dispatch]);
+  const toggle = useCallback((biome: BiomeId) => dispatch({ type: 'toggle', biome }), [dispatch]);
+  const check = useCallback(() => dispatch({ type: 'check' }), [dispatch]);
 
   const next = useCallback(() => {
     setRound((r) => (r ? quizReducer(r, { type: 'next' }) : r));
@@ -59,7 +69,18 @@ function useQuiz(random: Random) {
     setLearned(new Set());
   }, []);
 
-  return { round, chosenBiomes, setChosenBiomes, learned, start, choose, next, reset };
+  return {
+    round,
+    chosenBiomes,
+    setChosenBiomes,
+    learned,
+    start,
+    choose,
+    toggle,
+    check,
+    next,
+    reset,
+  };
 }
 
 export function App({ random = Math.random }: { random?: Random }) {
@@ -93,7 +114,7 @@ export function App({ random = Math.random }: { random?: Random }) {
         <StartScreen
           chosen={quiz.chosenBiomes}
           onChosenChange={quiz.setChosenBiomes}
-          learnedCount={catalog.species.filter((s) => quiz.learned.has(s.id)).length}
+          learned={quiz.learned}
           roundInProgress={!!quiz.round && quiz.round.status !== 'done'}
           onStart={() => {
             quiz.start();
@@ -105,7 +126,13 @@ export function App({ random = Math.random }: { random?: Random }) {
       break;
     case 'quiz':
       screen = quiz.round && quiz.round.status !== 'done' && (
-        <QuizScreen state={quiz.round} onChoose={quiz.choose} onNext={quiz.next} />
+        <QuizScreen
+          state={quiz.round}
+          onChoose={quiz.choose}
+          onToggle={quiz.toggle}
+          onCheck={quiz.check}
+          onNext={quiz.next}
+        />
       );
       break;
     case 'results':
@@ -130,12 +157,11 @@ export function App({ random = Math.random }: { random?: Random }) {
       );
       break;
     case 'species':
-      screen =
-        findSpecies(route.speciesId)?.biome === route.biomeId ? (
-          <SpeciesScreen biomeId={route.biomeId} speciesId={route.speciesId} />
-        ) : (
-          <NotFound />
-        );
+      screen = speciesRouteValid(route.speciesId, route.biomeId) ? (
+        <SpeciesScreen biomeId={route.biomeId} speciesId={route.speciesId} />
+      ) : (
+        <NotFound />
+      );
       break;
     case 'sources':
       screen = <SourcesScreen />;
@@ -153,6 +179,12 @@ export function App({ random = Math.random }: { random?: Random }) {
       {screen}
     </Layout>
   );
+}
+
+/** A species page exists under every biome the species lives in. */
+function speciesRouteValid(speciesId: string, biomeId: string): boolean {
+  const s = findSpecies(speciesId);
+  return !!s && livesIn(s, biomeId);
 }
 
 function NotFound() {

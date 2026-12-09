@@ -29,8 +29,15 @@ Ratios computed with the WCAG (Web Content Accessibility Guidelines) 2.2 relativ
 | Right answer text on page           | `#1b6e37` on `#f5f7f8` | 5.86 : 1  | `#7bd394` on `#11181d` | 9.89 : 1  | 4.5 : 1 | yes |
 | Wrong answer text on its background | `#b3261e` on `#fbe7e5` | 5.50 : 1  | `#ff9a90` on `#3d1d1b` | 7.39 : 1  | 4.5 : 1 | yes |
 | Wrong answer text on page           | `#b3261e` on `#f5f7f8` | 6.08 : 1  | `#ff9a90` on `#11181d` | 8.77 : 1  | 4.5 : 1 | yes |
+| "Skoro!" text on its background     | `#8a5300` on `#fdf1d8` | 5.65 : 1  | `#f0bd5e` on `#3a2b10` | 7.92 : 1  | 4.5 : 1 | yes |
+| "Skoro!" verdict on surface         | `#8a5300` on `#ffffff` | 6.33 : 1  | `#f0bd5e` on `#1a232a` | 9.22 : 1  | 4.5 : 1 | yes |
+| Missed biome mark on surface        | `#1b6e37` on `#ffffff` | 6.30 : 1  | `#7bd394` on `#1a232a` | 8.79 : 1  | 4.5 : 1 | yes |
+| "glavni biom" tag on right answer   | `#1d5f8c` on `#e3f3e8` | 5.95 : 1  | `#84bde6` on `#173323` | 6.78 : 1  | 4.5 : 1 | yes |
+| "glavni biom" tag on surface        | `#1d5f8c` on `#ffffff` | 6.85 : 1  | `#84bde6` on `#1a232a` | 7.89 : 1  | 4.5 : 1 | yes |
 | Focus ring on page (non-text)       | `#1d5f8c` on `#f5f7f8` | 6.37 : 1  | `#9fd0f2` on `#11181d` | 10.90 : 1 | 3 : 1   | yes |
 
-Right and wrong answers are also marked with an icon and the words "Tačno" and "Netačno", so they can be told apart without colour.
+Right and wrong answers are also marked with an icon and the words "Tačno" and "Netačno", so they can be told apart without colour. In a multi-biome question, a biome that was not ticked but is correct gets a dashed green border, a check icon and the words "tačan odgovor"; the "Skoro!" verdict has its own icon (an open circle) and word, besides its amber colour.
+
+In multi-biome questions the checkbox sits at the end of each row, so the key badge, swatch and biome name stay where they are in single-biome questions and the list does not move between kinds of question.
 
 If a colour token changes, recompute its row and update this table.

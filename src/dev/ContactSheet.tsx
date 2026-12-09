@@ -1,4 +1,4 @@
-import { catalog, photoPath } from '../content/catalog';
+import { catalog, photoPath, speciesOfBiome } from '../content/catalog';
 import './contact-sheet.css';
 
 /**
@@ -10,7 +10,7 @@ export default function ContactSheet() {
     <main className="contact-sheet">
       <h1>Photo review (development only)</h1>
       {catalog.biomes.map((biome) => {
-        const species = catalog.species.filter((s) => s.biome === biome.id);
+        const species = speciesOfBiome(biome.id);
         return (
           <section key={biome.id}>
             <h2>

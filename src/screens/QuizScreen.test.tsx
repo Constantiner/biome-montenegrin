@@ -3,22 +3,27 @@ import userEvent from '@testing-library/user-event';
 import { useReducer } from 'react';
 import { describe, expect, it } from 'vitest';
 import { findSpecies } from '../content/catalog';
-import { quizReducer, startRound } from '../quiz/reducer';
+import { quizReducer, startRound, type Question } from '../quiz/reducer';
 import { expectNoAxeViolations } from '../test/axe';
 import { QuizScreen } from './QuizScreen';
 
-// Two steppe species: saiga, then the American bison.
-const QUESTIONS = [
-  { speciesId: 'sajga', biome: 'stepe' as const },
-  { speciesId: 'bizon', biome: 'stepe' as const },
-];
+function question(id: string): Question {
+  const s = findSpecies(id);
+  if (!s) throw new Error(`No species ${id}`);
+  return { speciesId: s.id, biomes: s.biomes, primaryBiome: s.primaryBiome };
+}
 
-function Harness() {
-  const [state, dispatch] = useReducer(quizReducer, QUESTIONS, startRound);
+// Two steppe species: saiga, then the American bison.
+const QUESTIONS = [question('sajga'), question('bizon')];
+
+function Harness({ questions = QUESTIONS }: { questions?: Question[] }) {
+  const [state, dispatch] = useReducer(quizReducer, questions, startRound);
   return (
     <QuizScreen
       state={state}
       onChoose={(biome) => dispatch({ type: 'choose', biome })}
+      onToggle={(biome) => dispatch({ type: 'toggle', biome })}
+      onCheck={() => dispatch({ type: 'check' })}
       onNext={() => dispatch({ type: 'next' })}
     />
   );
@@ -90,5 +95,132 @@ describe('QuizScreen', () => {
     expect(placeholder).toHaveTextContent('Fotografija nije dostupna');
     await userEvent.keyboard('4');
     expect(screen.getByRole('button', { name: /Stepe/ })).toHaveClass('is-right');
+  });
+});
+
+// The wolf: tundra (key 1), taiga (key 2, primary) and deciduous forest (key 3).
+const wolf = findSpecies('vuk');
+const WOLF_FIRST = [question('vuk'), question('sajga')];
+
+describe('QuizScreen, multi-biome question', () => {
+  it('asks in which biomes, says how many, and offers checkboxes and "Provjeri"', async () => {
+    const { container } = render(<Harness questions={WOLF_FIRST} />);
+    expect(wolf?.biomes).toEqual(['tundra', 'tajga', 'listopadne-sume']);
+    expect(screen.getByText('U kojim biomima živi?')).toBeInTheDocument();
+    expect(screen.getByText(/Živi u 3 bioma\./)).toBeInTheDocument();
+    expect(screen.getAllByRole('checkbox')).toHaveLength(12);
+    expect(screen.getByRole('group', { name: 'Izaberi biom' })).toHaveAccessibleDescription(
+      /Živi u 3 bioma/,
+    );
+    expect(screen.getByRole('button', { name: 'Provjeri' })).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
+
+  it('"Provjeri" with nothing ticked explains instead of checking', async () => {
+    render(<Harness questions={WOLF_FIRST} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Označi bar jedan biom.');
+    expect(screen.queryByText(wolf?.explanation ?? '')).not.toBeInTheDocument();
+  });
+
+  it('exact answer: "Tačno", all biomes named, primary pointed out and announced', async () => {
+    const { container } = render(<Harness questions={WOLF_FIRST} />);
+    for (const name of [/^Tundra/, /^Tajga/, /^Listopadne/]) {
+      await userEvent.click(screen.getByRole('checkbox', { name }));
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
+    expect(screen.getByRole('heading', { level: 2, name: /Tačno\./ })).toHaveFocus();
+    const biomesLine = container.querySelector('.feedback__biomes');
+    expect(biomesLine).toHaveTextContent(/Tundra, Tajga, Listopadne šume/);
+    expect(biomesLine).toHaveTextContent(/Glavni biom: Tajga\./);
+    expect(screen.getByRole('checkbox', { name: /^Tajga/ }).closest('label')).toHaveTextContent(
+      'glavni biom',
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Tačno. Biomi: Tundra, Tajga, Listopadne šume umjerenog pojasa. Glavni biom: Tajga.',
+    );
+    expect(screen.queryByRole('button', { name: 'Provjeri' })).not.toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
+
+  it('primary ticked, one missed: "Skoro!" names what was missed', async () => {
+    render(<Harness questions={WOLF_FIRST} />);
+    await userEvent.keyboard('2'); // Tajga
+    await userEvent.keyboard('1'); // Tundra
+    await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Skoro!' })).toBeInTheDocument();
+    expect(screen.getByText(/nisi označio: Listopadne šume umjerenog pojasa/)).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: /^Listopadne/ }).closest('label')).toHaveClass(
+      'is-missed',
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(/^Skoro! Biomi: Tundra, Tajga/);
+  });
+
+  it('a wrong biome ticked: "Netačno", the wrong one marked red', async () => {
+    render(<Harness questions={WOLF_FIRST} />);
+    await userEvent.keyboard('27'); // Tajga, Savane
+    await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Netačno' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: /^Savane/ }).closest('label')).toHaveClass(
+      'is-wrong',
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(/^Netačno\. Biomi:/);
+  });
+
+  it('no primary biome: no "glavni biom" anywhere', async () => {
+    render(<Harness questions={[question('atlantski-losos')]} />);
+    await userEvent.keyboard('q'); // Mora i okeani
+    await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Skoro!' })).toBeInTheDocument();
+    expect(screen.queryByText(/glavni biom/i)).not.toBeInTheDocument();
+  });
+
+  it('keys tick biomes without checking the answer', async () => {
+    render(<Harness questions={WOLF_FIRST} />);
+    await userEvent.keyboard('1');
+    await userEvent.keyboard('2');
+    expect(screen.getByRole('checkbox', { name: /^Tundra/ })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: /^Tajga/ })).toBeChecked();
+    expect(screen.queryByText(wolf?.explanation ?? '')).not.toBeInTheDocument();
+    await userEvent.keyboard('1');
+    expect(screen.getByRole('checkbox', { name: /^Tundra/ })).not.toBeChecked();
+  });
+
+  it('Enter checks, then moves on', async () => {
+    render(<Harness questions={WOLF_FIRST} />);
+    await userEvent.keyboard('2');
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByText(wolf?.explanation ?? '')).toBeInTheDocument();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sajga');
+    expect(screen.getAllByRole('button')).toHaveLength(12);
+  });
+
+  it('a held Enter checks once and stays on the feedback', () => {
+    render(<Harness questions={WOLF_FIRST} />);
+    fireEvent.keyDown(document.body, { key: '2' });
+    fireEvent.keyDown(document.body, { key: 'Enter' });
+    for (let i = 0; i < 5; i++) fireEvent.keyDown(document.body, { key: 'Enter', repeat: true });
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Vuk');
+    expect(screen.getByText(wolf?.explanation ?? '')).toBeInTheDocument();
+    fireEvent.keyDown(document.body, { key: 'Enter' });
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sajga');
+  });
+});
+
+describe('QuizScreen, streak', () => {
+  it('shows "N zaredom!" from three exact answers in a row', async () => {
+    const steppe = ['sajga', 'bizon', 'prerijski-pas', 'hrcak'].map(question);
+    render(<Harness questions={steppe} />);
+    for (let i = 0; i < 2; i++) {
+      await userEvent.keyboard('4');
+      expect(screen.queryByText(/zaredom/)).not.toBeInTheDocument();
+      await userEvent.keyboard('{Enter}');
+    }
+    await userEvent.keyboard('4');
+    expect(screen.getByText('3 zaredom!')).toBeInTheDocument();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('5');
+    expect(screen.queryByText(/zaredom/)).not.toBeInTheDocument();
   });
 });

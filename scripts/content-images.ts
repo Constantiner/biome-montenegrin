@@ -18,7 +18,7 @@ import {
   toCredit,
   type ImageInfo,
 } from './images/commons';
-import { CREDITS_PATH, IMAGES_DIR, loadCredits, loadSpeciesFiles } from './load-content';
+import { CREDITS_PATH, IMAGES_DIR, loadAllSpecies, loadCredits } from './load-content';
 
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : undefined;
@@ -124,9 +124,7 @@ function saveCredits(credits: CreditsFile, ids: Set<string>): void {
 async function main() {
   mkdirSync(IMAGES_DIR, { recursive: true });
   const credits: CreditsFile = loadCredits();
-  const all: Species[] = loadSpeciesFiles().flatMap((f) =>
-    f.data.species.map((s) => ({ ...s, biome: f.data.biome })),
-  );
+  const all: Species[] = loadAllSpecies();
   const todo = all.filter((s) => {
     if (only && s.id !== only) return false;
     const has = existsSync(join(IMAGES_DIR, `${s.id}.jpg`)) && credits[s.id];

@@ -1,4 +1,5 @@
-import { catalog, speciesOfBiome } from '../content/catalog';
+import { catalog, getBiome, speciesOfBiome } from '../content/catalog';
+import { isMultiBiome } from '../content/types';
 import { t } from '../texts';
 
 export const REPOSITORY_URL = 'https://github.com/Constantiner/biome-montenegrin';
@@ -29,17 +30,40 @@ export function SourcesScreen() {
             <span className="swatch" data-biome={b.id} aria-hidden="true" /> {b.name}
           </h3>
           <ul className="info__list info__list--compact">
-            {speciesOfBiome(b.id).map((s) => (
-              <li key={s.id}>
-                {s.name}:{' '}
-                <a href={s.habitatSource.url} target="_blank" rel="noopener noreferrer">
-                  {s.habitatSource.title}
-                </a>
-              </li>
-            ))}
+            {speciesOfBiome(b.id)
+              .filter((s) => !isMultiBiome(s))
+              .map((s) => (
+                <li key={s.id}>
+                  {s.name}:{' '}
+                  <a href={s.habitatSource.url} target="_blank" rel="noopener noreferrer">
+                    {s.habitatSource.title}
+                  </a>
+                </li>
+              ))}
           </ul>
         </section>
       ))}
+      <section aria-labelledby="izvori-vise-bioma">
+        <h3 id="izvori-vise-bioma">{t.info.multiSourcesTitle}</h3>
+        <ul className="info__list info__list--compact">
+          {catalog.species.filter(isMultiBiome).map((s) => (
+            <li key={s.id} data-multi-source={s.id}>
+              {s.name} (
+              {s.biomes.map((id, i) => (
+                <span key={id}>
+                  {i > 0 && ', '}
+                  {getBiome(id).name}
+                  {s.primaryBiome === id && <span className="biome-tag">{t.quiz.primary}</span>}
+                </span>
+              ))}
+              ):{' '}
+              <a href={s.habitatSource.url} target="_blank" rel="noopener noreferrer">
+                {s.habitatSource.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <h2>{t.info.codeTitle}</h2>
       <p>
         {t.info.codeText}{' '}

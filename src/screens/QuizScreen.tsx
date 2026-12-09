@@ -1,43 +1,84 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { catalog, findSpecies, getBiome } from '../content/catalog';
 import type { BiomeId } from '../content/types';
 import { BiomePicker, biomeForKey } from '../components/BiomePicker';
 import { Credit } from '../components/Credit';
-import { CheckIcon, CrossIcon } from '../components/Icons';
+import { AlmostIcon, CheckIcon, CrossIcon } from '../components/Icons';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { Photo } from '../components/Photo';
-import { currentQuestion, roundPosition, type QuizState } from '../quiz/reducer';
+import {
+  currentQuestion,
+  currentStreak,
+  isMultiQuestion,
+  roundPosition,
+  STREAK_MIN,
+  type QuizState,
+} from '../quiz/reducer';
 import { t } from '../texts';
 
 interface Props {
   state: QuizState;
+  /** Answers a single-biome question. */
   onChoose: (biome: BiomeId) => void;
+  /** Ticks or unticks a biome in a multi-biome question. */
+  onToggle: (biome: BiomeId) => void;
+  /** Checks a multi-biome answer. */
+  onCheck: () => void;
   onNext: () => void;
 }
 
+/** Keys typed into these go to the field, not to the quiz. Checkboxes take quiz keys. */
 function isTyping(target: EventTarget | null): boolean {
   return (
     target instanceof HTMLElement &&
-    target.closest('input, textarea, select, [contenteditable="true"]') !== null
+    target.closest('input:not([type="checkbox"]), textarea, select, [contenteditable="true"]') !==
+      null
   );
 }
 
-export function QuizScreen({ state, onChoose, onNext }: Props) {
+const names = (ids: readonly BiomeId[]) => ids.map((id) => getBiome(id).name).join(', ');
+
+export function QuizScreen({ state, onChoose, onToggle, onCheck, onNext }: Props) {
   const question = currentQuestion(state);
   const species = question ? findSpecies(question.speciesId) : undefined;
   const feedbackRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const verdictRef = useRef<HTMLHeadingElement>(null);
   const answered = state.status === 'answered';
+  const multi = question ? isMultiQuestion(question) : false;
+  // The question a "tick at least one" message belongs to; a new question clears it.
+  const questionKey = `${state.stage}-${state.index}`;
+  const [needOneFor, setNeedOneFor] = useState<string | null>(null);
+  const needOne = needOneFor === questionKey;
+  const setNeedOne = (on: boolean) => setNeedOneFor(on ? questionKey : null);
 
-  // Keyboard: biome keys choose, Enter moves on after an answer.
+  function check() {
+    if (state.chosen.length === 0) {
+      setNeedOne(true);
+      return;
+    }
+    onCheck();
+  }
+
+  // Keyboard: biome keys choose (or tick), Enter checks a multi-biome answer and moves on.
+  // A held key repeats keydown events; those are ignored so feedback is never skipped.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || isTyping(e.target)) return;
       if (state.status === 'asking') {
         const biome = biomeForKey(catalog.biomes, e.key);
         if (biome) {
           e.preventDefault();
-          onChoose(biome);
+          if (multi) {
+            onToggle(biome);
+            setNeedOneFor(null);
+          } else onChoose(biome);
+        } else if (multi && e.key === 'Enter') {
+          // Let links and buttons ("Provjeri") handle their own Enter.
+          if (e.target instanceof HTMLElement && e.target.closest('a, button')) return;
+          e.preventDefault();
+          if (state.chosen.length === 0) setNeedOneFor(questionKey);
+          else onCheck();
         }
       } else if (state.status === 'answered' && e.key === 'Enter') {
         // Let links and the "Dalje" button handle their own Enter.
@@ -48,10 +89,9 @@ export function QuizScreen({ state, onChoose, onNext }: Props) {
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [state.status, onChoose, onNext]);
+  }, [state.status, state.chosen.length, multi, questionKey, onChoose, onToggle, onCheck, onNext]);
 
   // A new question: start reading at the species name.
-  const questionKey = `${state.stage}-${state.index}`;
   const firstQuestion = useRef(true);
   useEffect(() => {
     if (firstQuestion.current) {
@@ -62,9 +102,11 @@ export function QuizScreen({ state, onChoose, onNext }: Props) {
     headingRef.current?.focus({ preventScroll: true });
   }, [questionKey]);
 
-  // After an answer, bring the explanation into view if it is below the fold.
+  // After an answer, bring the explanation into view if it is below the fold. A checked
+  // multi-biome answer also takes focus: the "Provjeri" button it came from is gone.
   useEffect(() => {
     if (!answered) return;
+    if (multi) verdictRef.current?.focus({ preventScroll: true });
     const el = feedbackRef.current;
     if (!el?.scrollIntoView) return;
     const r = el.getBoundingClientRect();
@@ -72,15 +114,51 @@ export function QuizScreen({ state, onChoose, onNext }: Props) {
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     }
-  }, [answered]);
+  }, [answered, multi]);
 
   if (!question || !species) return null;
 
-  const correctBiome = getBiome(question.biome);
   const pos = roundPosition(state);
-  const isRight = state.chosen === question.biome;
-  const chosenBiome = state.chosen ? getBiome(state.chosen) : undefined;
+  const outcome = state.outcome;
   const congratulation = t.quiz.congratulations[state.index % t.quiz.congratulations.length];
+  const streak = currentStreak(state);
+  const primary = question.primaryBiome ? getBiome(question.primaryBiome) : undefined;
+  const missed = question.biomes.filter((b) => !state.chosen.includes(b));
+
+  const verdict =
+    outcome === 'exact'
+      ? `${t.quiz.correct}. ${congratulation}`
+      : outcome === 'almost'
+        ? t.quiz.almost
+        : t.quiz.wrong;
+
+  let lead = '';
+  let announcement = '';
+  if (answered && outcome) {
+    if (multi) {
+      lead =
+        outcome === 'exact'
+          ? t.quiz.rightLeadMulti
+          : outcome === 'almost'
+            ? t.quiz.almostLead(names(missed))
+            : t.quiz.wrongLeadMulti;
+      const word =
+        outcome === 'exact'
+          ? `${t.quiz.correct}.`
+          : outcome === 'almost'
+            ? t.quiz.almost
+            : `${t.quiz.wrong}.`;
+      announcement = t.quiz.announceMulti(word, names(question.biomes), primary?.name ?? null);
+    } else {
+      const correct = getBiome(question.biomes[0] as BiomeId);
+      const chosen = getBiome(state.chosen[0] as BiomeId);
+      lead = outcome === 'exact' ? t.quiz.rightLead(correct.name) : t.quiz.wrongLead(correct.name);
+      announcement =
+        outcome === 'exact'
+          ? t.quiz.announceCorrect(correct.name)
+          : t.quiz.announceWrong(chosen.name, correct.name);
+    }
+  }
 
   return (
     <div className="quiz">
@@ -101,41 +179,74 @@ export function QuizScreen({ state, onChoose, onNext }: Props) {
         <p className="quiz__scientific">
           <i lang="la">{species.scientificName}</i>
         </p>
-        <p className="quiz__ask">{t.quiz.question}</p>
+        <p className="quiz__ask" id="pitanje">
+          {multi ? t.quiz.questionMulti : t.quiz.question}
+          {multi && <span className="quiz__hint"> {t.quiz.multiHint(question.biomes.length)}</span>}
+        </p>
 
         {/* Announced by screen readers when an answer is given. */}
         <p className="visually-hidden" role="status">
-          {answered && chosenBiome
-            ? isRight
-              ? t.quiz.announceCorrect(correctBiome.name)
-              : t.quiz.announceWrong(chosenBiome.name, correctBiome.name)
-            : ''}
+          {announcement}
         </p>
       </div>
 
       <div className="quiz__answers">
         <BiomePicker
           biomes={catalog.biomes}
-          feedback={
-            answered && state.chosen ? { chosen: state.chosen, correct: question.biome } : null
-          }
-          onChoose={onChoose}
+          mode={multi ? 'multi' : 'single'}
+          chosen={state.chosen}
+          answer={answered ? { correct: question.biomes, primary: question.primaryBiome } : null}
+          onPick={(b) => {
+            if (multi) {
+              onToggle(b);
+              setNeedOne(false);
+            } else onChoose(b);
+          }}
+          describedBy={multi ? 'pitanje' : undefined}
         />
-        <p className="quiz__keys">{t.quiz.keyboardHint}</p>
+        {multi && !answered && (
+          <div className="quiz__check">
+            <button
+              type="button"
+              className="button button--primary"
+              aria-describedby={needOne ? 'oznaci-bar-jedan' : undefined}
+              onClick={check}
+            >
+              {t.quiz.check}
+            </button>
+            {needOne && (
+              <p id="oznaci-bar-jedan" className="form-error" role="alert">
+                {t.quiz.needOne}
+              </p>
+            )}
+          </div>
+        )}
+        <p className="quiz__keys">{multi ? t.quiz.multiKeyboardHint : t.quiz.keyboardHint}</p>
       </div>
       <div ref={feedbackRef} className="quiz__feedback">
-        {answered && (
+        {answered && outcome && (
           <section
-            className={`feedback ${isRight ? 'feedback--right' : 'feedback--wrong'}`}
+            className={`feedback feedback--${outcome === 'exact' ? 'right' : outcome === 'almost' ? 'almost' : 'wrong'}`}
             aria-labelledby="ishod"
           >
-            <h2 id="ishod" className="feedback__verdict">
-              {isRight ? <CheckIcon /> : <CrossIcon />}
-              {isRight ? `${t.quiz.correct}. ${congratulation}` : t.quiz.wrong}
+            <h2 id="ishod" ref={verdictRef} tabIndex={-1} className="feedback__verdict">
+              {outcome === 'exact' ? (
+                <CheckIcon />
+              ) : outcome === 'almost' ? (
+                <AlmostIcon />
+              ) : (
+                <CrossIcon />
+              )}
+              {verdict}
             </h2>
-            <p className="feedback__lead">
-              {isRight ? t.quiz.rightLead(correctBiome.name) : t.quiz.wrongLead(correctBiome.name)}
-            </p>
+            {streak >= STREAK_MIN && <p className="feedback__streak">{t.quiz.streak(streak)}</p>}
+            <p className="feedback__lead">{lead}</p>
+            {multi && (
+              <p className="feedback__biomes">
+                {t.quiz.allBiomes(names(question.biomes))}
+                {primary && <> {t.quiz.primaryLead(primary.name)}</>}
+              </p>
+            )}
             <p className="feedback__explanation">{species.explanation}</p>
             {species.inMontenegro && <MontenegroMark />}
             <Credit credit={catalog.credits[species.id]} />

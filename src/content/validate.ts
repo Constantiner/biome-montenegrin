@@ -1,7 +1,17 @@
-import type { Biome, CreditsFile, ExceptionsFile, SpeciesFile } from './types';
+import type {
+  Biome,
+  CreditsFile,
+  ExceptionsFile,
+  MultiBiomeFile,
+  SpeciesEntry,
+  SpeciesFile,
+} from './types';
 import { ANIMAL_CLASSES, BIOME_GROUPS, BIOME_IDS } from './types';
 
+/** Every biome is listed by at least this many species... */
 export const SPECIES_PER_BIOME = 20;
+/** ...of which at least this many are single-biome species of that biome. */
+export const MIN_SINGLE_BIOME_SPECIES = 15;
 
 /**
  * Licences that allow redistribution with credit. Non-commercial (NC) and
@@ -168,6 +178,13 @@ export interface TextSource {
 export interface ValidationInput {
   biomes: Biome[];
   speciesFiles: { file: string; data: SpeciesFile }[];
+  /** content/multi-biome-species.json, when present. */
+  multiBiome?: { file: string; data: MultiBiomeFile };
+  /**
+   * Minimum number of multi-biome species; when above 0, every biome must also be listed by
+   * at least one of them. Left at 0 by tests that are not about this rule.
+   */
+  minMultiBiomeSpecies?: number;
   credits: CreditsFile;
   exceptions: ExceptionsFile;
   photoExists: (speciesId: string) => boolean;
@@ -214,7 +231,68 @@ export function validateContent(input: ValidationInput): string[] {
   const knownBiomes = new Set<string>(BIOME_IDS);
   const seenIds = new Map<string, string>();
   const seenScientific = new Map<string, string>();
-  const counts = new Map<string, number>();
+  const singleCounts = new Map<string, number>();
+  const multiCounts = new Map<string, number>();
+
+  /** Rules every entry meets, whichever file it is in. */
+  function checkEntry(file: string, s: SpeciesEntry): void {
+    const where = `${file}/${s.id ?? '?'}`;
+    for (const field of ['id', 'name', 'scientificName', 'explanation'] as const) {
+      if (!isNonEmptyString(s[field])) errors.push(`${where}: missing field "${field}"`);
+    }
+    if (typeof s.inMontenegro !== 'boolean') errors.push(`${where}: missing field "inMontenegro"`);
+    if (!(ANIMAL_CLASSES as readonly string[]).includes(s.animalClass)) {
+      errors.push(`${where}: unknown animal class "${s.animalClass}"`);
+    }
+    if (!Number.isInteger(s.rank) || s.rank < 1 || s.rank > 10) {
+      errors.push(`${where}: rank must be a whole number from 1 to 10 (found: ${String(s.rank)})`);
+    }
+    if (
+      !isNonEmptyString(s.habitatSource?.title) ||
+      !/^https:\/\//.test(s.habitatSource?.url ?? '')
+    ) {
+      errors.push(`${where}: missing biome source (habitatSource with a title and an https URL)`);
+    }
+    if (isNonEmptyString(s.id) && !SLUG.test(s.id))
+      errors.push(`${where}: id must look like "lowercase-with-hyphens"`);
+    if (isNonEmptyString(s.scientificName) && !SCIENTIFIC_NAME.test(s.scientificName)) {
+      errors.push(
+        `${where}: scientific name "${s.scientificName}" is not of the form "Genus species"`,
+      );
+    }
+    if (isNonEmptyString(s.explanation)) {
+      const n = countSentences(s.explanation);
+      if (n < 3 || n > 5)
+        errors.push(`${where}: explanation has ${n} sentence${n === 1 ? '' : 's'}, needs 3 to 5`);
+    }
+
+    if (isNonEmptyString(s.id)) {
+      const prev = seenIds.get(s.id);
+      if (prev) errors.push(`${where}: id already used in ${prev}`);
+      seenIds.set(s.id, file);
+
+      const credit = input.credits[s.id];
+      if (!input.photoExists(s.id))
+        errors.push(`${where}: missing photo public/images/species/${s.id}.jpg`);
+      if (!credit) {
+        errors.push(`${where}: missing photo author and licence (credits.json)`);
+      } else {
+        if (!isNonEmptyString(credit.author)) errors.push(`${where}: photo has no author`);
+        if (!/^https:\/\//.test(credit.sourceUrl ?? ''))
+          errors.push(`${where}: photo has no source`);
+        if (!isAllowedLicense(credit.license ?? '')) {
+          errors.push(`${where}: photo licence "${credit.license}" is not allowed`);
+        }
+      }
+    }
+    if (isNonEmptyString(s.scientificName)) {
+      const key = s.scientificName.toLowerCase();
+      const prev = seenScientific.get(key);
+      if (prev) errors.push(`${where}: species ${s.scientificName} is already listed in ${prev}`);
+      seenScientific.set(key, file);
+    }
+    texts.push({ source: where, text: [s.name, s.explanation].join(' ') });
+  }
 
   for (const { file, data } of input.speciesFiles) {
     if (!knownBiomes.has(data.biome)) {
@@ -225,78 +303,64 @@ export function validateContent(input: ValidationInput): string[] {
       errors.push(`${file}: missing list "species"`);
       continue;
     }
-    counts.set(data.biome, (counts.get(data.biome) ?? 0) + data.species.length);
+    singleCounts.set(data.biome, (singleCounts.get(data.biome) ?? 0) + data.species.length);
+    for (const s of data.species) checkEntry(file, s);
+  }
 
-    for (const s of data.species) {
-      const where = `${file}/${s.id ?? '?'}`;
-      for (const field of ['id', 'name', 'scientificName', 'explanation'] as const) {
-        if (!isNonEmptyString(s[field])) errors.push(`${where}: missing field "${field}"`);
-      }
-      if (typeof s.inMontenegro !== 'boolean')
-        errors.push(`${where}: missing field "inMontenegro"`);
-      if (!(ANIMAL_CLASSES as readonly string[]).includes(s.animalClass)) {
-        errors.push(`${where}: unknown animal class "${s.animalClass}"`);
-      }
-      if (
-        !isNonEmptyString(s.habitatSource?.title) ||
-        !/^https:\/\//.test(s.habitatSource?.url ?? '')
-      ) {
-        errors.push(`${where}: missing biome source (habitatSource with a title and an https URL)`);
-      }
-      if (isNonEmptyString(s.id) && !SLUG.test(s.id))
-        errors.push(`${where}: id must look like "lowercase-with-hyphens"`);
-      if (isNonEmptyString(s.scientificName) && !SCIENTIFIC_NAME.test(s.scientificName)) {
-        errors.push(
-          `${where}: scientific name "${s.scientificName}" is not of the form "Genus species"`,
-        );
-      }
-      if (isNonEmptyString(s.explanation)) {
-        const n = countSentences(s.explanation);
-        if (n < 3 || n > 5)
-          errors.push(`${where}: explanation has ${n} sentence${n === 1 ? '' : 's'}, needs 3 to 5`);
-      }
-
-      if (isNonEmptyString(s.id)) {
-        const prev = seenIds.get(s.id);
-        if (prev) errors.push(`${where}: id already used in ${prev}`);
-        seenIds.set(s.id, file);
-
-        const credit = input.credits[s.id];
-        if (!input.photoExists(s.id))
-          errors.push(`${where}: missing photo public/images/species/${s.id}.jpg`);
-        if (!credit) {
-          errors.push(`${where}: missing photo author and licence (credits.json)`);
-        } else {
-          if (!isNonEmptyString(credit.author)) errors.push(`${where}: photo has no author`);
-          if (!/^https:\/\//.test(credit.sourceUrl ?? ''))
-            errors.push(`${where}: photo has no source`);
-          if (!isAllowedLicense(credit.license ?? '')) {
-            errors.push(`${where}: photo licence "${credit.license}" is not allowed`);
-          }
+  const multi = input.multiBiome;
+  let multiTotal = 0;
+  if (multi) {
+    if (!Array.isArray(multi.data.species)) {
+      errors.push(`${multi.file}: missing list "species"`);
+    } else {
+      multiTotal = multi.data.species.length;
+      for (const s of multi.data.species) {
+        const where = `${multi.file}/${s.id ?? '?'}`;
+        checkEntry(multi.file, s);
+        const biomes = Array.isArray(s.biomes) ? s.biomes : [];
+        const unknown = biomes.filter((b) => !knownBiomes.has(b));
+        for (const b of unknown) errors.push(`${where}: unknown biome "${b}"`);
+        const distinct = new Set(biomes);
+        if (distinct.size !== biomes.length) errors.push(`${where}: a biome is listed twice`);
+        if (distinct.size < 2) {
+          errors.push(
+            `${where}: a multi-biome species needs two or more biomes; put a single-biome species in its biome's file`,
+          );
+        }
+        if (s.primaryBiome !== undefined && !distinct.has(s.primaryBiome)) {
+          errors.push(`${where}: primary biome "${s.primaryBiome}" is not one of its biomes`);
+        }
+        if (unknown.length === 0) {
+          for (const b of distinct) multiCounts.set(b, (multiCounts.get(b) ?? 0) + 1);
         }
       }
-      if (isNonEmptyString(s.scientificName)) {
-        const key = s.scientificName.toLowerCase();
-        const prev = seenScientific.get(key);
-        if (prev) errors.push(`${where}: species ${s.scientificName} is already listed in ${prev}`);
-        seenScientific.set(key, file);
-      }
-      texts.push({ source: where, text: [s.name, s.explanation].join(' ') });
+    }
+  }
+
+  const minMulti = input.minMultiBiomeSpecies ?? 0;
+  if (minMulti > 0) {
+    if (multiTotal < minMulti) {
+      errors.push(
+        `${multi?.file ?? 'multi-biome-species.json'}: ${multiTotal} multi-biome species, needs at least ${minMulti}`,
+      );
+    }
+    for (const id of BIOME_IDS) {
+      if (!multiCounts.get(id)) errors.push(`${id}: no multi-biome species lists this biome`);
     }
   }
 
   for (const id of BIOME_IDS) {
-    const n = counts.get(id) ?? 0;
+    const single = singleCounts.get(id) ?? 0;
+    const total = single + (multiCounts.get(id) ?? 0);
+    const complete = total >= SPECIES_PER_BIOME && single >= MIN_SINGLE_BIOME_SPECIES;
     const reason = input.exceptions[id];
-    if (n > SPECIES_PER_BIOME) {
-      errors.push(`${id}: ${n} species, the maximum is ${SPECIES_PER_BIOME}`);
-    } else if (n < SPECIES_PER_BIOME && !isNonEmptyString(reason)) {
+    if (!complete && !isNonEmptyString(reason)) {
       errors.push(
-        `${id}: ${n} species instead of ${SPECIES_PER_BIOME}, with no reason in exceptions.json`,
+        `${id}: ${total} species (${single} single-biome); needs at least ${SPECIES_PER_BIOME}, of them at least ${MIN_SINGLE_BIOME_SPECIES} single-biome, or a reason in exceptions.json`,
       );
-    } else if (n === SPECIES_PER_BIOME && reason) {
+    } else if (complete && reason) {
       errors.push(
-        `exceptions.json/${id}: an exception is listed, but the biome has all ${SPECIES_PER_BIOME} species`,
+        `exceptions.json/${id}: an exception is listed, but the biome has enough species`,
       );
     }
   }

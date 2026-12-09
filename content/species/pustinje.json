@@ -8,6 +8,7 @@
       "animalClass": "sisar",
       "explanation": "Jednogrba kamila je savršeno prilagođena vrelim pustinjama sjeverne Afrike i Arabije. U grbi čuva mast, a ne vodu, i od te masti dobija energiju kad nema hrane. Može da izdrži nedjeljama bez vode, a onda za nekoliko minuta popije i 100 litara. Duge trepavice i nozdrve koje se zatvaraju štite je od pijeska, a široka stopala ne propadaju u pijesak.",
       "inMontenegro": false,
+      "rank": 10,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Camelus dromedarius",
         "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/"
@@ -20,6 +21,7 @@
       "animalClass": "sisar",
       "explanation": "Divlja dvogrba kamila živi u hladnim pustinjama Gobi u Mongoliji i Kini. Ljeti temperature prelaze 40 stepeni, a zimi padaju ispod minus 30, pa joj za zimu izraste gusto krzno koje u proljeće otpada. Može da pije i slanu vodu, koju druge životinje ne podnose. Danas je ostalo samo oko hiljadu divljih dvogrbih kamila.",
       "inMontenegro": false,
+      "rank": 9,
       "habitatSource": {
         "title": "IUCN Crvena lista: Camelus ferus",
         "url": "https://www.iucnredlist.org/search?query=Camelus%20ferus&searchType=species"
@@ -33,6 +35,7 @@
       "animalClass": "sisar",
       "explanation": "Fenek ili pustinjska lisica je najmanja lisica na svijetu i živi u pješčanim pustinjama Sahare. Ogromne uši odaju toplotu i pomažu mu da se ohladi, a istovremeno čuju plijen ispod pijeska. Tabani su mu obrasli dlakom, koja štiti od vrelog pijeska. Danju se krije u jazbini, a lovi noću, kad je hladnije, i može dugo bez pijenja vode.",
       "inMontenegro": false,
+      "rank": 9,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Vulpes zerda",
         "url": "https://animaldiversity.org/accounts/Vulpes_zerda/"
@@ -45,6 +48,7 @@
       "animalClass": "sisar",
       "explanation": "Pustinjska mačka je mala divlja mačka iz pješčanih pustinja sjeverne Afrike, Arabije i srednje Azije. Tabani su joj obrasli gustom dlakom, koja štiti od vrelog pijeska i ne ostavlja jasne tragove. Široka glava i nisko postavljene uši pomažu joj da čuje plijen ispod pijeska. Vodu dobija gotovo samo iz plijena.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Felis margarita",
         "url": "https://animaldiversity.org/accounts/Felis_margarita/"
@@ -57,6 +61,7 @@
       "animalClass": "sisar",
       "explanation": "Adaks je antilopa iz najsušnijih djelova Sahare. Može gotovo cijeli život da provede bez pijenja vode, jer vodu dobija iz biljaka. Zimi je tamnije boje, pa upija toplotu, a ljeti gotovo bijela, pa odbija sunčeve zrake. Široka kopita ne propadaju u pijesak, a danas je jedna od najugroženijih antilopa na svijetu.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Addax nasomaculatus",
         "url": "https://animaldiversity.org/accounts/Addax_nasomaculatus/"
@@ -69,6 +74,7 @@
       "animalClass": "sisar",
       "explanation": "Dorkas gazela je mala gazela iz Sahare i polupustinja sjeverne Afrike i Arabije. Može da preživi bez pijenja vode, jer je dobija iz biljaka i rose. Aktivna je u sumrak i noću, a za najveće vrućine odmara u hladu. Svijetlo krzno odbija sunčeve zrake i skriva je na pijesku.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Gazella dorcas",
         "url": "https://animaldiversity.org/accounts/Gazella_dorcas/"
@@ -81,6 +87,7 @@
       "animalClass": "sisar",
       "explanation": "Merkat živi u polupustinjama i pustinjama južne Afrike, poput Kalaharija. Živi u grupama u kojima stražari stoje na zadnjim nogama i upozoravaju na grabljivce. Tamni krugovi oko očiju smanjuju odsjaj sunca, kao naočare. Ujutru se griju na suncu, a za najveće vrućine sklanjaju se u podzemne jazbine.",
       "inMontenegro": false,
+      "rank": 7,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Suricata suricatta",
         "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
@@ -93,6 +100,7 @@
       "animalClass": "sisar",
       "explanation": "Kengur-pacov je mali glodar iz pustinja jugozapada Sjeverne Amerike. Skače na dugim zadnjim nogama kao kengur. Gotovo nikad ne pije vodu: dobija je razlaganjem suvih sjemenki, a bubrezi mu izbacuju veoma malo vode. Danju se krije u hladnoj jazbini, čiji ulaz zatvori pijeskom.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Dipodomys merriami",
         "url": "https://animaldiversity.org/accounts/Dipodomys_merriami/"
@@ -106,6 +114,7 @@
       "animalClass": "sisar",
       "explanation": "Pustinjski skočimiš živi u pješčanim pustinjama sjeverne Afrike i Bliskog istoka. Na dugim zadnjim nogama skače i po tri metra daleko, a dugim repom održava ravnotežu. Danju se krije u jazbini zatvorenoj pijeskom, a noću traži sjemenke. Vodu dobija iz hrane, pa ne mora da pije.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Jaculus jaculus",
         "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/"
@@ -118,6 +127,7 @@
       "animalClass": "ptica",
       "explanation": "Kukavica trkačica živi u pustinjama i polupustinjama jugozapada Sjeverne Amerike. Rijetko leti, a trči i do 30 kilometara na sat. Lovi guštere, insekte i čak i zmije zvečarke. Hladne pustinjske noći štedi energiju tako što spusti temperaturu tijela, a ujutru se zagrije na suncu, okrenuvši leđa sa tamnom kožom prema suncu.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Geococcyx californianus",
         "url": "https://animaldiversity.org/accounts/Geococcyx_californianus/"
@@ -130,6 +140,7 @@
       "animalClass": "ptica",
       "explanation": "Namakva pješčarka živi u pustinjama Namib i Kalahari na jugu Afrike. Mužjak nosi vodu svojim mladima tako što natopi perje na trbuhu na pojilištu udaljenom i desetine kilometara. Posebna građa perja upija vodu kao sunđer, a mladi je piju iz perja. Gnijezdi se na golom tlu, a šare na perju skrivaju je na pijesku.",
       "inMontenegro": false,
+      "rank": 3,
       "habitatSource": {
         "title": "IUCN Crvena lista: Pterocles namaqua",
         "url": "https://www.iucnredlist.org/search?query=Pterocles%20namaqua&searchType=species"
@@ -142,6 +153,7 @@
       "animalClass": "gmizavac",
       "explanation": "Moloh ili trnoviti đavo je australijski pustinjski gušter prekriven šiljatim bodljama. Bodlje ga štite od grabljivaca, ali i skupljaju rosu: između krljušti su sitni kanali kojima voda sama putuje do usta. Hrani se gotovo samo mravima, kojih dnevno pojede i nekoliko hiljada. Kad prijeti opasnost, sakrije glavu i pokaže lažnu glavu na vratu.",
       "inMontenegro": false,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Moloch horridus",
         "url": "https://animaldiversity.org/accounts/Moloch_horridus/"
@@ -154,6 +166,7 @@
       "animalClass": "gmizavac",
       "explanation": "Gila gušter je jedan od rijetkih otrovnih guštera na svijetu i živi u pustinjama jugozapada Sjeverne Amerike. Više od 90 odsto vremena provodi pod zemljom, u jazbinama, gdje je zaštićen od vrućine. U debelom repu čuva mast, pa može da jede samo nekoliko puta godišnje. Upadljive narandžaste i crne šare upozoravaju da je otrovan.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Heloderma suspectum",
         "url": "https://animaldiversity.org/accounts/Heloderma_suspectum/"
@@ -166,6 +179,7 @@
       "animalClass": "gmizavac",
       "explanation": "Rogata zvečarka živi u pješčanim pustinjama jugozapada Sjeverne Amerike. Kreće se bočno, bacajući tijelo u petljama, pa samo mali dio tijela dodiruje vreli pijesak, a za sobom ostavlja tragove u obliku slova J. Iznad očiju ima kožne izrasline nalik rogovima, koje štite oči od pijeska. Danju se ukopa u pijesak, a lovi noću.",
       "inMontenegro": false,
+      "rank": 7,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Crotalus cerastes",
         "url": "https://animaldiversity.org/accounts/Crotalus_cerastes/"
@@ -178,6 +192,7 @@
       "animalClass": "gmizavac",
       "explanation": "Pustinjska kornjača živi u pustinjama Mohave i Sonora u Sjevernoj Americi. Veći dio godine provodi u jazbinama, koje kopa snažnim prednjim nogama, a tu se krije i od vrućine i od zimske hladnoće. U mokraćnoj bešici čuva vodu i do godinu dana. Kad padne kiša, pije iz udubljenja koja iskopa u tlu.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Gopherus agassizii",
         "url": "https://animaldiversity.org/accounts/Gopherus_agassizii/"
@@ -190,6 +205,7 @@
       "animalClass": "gmizavac",
       "explanation": "Pustinjska rogata zmija živi u pješčanim pustinjama Sahare i Arabije. Iznad očiju ima šiljate izrasline nalik rogovima, koje štite oči od pijeska. Danju se ukopa u pijesak tako da joj vire samo oči i nozdrve i čeka plijen u zasjedi. Kreće se bočno, poput rogate zvečarke, iako nisu srodnice, jer su se obje prilagodile istim uslovima.",
       "inMontenegro": false,
+      "rank": 5,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Cerastes cerastes",
         "url": "https://animaldiversity.org/accounts/Cerastes_cerastes/"
@@ -202,6 +218,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Pustinjski skakavac živi u pustinjama i polupustinjama sjeverne Afrike i Bliskog istoka. Obično živi sam i ne smeta nikome, ali kad poslije rijetkih kiša nikne mnogo biljaka, broj skakavaca naglo poraste. Tada mijenjaju boju i ponašanje i okupljaju se u rojeve od milijardi jedinki. Takvi rojevi prelaze stotine kilometara i uništavaju usjeve na velikim prostorima.",
       "inMontenegro": false,
+      "rank": 7,
       "habitatSource": {
         "title": "Wikipedia (engleski): Schistocerca gregaria",
         "url": "https://en.wikipedia.org/wiki/Schistocerca_gregaria"
@@ -214,6 +231,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Žuti pustinjski škorpion živi u pustinjama sjeverne Afrike i Bliskog istoka i jedan je od najotrovnijih škorpiona. Danju se krije ispod kamenja i u jazbinama, a lovi noću, kad je hladnije. Debeo voštani sloj na oklopu sprečava da tijelo izgubi vodu. Može da preživi mjesecima bez hrane.",
       "inMontenegro": false,
+      "rank": 8,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Leiurus quinquestriatus",
         "url": "https://animaldiversity.org/accounts/Leiurus_quinquestriatus/"
@@ -227,6 +245,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Namibska buba magluša živi u pustinji Namib, gdje gotovo nikad ne pada kiša. Rano ujutru, kad sa okeana dođe magla, popne se na vrh dine, okrene se prema vjetru i podigne zadnji dio tijela. Kapljice magle skupljaju se na njenim leđima i slivaju pravo u usta. Naučnici proučavaju njena leđa da bi napravili uređaje koji skupljaju vodu iz vazduha.",
       "inMontenegro": false,
+      "rank": 4,
       "habitatSource": {
         "title": "Wikipedia (engleski): Onymacris unguicularis",
         "url": "https://en.wikipedia.org/wiki/Onymacris_unguicularis"
@@ -240,6 +259,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Saharski srebrni mrav živi u pješčanoj Sahari i izlazi da traži hranu usred dana, kad je pijesak vreliji od 60 stepeni. Tada su njegovi grabljivci, gušteri, u skloništima. Srebrnaste dlačice odbijaju sunčeve zrake i pomažu mu da se ohladi, a duge noge drže tijelo dalje od vrelog pijeska. Hrani se insektima koji su uginuli od vrućine.",
       "inMontenegro": false,
+      "rank": 3,
       "habitatSource": {
         "title": "Wikipedia (engleski): Cataglyphis bombycina",
         "url": "https://en.wikipedia.org/wiki/Cataglyphis_bombycina"

@@ -1,23 +1,31 @@
 /**
- * Research aid for curating species (see docs/content.md, "Provjera").
- * For every species in content/species it reports:
- *  - the habitat tags of its Animal Diversity Web (University of Michigan) account and whether
- *    they support the assigned biome;
+ * Research aid for curating species (see docs/content.md, "Rules for choosing species").
+ * For every species, single-biome and multi-biome, it reports:
+ *  - the habitat tags of its Animal Diversity Web (University of Michigan) account and, for
+ *    each biome the species lists, whether the tags support it;
  *  - its Wikidata labels in Serbian (transliterated), Serbo-Croatian, Croatian and Bosnian,
  *    to cross-check the local name;
  *  - its IUCN Red List taxon id.
- * Usage: npx tsx scripts/verify-species.ts [biome-id] [--json report.json]
+ * Usage: npx tsx scripts/verify-species.ts [biome-id] [--json report.json] [--file entries.json]
+ *   biome-id   only species that list this biome
+ *   --file     check the entries of another multi-biome file instead of the content
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { BiomeId, Species } from '../src/content/types';
 import { SPARQL_ENDPOINT, USER_AGENT } from './images/commons';
-import { ROOT, loadSpeciesFiles } from './load-content';
+import { flattenSpecies } from '../src/content/species';
+import type { MultiBiomeFile } from '../src/content/types';
+import { ROOT, loadAllSpecies } from './load-content';
 
 const CACHE = join(ROOT, 'node_modules', '.cache', 'biomi-adw');
 const args = process.argv.slice(2);
-const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : undefined;
-const onlyBiome = args.find((a) => !a.startsWith('--') && a !== jsonOut);
+function option(name: string): string | undefined {
+  return args.includes(name) ? args[args.indexOf(name) + 1] : undefined;
+}
+const jsonOut = option('--json');
+const entriesFile = option('--file');
+const onlyBiome = args.find((a) => !a.startsWith('--') && a !== jsonOut && a !== entriesFile);
 
 const CYR: Record<string, string> = {
   а: 'a',
@@ -84,8 +92,12 @@ const SUPPORT: Record<BiomeId, (t: Set<string>) => boolean> = {
     t.has('reef') ||
     t.has('benthic') ||
     t.has('coastal'),
+  // Marshes, swamps and bogs are freshwater wetlands.
   'kopnene-vode': (t) =>
     t.has('freshwater') ||
+    t.has('marsh') ||
+    t.has('swamp') ||
+    t.has('bog') ||
     t.has('lakes and ponds') ||
     t.has('rivers and streams') ||
     t.has('coastal'),
@@ -166,29 +178,37 @@ async function wikidataLabels(names: string[]): Promise<Map<string, Labels>> {
 }
 
 async function main() {
-  const species: Species[] = loadSpeciesFiles()
-    .flatMap((f) => f.data.species.map((s) => ({ ...s, biome: f.data.biome })))
-    .filter((s) => !onlyBiome || s.biome === onlyBiome);
+  const all: Species[] = entriesFile
+    ? flattenSpecies([], (JSON.parse(readFileSync(entriesFile, 'utf8')) as MultiBiomeFile).species)
+    : loadAllSpecies();
+  const species = all.filter((s) => !onlyBiome || s.biomes.includes(onlyBiome as BiomeId));
   const labels = await wikidataLabels(species.map((s) => s.scientificName));
   const report = [];
   for (const s of species) {
     const tags = await adwTags(s.scientificName);
-    const verdict =
-      tags === null ? 'NEMA-ADW' : SUPPORT[s.biome](new Set(tags)) ? 'POTVRĐENO' : 'NIJE-POTVRĐENO';
+    const tagSet = new Set(tags ?? []);
+    // One verdict per listed biome, so a multi-biome species shows which biomes ADW backs.
+    const support = s.biomes.map((b) => ({
+      biome: b,
+      verdict: tags === null ? 'NO-ADW' : SUPPORT[b](tagSet) ? 'SUPPORTED' : 'NOT-SUPPORTED',
+    }));
     const l = labels.get(s.scientificName) ?? {};
     report.push({
-      biome: s.biome,
+      biomes: s.biomes,
+      primaryBiome: s.primaryBiome,
       id: s.id,
       name: s.name,
       scientificName: s.scientificName,
-      verdict,
+      support,
       tags,
       ...l,
     });
+    const primary = s.biomes.length > 1 ? ` (primary: ${s.primaryBiome ?? 'none'})` : '';
     console.log(
-      `${verdict.padEnd(14)} ${s.biome.padEnd(18)} ${s.scientificName.padEnd(30)} ${s.name}` +
-        `\n${' '.repeat(15)}ADW: ${tags?.join(', ') ?? '-'}` +
-        `\n${' '.repeat(15)}sr: ${l.sr ?? '-'} | sh: ${l.sh ?? '-'} | hr: ${l.hr ?? '-'} | bs: ${l.bs ?? '-'} | IUCN: ${l.iucn ?? '-'}`,
+      `${s.scientificName.padEnd(30)} ${s.name}${primary}` +
+        support.map((x) => `\n${' '.repeat(4)}${x.verdict.padEnd(14)} ${x.biome}`).join('') +
+        `\n${' '.repeat(4)}ADW: ${tags?.join(', ') ?? '-'}` +
+        `\n${' '.repeat(4)}sr: ${l.sr ?? '-'} | sh: ${l.sh ?? '-'} | hr: ${l.hr ?? '-'} | bs: ${l.bs ?? '-'} | IUCN: ${l.iucn ?? '-'}`,
     );
   }
   if (jsonOut) writeFileSync(jsonOut, JSON.stringify(report, null, 2));

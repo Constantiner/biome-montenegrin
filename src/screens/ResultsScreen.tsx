@@ -1,4 +1,5 @@
 import { findSpecies, getBiome } from '../content/catalog';
+import { homeBiome } from '../content/types';
 import { roundScore, type QuizState } from '../quiz/reducer';
 import { t } from '../texts';
 
@@ -9,7 +10,7 @@ interface Props {
 
 export function ResultsScreen({ state, onNewRound }: Props) {
   const { correct, total } = roundScore(state);
-  const missed = state.firstAnswers.filter((a) => !a.correct);
+  const missed = state.firstAnswers.filter((a) => a.outcome !== 'exact');
   const message =
     correct === total
       ? t.results.perfect
@@ -32,16 +33,27 @@ export function ResultsScreen({ state, onNewRound }: Props) {
             {missed.map((a) => {
               const s = findSpecies(a.speciesId);
               if (!s) return null;
-              const biome = getBiome(s.biome);
+              const home = homeBiome(s);
+              const several = s.biomes.length > 1;
               return (
                 <li key={s.id}>
-                  <a href={`#/atlas/${s.biome}/${s.id}`}>{s.name}</a>{' '}
+                  <a href={`#/atlas/${home}/${s.id}`}>{s.name}</a>{' '}
                   <i lang="la" className="muted">
                     {s.scientificName}
                   </i>
-                  <span className="results__biome">
-                    <span className="swatch" data-biome={biome.id} aria-hidden="true" />{' '}
-                    {biome.name}
+                  <span className="results__biomes">
+                    {s.biomes.map((id) => {
+                      const biome = getBiome(id);
+                      return (
+                        <span key={id} className="results__biome">
+                          <span className="swatch" data-biome={id} aria-hidden="true" />{' '}
+                          {biome.name}
+                          {several && s.primaryBiome === id && (
+                            <span className="biome-tag">{t.quiz.primary}</span>
+                          )}
+                        </span>
+                      );
+                    })}
                   </span>
                 </li>
               );

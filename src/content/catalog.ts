@@ -1,17 +1,24 @@
 import biomesJson from '../../content/biomes.json';
 import creditsJson from '../../content/credits.json';
-import type { Biome, BiomeId, Catalog, CreditsFile, Species, SpeciesFile } from './types';
-import { BIOME_IDS } from './types';
+import multiBiomeJson from '../../content/multi-biome-species.json';
+import { flattenSpecies } from './species';
+import type {
+  Biome,
+  BiomeId,
+  Catalog,
+  CreditsFile,
+  MultiBiomeFile,
+  Species,
+  SpeciesFile,
+} from './types';
+import { BIOME_IDS, isMultiBiome } from './types';
+
+export { flattenSpecies };
 
 const speciesFiles = import.meta.glob<SpeciesFile>('../../content/species/*.json', {
   eager: true,
   import: 'default',
 });
-
-/** Flattens species files into one list, tagging each species with its biome. */
-export function flattenSpecies(files: SpeciesFile[]): Species[] {
-  return files.flatMap((f) => f.species.map((s) => ({ ...s, biome: f.biome })));
-}
 
 function orderBiomes(biomes: Biome[]): Biome[] {
   return [...biomes].sort((a, b) => BIOME_IDS.indexOf(a.id) - BIOME_IDS.indexOf(b.id));
@@ -19,7 +26,7 @@ function orderBiomes(biomes: Biome[]): Biome[] {
 
 export const catalog: Catalog = {
   biomes: orderBiomes(biomesJson as Biome[]),
-  species: flattenSpecies(Object.values(speciesFiles)),
+  species: flattenSpecies(Object.values(speciesFiles), (multiBiomeJson as MultiBiomeFile).species),
   credits: creditsJson as CreditsFile,
 };
 
@@ -36,8 +43,13 @@ export function findSpecies(id: string): Species | undefined {
   return speciesById.get(id);
 }
 
-export function speciesOfBiome(id: BiomeId): Species[] {
-  return catalog.species.filter((s) => s.biome === id);
+/** Species that live in the biome: its single-biome species first, then multi-biome ones. */
+export function speciesOfBiome(
+  id: BiomeId,
+  species: readonly Species[] = catalog.species,
+): Species[] {
+  const here = species.filter((s) => s.biomes.includes(id));
+  return [...here.filter((s) => !isMultiBiome(s)), ...here.filter(isMultiBiome)];
 }
 
 /** Path of a species photo, relative so it works from a file and from a sub-path. */

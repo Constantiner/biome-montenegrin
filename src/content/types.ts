@@ -48,12 +48,21 @@ export interface Source {
   url: string;
 }
 
+/** A species as the app uses it, whichever content file it comes from. */
 export interface Species {
   id: string;
   name: string;
   scientificName: string;
   animalClass: AnimalClass;
-  biome: BiomeId;
+  /** Every biome the species regularly breeds or feeds in, in the fixed biome order. */
+  biomes: BiomeId[];
+  /**
+   * The biome that holds most of its range or shaped its most visible adaptations.
+   * Always the only biome of a single-biome species; null when no biome stands out.
+   */
+  primaryBiome: BiomeId | null;
+  /** 1 to 10: how likely the species is to be asked about in class (10 = most likely). */
+  rank: number;
   explanation: string;
   inMontenegro: boolean;
   /** Source that supports the biome assignment (Animal Diversity Web, IUCN Red List search or Wikipedia). */
@@ -62,10 +71,40 @@ export interface Species {
   commonsFile?: string;
 }
 
-/** One species file: content/species/<biome-id>.json */
+/** An entry of a per-biome file: the biome comes from the file. */
+export type SpeciesEntry = Omit<Species, 'biomes' | 'primaryBiome'>;
+
+/** One per-biome file: content/species/<biome-id>.json, single-biome species only. */
 export interface SpeciesFile {
   biome: BiomeId;
-  species: Omit<Species, 'biome'>[];
+  species: SpeciesEntry[];
+}
+
+/** An entry of content/multi-biome-species.json. */
+export interface MultiBiomeEntry extends SpeciesEntry {
+  biomes: BiomeId[];
+  /** Left out when no biome stands out. */
+  primaryBiome?: BiomeId;
+}
+
+/** content/multi-biome-species.json */
+export interface MultiBiomeFile {
+  species: MultiBiomeEntry[];
+}
+
+/** True for a species that lives in more than one biome. */
+export function isMultiBiome(s: Pick<Species, 'biomes'>): boolean {
+  return s.biomes.length > 1;
+}
+
+/** True when the species lives in the biome with this id (an id from the address, say). */
+export function livesIn(s: Pick<Species, 'biomes'>, biomeId: string): biomeId is BiomeId {
+  return (s.biomes as readonly string[]).includes(biomeId);
+}
+
+/** The biome a link to the species should open: its primary biome, or its first one. */
+export function homeBiome(s: Pick<Species, 'biomes' | 'primaryBiome'>): BiomeId {
+  return s.primaryBiome ?? (s.biomes[0] as BiomeId);
 }
 
 export interface PhotoCredit {

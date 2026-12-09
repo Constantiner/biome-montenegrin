@@ -1,4 +1,5 @@
 import { catalog } from '../content/catalog';
+import { homeBiome } from '../content/types';
 import { t } from '../texts';
 
 /** Every photo with its species, author, licence and source link. */
@@ -14,7 +15,7 @@ export function CreditsScreen() {
           </h2>
           <ul className="credits">
             {catalog.species
-              .filter((s) => s.biome === b.id)
+              .filter((s) => homeBiome(s) === b.id)
               .map((s) => {
                 const c = catalog.credits[s.id];
                 if (!c) return null;

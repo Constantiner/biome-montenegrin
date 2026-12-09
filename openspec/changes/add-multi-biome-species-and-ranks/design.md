@@ -135,6 +135,8 @@ All in `drawRound`, still pure with injected randomness:
 4. **Mix cap:** walking the weighted order, a multi-biome species is skipped once 8 are in the round; skipped ones fill the round only if it would otherwise be short.
 5. **Shuffle** the final 20.
 
+When the two rules pull apart (few unlearned single-biome species, many unlearned multi-biome ones over the cap), the cap wins: learned single-biome species fill the round before multi-biome species beyond 8, because the cap spec allows it to give way only when single-biome species run out.
+
 *Alternative considered:* keep "unlearned strictly first" and use rank only to order them. Rejected: a learned rank 10 species would then not return until all of the roughly 275 species were learned, which is the opposite of "asked more often".
 
 ### 8. Picker and question screen
@@ -227,6 +229,66 @@ About 36 candidates, to be confirmed one by one against Animal Diversity Web (AD
 | Honey bee *Apis mellifera* | listopadne-sume, stepe, mediteranski (none) |
 
 Together these cover all twelve biomes.
+
+### 12. Verified lists (result of tasks 3.2 and 3.3)
+
+Every listed biome is backed by the species' source: the Animal Diversity Web (ADW) habitat tags, checked with `scripts/verify-species.ts`, or the habitat section of the English Wikipedia article where ADW has no page or misses a biome. A biome the source does not back was dropped; a candidate left with one biome was dropped (new species) or kept single-biome (existing species).
+
+**New multi-biome species (30).** Primary biome in bold, "none" where no biome stands out.
+
+| Species | Biomes | Source |
+| ------- | ------ | ------ |
+| Vuk *Canis lupus* | tundra, **tajga**, listopadne-sume | ADW |
+| Mrki medvjed *Ursus arctos* | tundra, **tajga**, listopadne-sume, visokoplaninski | ADW |
+| Riđa lisica *Vulpes vulpes* | tajga, **listopadne-sume**, stepe, mediteranski | ADW |
+| Divlja svinja *Sus scrofa* | **listopadne-sume**, mediteranski | ADW |
+| Evroazijski ris *Lynx lynx* | **tajga**, listopadne-sume | ADW |
+| Evropska vjeverica *Sciurus vulgaris* | tajga, listopadne-sume (none) | ADW |
+| Hermelin *Mustela erminea* | tundra, tajga, listopadne-sume, visokoplaninski (none) | ADW |
+| Čagalj *Canis aureus* | stepe, mediteranski (none) | ADW |
+| Kojot *Canis latrans* | listopadne-sume, **stepe**, pustinje | ADW |
+| Leopard *Panthera pardus* | **savane**, tropske-kisne-sume | ADW |
+| Tigar *Panthera tigris* | tajga, listopadne-sume, **tropske-kisne-sume** | ADW |
+| Puma *Puma concolor* | pustinje, tropske-kisne-sume, visokoplaninski (none) | ADW |
+| Šimpanza *Pan troglodytes* | savane, **tropske-kisne-sume** | ADW |
+| Afrički bivo *Syncerus caffer* | **savane**, tropske-kisne-sume | ADW |
+| Crveni kengur *Osphranter rufus* | **pustinje**, savane | Wikipedia (no ADW page) |
+| Gvanako *Lama guanicoe* | stepe, pustinje, visokoplaninski (none) | ADW |
+| Suri orao *Aquila chrysaetos* | tundra, stepe, **visokoplaninski** | ADW |
+| Sivi soko *Falco peregrinus* | tundra, mediteranski, visokoplaninski (none) | ADW |
+| Gavran *Corvus corax* | tundra, tajga, pustinje, visokoplaninski (none) | ADW |
+| Buljina *Bubo bubo* | tajga, listopadne-sume, mediteranski, visokoplaninski (none) | ADW |
+| Bijela roda *Ciconia ciconia* | stepe, savane, **kopnene-vode** | ADW (marsh counts as fresh water) |
+| Arktička čigra *Sterna paradisaea* | tundra, mora-i-okeani (none) | ADW |
+| Seoska lasta *Hirundo rustica* | stepe, savane (none) | ADW |
+| Šarka *Vipera berus* | tajga, listopadne-sume, visokoplaninski (none) | ADW |
+| Poskok *Vipera ammodytes* | **mediteranski**, visokoplaninski | Wikipedia (no ADW page) |
+| Bjelouška *Natrix natrix* | listopadne-sume, kopnene-vode (none) | Wikipedia (no ADW page) |
+| Obična krastača *Bufo bufo* | tajga, **listopadne-sume**, kopnene-vode | Wikipedia (no ADW page) |
+| Atlantski losos *Salmo salar* | mora-i-okeani, kopnene-vode (none) | ADW |
+| Evropska jegulja *Anguilla anguilla* | mora-i-okeani, kopnene-vode (none) | ADW |
+| Medonosna pčela *Apis mellifera* | listopadne-sume, stepe, mediteranski (none) | ADW |
+
+Trimmed from the candidate list: the wolf's steppe and the lynx's high mountains (not backed; the lynx is a forest animal), the golden jackal's savanna (*Canis aureus* is now Eurasian only), the puma's taiga (marginal).
+
+Dropped: European hare and mallard (second biome not backed), jaguar and harbour seal (second biome not backed), white-tailed eagle and hedgehog (no source with a habitat description).
+
+**Existing species reclassified (8).** Each keeps its id, photo, credit and rank.
+
+| Species | Biomes | Note |
+| ------- | ------ | ---- |
+| Sjeverni jelen | **tundra**, tajga | ADW: tundra, taiga |
+| Polarna lisica | **tundra**, polarne-oblasti | ADW: polar; follows polar bears on sea ice |
+| Los | **tajga**, listopadne-sume | ADW: taiga, forest |
+| Obični jelen | **listopadne-sume**, visokoplaninski | ADW: mountains; summer alpine meadows |
+| Orka | **mora-i-okeani**, polarne-oblasti | Source changed to Wikipedia: highest densities off Antarctica |
+| Grbavi kit | **mora-i-okeani**, polarne-oblasti | ADW: polar |
+| Plavi kit | **mora-i-okeani**, polarne-oblasti | ADW: polar |
+| Gepard | **savane**, pustinje | ADW: desert or dune |
+
+**Left single-biome after review.** Snowy owl (sea-ice wintering is occasional), roe deer (steppe is farmland, arguable), hippopotamus (ADW does not back savanna), Nile crocodile (no ADW page), giant anteater (ADW does not back rainforest), and the cases already named in section 10. The other 224 existing species have no regular second biome among the twelve.
+
+After the move every biome keeps at least 17 single-biome species (seas and oceans has 17, tundra 18).
 
 ## Risks / Trade-offs
 
