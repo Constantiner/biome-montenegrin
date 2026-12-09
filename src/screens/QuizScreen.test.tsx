@@ -168,8 +168,8 @@ describe('QuizScreen, multi-biome question', () => {
   });
 
   it('no primary biome: no "glavni biom" anywhere', async () => {
-    render(<Harness questions={[question('atlantski-losos')]} />);
-    await userEvent.keyboard('q'); // Mora i okeani
+    render(<Harness questions={[question('gavran')]} />);
+    await userEvent.keyboard('1'); // Tundra
     await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
     expect(screen.getByRole('heading', { level: 2, name: 'Skoro!' })).toBeInTheDocument();
     expect(screen.queryByText(/glavni biom/i)).not.toBeInTheDocument();

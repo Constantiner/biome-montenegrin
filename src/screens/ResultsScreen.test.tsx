@@ -29,7 +29,7 @@ describe('ResultsScreen', () => {
     { speciesId: 'sajga', chosen: ['stepe'], outcome: 'exact' },
     { speciesId: 'bizon', chosen: ['savane'], outcome: 'wrong' },
     { speciesId: 'vuk', chosen: ['tajga'], outcome: 'almost' },
-    { speciesId: 'atlantski-losos', chosen: ['mora-i-okeani'], outcome: 'almost' },
+    { speciesId: 'gavran', chosen: ['tundra'], outcome: 'almost' },
   ]);
 
   it('scores only exact answers and lists "Skoro!" answers with all their biomes', async () => {
@@ -42,7 +42,7 @@ describe('ResultsScreen', () => {
     expect(items[0]).not.toHaveTextContent('glavni biom');
     expect(items[1]).toHaveTextContent(/Tundra.*Tajga.*glavni biom.*Listopadne/);
     // No primary biome: no tag.
-    expect(items[2]).toHaveTextContent(/Mora i okeani.*Kopnene vode/);
+    expect(items[2]).toHaveTextContent(/Tundra.*Tajga.*Pustinje/);
     expect(items[2]).not.toHaveTextContent('glavni biom');
     await expectNoAxeViolations(container);
   });
@@ -50,9 +50,9 @@ describe('ResultsScreen', () => {
   it('links to the primary biome, or the first one when there is none', () => {
     render(<ResultsScreen state={state} onNewRound={() => {}} />);
     expect(screen.getByRole('link', { name: 'Vuk' })).toHaveAttribute('href', '#/atlas/tajga/vuk');
-    expect(screen.getByRole('link', { name: /Atlantski losos/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Gavran' })).toHaveAttribute(
       'href',
-      '#/atlas/mora-i-okeani/atlantski-losos',
+      '#/atlas/tundra/gavran',
     );
   });
 });

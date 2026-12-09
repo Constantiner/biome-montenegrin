@@ -132,10 +132,10 @@ describe('atlas', () => {
     await expectNoAxeViolations(container);
 
     // No primary biome: all biomes, no tag.
-    go('#/atlas/kopnene-vode/atlantski-losos');
-    await screen.findByRole('heading', { level: 1, name: 'Atlantski losos' });
-    expect(screen.getByRole('link', { name: 'Mora i okeani' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Kopnene vode' })).toBeInTheDocument();
+    go('#/atlas/pustinje/gavran');
+    await screen.findByRole('heading', { level: 1, name: 'Gavran' });
+    expect(screen.getByRole('link', { name: 'Tundra' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Pustinje i polupustinje' })).toBeInTheDocument();
     expect(screen.queryByText('glavni biom')).not.toBeInTheDocument();
     await expectNoAxeViolations(container);
   });

@@ -98,7 +98,7 @@ Ranks are editorial. The rubric goes into `docs/content.md`:
 | 2–3 | Specialist example |
 | 1 | Obscure; included for variety |
 
-A species that lives in Montenegro goes one step up (never above 10), because local animals are more likely to come up in class. The textbook itself was not available, so the ranks follow the 9th-grade programme and general familiarity; see Open Questions.
+**Revised after review (9 December 2026).** The first ranks were judged within each biome and came out too high (average 6.5, 53 species at 9 or 10), so little-known species were asked almost as often as the important ones. The ranks are now one scale across all species: at most a tenth at 9 or 10, at least half at 4 or lower; of similar species (seals, penguins, whales, small birds, lizards, snakes, fishes) one representative keeps its rank and the rest get 1 to 3; living in Montenegro is part of the judgement, not an automatic step up; and a biome's top species may be raised a point or two so that every biome has a species at 8 or higher. The table above is superseded by the one in `docs/content.md`. In the same review, 12 of the 15 multi-biome species without a primary biome got one; the peregrine falcon, the raven and the eagle owl stay without, because no biome can honestly be called their main one, and they rank low. The textbook itself was not available, so the ranks follow the 9th-grade programme and general familiarity; see Open Questions.
 
 ### 5. Judging an answer: one pure function
 

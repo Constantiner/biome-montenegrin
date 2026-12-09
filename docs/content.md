@@ -76,18 +76,27 @@ In the quiz a multi-biome species is answered with checkboxes. It counts as lear
 
 ## Rank
 
-Every species has a `rank` from 1 to 10: how likely it is to come up in a 9th-grade biology class in Montenegro. The quiz draws higher ranks more often (a rank 10 species about ten times as often as a rank 1 species). The pupil never sees the rank.
+Every species has a `rank` from 1 to 10: how likely a biology teacher in a Montenegrin 9th grade is to ask about it. It is **one scale for all species**, not a scale within each biome: a rank 8 animal of the tundra and a rank 8 animal of the savanna are equally likely to be asked. The quiz draws higher ranks more often. The pupil never sees the rank.
 
-| Rank | Meaning                                                                                                         |
-| ---- | --------------------------------------------------------------------------------------------------------------- |
-| 10   | Flagship of its biome, the example a lesson on that biome starts with (polar bear, camel, lion, reindeer, wolf) |
-| 8–9  | Well-known, typical example a teacher is likely to name                                                         |
-| 6–7  | Familiar animal, less emblematic of the biome                                                                   |
-| 4–5  | Recognisable, rarely used as a class example                                                                    |
-| 2–3  | Specialist example                                                                                              |
-| 1    | Obscure; included for variety                                                                                   |
+The quiz prepares pupils for a real school test, and many of them are not native speakers of Montenegrin. Each low-ranked species is one more name to learn, so a rank is high only when the animal is worth that effort.
 
-A species that lives in Montenegro goes one step up (never above 10), because local animals come up in class more often. Among the single-biome species of each biome, at least one is at 9 or 10 and no more than a quarter are, so the ranks still separate the important from the rest. The ranks follow the subject programme and general familiarity, not the textbook itself; when the textbook or a teacher's list is available, adjust the numbers to match.
+| Rank | Meaning                                                                                                                |
+| ---- | ---------------------------------------------------------------------------------------------------------------------- |
+| 10   | The animal a lesson on a biome starts with; every textbook names it (polar bear, camel, lion, reindeer, wolf, chamois) |
+| 8–9  | Classic example a teacher is likely to ask (walrus, fennec, bison, lemming, otter, Hermann's tortoise)                 |
+| 6–7  | Well-known animal, a plausible test question (hyena, sable, hamster, cicada)                                           |
+| 4–5  | Recognisable, asked now and then (narwhal, meerkat, kingfisher)                                                        |
+| 2–3  | Specialist example, or a look-alike of a better-known species (a second seal, a second lynx, a local lizard)           |
+| 1    | Obscure; in the catalogue for variety, and rarely asked                                                                |
+
+Rules:
+
+- **Few at the top.** At most a tenth of all species are at 9 or 10, and at least half are at 4 or lower.
+- **Look-alikes go low.** Of a group of similar species (seals, penguins, whales, lemmings, small songbirds, lizards, snakes, river fishes, beetles), one representative keeps a rank that fits its fame; the others get 1 to 3.
+- **Living in Montenegro is not a bonus by itself.** A local animal a teacher would name (chamois, Hermann's tortoise, nose-horned viper, Dalmatian pelican) ranks high; an obscure local bird or beetle does not.
+- **Every biome is represented.** If a biome's best-known species would all rank low on the global scale, its top one or two are raised by one or two points, so that each biome has at least one species at 8 or higher.
+
+`src/content/ranks.test.ts` checks the first and the last rule. The ranks follow the subject programme and general familiarity, not the textbook itself; when the textbook or a teacher's list is available, adjust the numbers to match.
 
 ## Rules for choosing species
 

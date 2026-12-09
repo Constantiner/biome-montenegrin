@@ -8,7 +8,7 @@
       "animalClass": "sisar",
       "explanation": "Ulješura je najveći kit zubati i živi u dubokim vodama otvorenog okeana. Roni i više od 2000 metara duboko i ostaje pod vodom i sat vremena, a tamo lovi džinovske lignje. U mraku dubina plijen pronalazi pomoću zvučnih talasa i njihovog odjeka. Ima najveći mozak od svih životinja.",
       "inMontenegro": false,
-      "rank": 8,
+      "rank": 5,
       "habitatSource": {
         "title": "IUCN Crvena lista: Physeter macrocephalus",
         "url": "https://www.iucnredlist.org/search?query=Physeter%20macrocephalus&searchType=species"
@@ -34,7 +34,7 @@
       "animalClass": "sisar",
       "explanation": "Morska vidra živi u priobalnim morima sjevernog Pacifika, u šumama morskih algi. Za razliku od drugih morskih sisara, nema sloj masti, nego najgušće krzno od svih životinja, koje zadržava vazduh. Pluta na leđima i na grudima razbija školjke i ježeve kamenom. Hraneći se morskim ježevima, čuva šume algi, koje bi ježevi inače pojeli.",
       "inMontenegro": false,
-      "rank": 7,
+      "rank": 3,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Enhydra lutris",
         "url": "https://animaldiversity.org/accounts/Enhydra_lutris/"
@@ -47,7 +47,7 @@
       "animalClass": "sisar",
       "explanation": "Sredozemna medvjedica je jedna od najugroženijih foka na svijetu. Živi u Sredozemnom moru, a nekada je živjela i uz crnogorsku obalu, gdje se danas viđa samo ponekad. Mlade rađa u morskim pećinama sa skrivenim ulazom, jer je ljudi uznemiravaju na plažama. Hrani se ribom i hobotnicama.",
       "inMontenegro": false,
-      "rank": 8,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Monachus monachus",
         "url": "https://animaldiversity.org/accounts/Monachus_monachus/"
@@ -60,7 +60,7 @@
       "animalClass": "ptica",
       "explanation": "Albatros lutalica ima najveći raspon krila od svih ptica, i do tri i po metra. Cijeli život provodi nad otvorenim okeanom oko Antarktika, a na kopno dolazi samo da se gnijezdi. Satima jedri na vjetru, gotovo bez mahanja krilima, i preleti i hiljadu kilometara dnevno. Može da pije morsku vodu, jer kroz posebne žlijezde iznad očiju izbacuje višak soli.",
       "inMontenegro": false,
-      "rank": 7,
+      "rank": 4,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Diomedea exulans",
         "url": "https://animaldiversity.org/accounts/Diomedea_exulans/"
@@ -73,7 +73,7 @@
       "animalClass": "gmizavac",
       "explanation": "Glavata želva je najčešća morska kornjača Sredozemlja i viđa se i u crnogorskom moru. Noge su joj se pretvorile u peraja, pa odlično pliva i preplovi hiljade kilometara. Snažnim vilicama razbija školjke i rakove. Ženke se vraćaju na plaže na kojima su se izlegle da tamo polože jaja u pijesak.",
       "inMontenegro": true,
-      "rank": 9,
+      "rank": 7,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Caretta caretta",
         "url": "https://animaldiversity.org/accounts/Caretta_caretta/"
@@ -99,7 +99,7 @@
       "animalClass": "riba",
       "explanation": "Kitopsina je najveća riba na svijetu, duga i do 18 metara. Živi u toplim tropskim morima. Iako je ajkula, potpuno je bezopasna: hrani se planktonom i sitnom ribom, koje procjeđuje kroz škrge. Svaka kitopsina ima jedinstvene bijele mrlje, po kojima je naučnici prepoznaju.",
       "inMontenegro": false,
-      "rank": 6,
+      "rank": 3,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Rhincodon typus",
         "url": "https://animaldiversity.org/accounts/Rhincodon_typus/"
@@ -112,7 +112,7 @@
       "animalClass": "riba",
       "explanation": "Atlantska tuna je velika i brza riba otvorenog mora, a živi i u Jadranu i Sredozemlju. Vretenasto tijelo i srpasti rep omogućavaju joj da pliva brzinom i do 70 kilometara na sat. Za razliku od većine riba, održava tijelo toplijim od vode. Svake godine prelazi hiljade kilometara između hranilišta u Atlantiku i mrijestilišta u Sredozemlju.",
       "inMontenegro": true,
-      "rank": 7,
+      "rank": 6,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Thunnus thynnus",
         "url": "https://animaldiversity.org/accounts/Thunnus_thynnus/"
@@ -126,7 +126,7 @@
       "animalClass": "riba",
       "explanation": "Veliki bucanj ili mjesečeva riba je najteža koštana riba na svijetu, teška i preko dvije tone. Živi u otvorenim okeanima i morima, a ponekad se vidi i u crnogorskom moru. Hrani se uglavnom meduzama. Na površini se često odmara ležeći na boku, a vjeruje se da se tako grije na suncu poslije ronjenja u hladne dubine.",
       "inMontenegro": true,
-      "rank": 5,
+      "rank": 2,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Mola mola",
         "url": "https://animaldiversity.org/accounts/Mola_mola/"
@@ -139,7 +139,7 @@
       "animalClass": "riba",
       "explanation": "Dugonosi morski konjic živi u livadama morske trave i među algama Sredozemlja, pa i u crnogorskom moru. Repom se hvata za travu da ga struja ne odnese, a boja ga skriva među biljkama. Kod morskih konjica mužjak nosi jaja u kesi na trbuhu i rađa mlade. Pliva uspravno i sporo, pomoću malog leđnog peraja.",
       "inMontenegro": true,
-      "rank": 8,
+      "rank": 6,
       "habitatSource": {
         "title": "IUCN Crvena lista: Hippocampus guttulatus",
         "url": "https://www.iucnredlist.org/search?query=Hippocampus%20guttulatus&searchType=species"
@@ -152,7 +152,7 @@
       "animalClass": "riba",
       "explanation": "Klovn riba živi na koralnim grebenima Indijskog i Tihog okeana, u simbiozi sa morskim sasama. Žarne ćelije sase su otrovne za druge ribe, ali klovn ribu štiti sluz na koži. Sasa je štiti od grabljivaca, a ona zauzvrat čisti sasu i tjera ribe koje je jedu. Sve klovn ribe izlegu se kao mužjaci, a najveća u grupi postaje ženka.",
       "inMontenegro": false,
-      "rank": 7,
+      "rank": 4,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Amphiprion ocellaris",
         "url": "https://animaldiversity.org/accounts/Amphiprion_ocellaris/"
@@ -165,7 +165,7 @@
       "animalClass": "riba",
       "explanation": "Papagaj riba živi na koralnim grebenima toplih mora. Zubi su joj srasli u kljun nalik papagajevom, kojim struže alge sa korala. Usput samelje i komadiće korala, koje izbacuje kao sitan bijeli pijesak, pa pravi plaže. Noću neke papagaj ribe oko sebe naprave omotač od sluzi, koji ih štiti od parazita.",
       "inMontenegro": false,
-      "rank": 5,
+      "rank": 1,
       "habitatSource": {
         "title": "IUCN Crvena lista: Scarus guacamaia",
         "url": "https://www.iucnredlist.org/search?query=Scarus%20guacamaia&searchType=species"
@@ -192,7 +192,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Koral jelenji rog je životinja: kolonija sitnih polipa koji grade krečnjački skelet razgranat kao jelenji rogovi. Živi u toplim i plitkim morima Kariba, gdje gradi koralne grebene. U njegovim ćelijama žive sitne alge koje mu fotosintezom daju hranu, pa mu treba čista i bistra voda. Kad se more previše zagrije, koral izbaci alge, pobijeli i može da ugine.",
       "inMontenegro": false,
-      "rank": 6,
+      "rank": 4,
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Acropora cervicornis",
         "url": "https://animaldiversity.org/accounts/Acropora_cervicornis/"
@@ -205,7 +205,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Crvena morska zvijezda živi na kamenitom dnu Sredozemlja, pa i u crnogorskom moru. Kao i svi bodljokošci, kreće se pomoću stotina sitnih nožica sa pijavkama, koje pokreće voda u posebnim kanalima tijela. Ako izgubi krak, izraste joj novi. Hrani se sunđerima i sitnim organizmima sa dna.",
       "inMontenegro": true,
-      "rank": 8,
+      "rank": 6,
       "habitatSource": {
         "title": "Wikipedia (engleski): Echinaster sepositus",
         "url": "https://en.wikipedia.org/wiki/Echinaster_sepositus"
@@ -218,7 +218,7 @@
       "animalClass": "beskicmenjak",
       "explanation": "Plemenita periska je najveća školjka Sredozemlja, duga i preko jednog metra, a živi i u crnogorskom moru. Uspravno je zabodena u pijesak livada morske trave, a za dno se drži jakim nitima. Hrani se procjeđujući vodu, pa pročišćava more. Posljednjih godina zaraza je uništila većinu periski, pa je strogo zaštićena.",
       "inMontenegro": true,
-      "rank": 6,
+      "rank": 3,
       "habitatSource": {
         "title": "Wikipedia (engleski): Pinna nobilis",
         "url": "https://en.wikipedia.org/wiki/Pinna_nobilis"
