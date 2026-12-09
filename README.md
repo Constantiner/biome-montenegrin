@@ -2,13 +2,33 @@
 
 A quiz and atlas of biomes and their characteristic animal species, for 9th-grade pupils (IX razred osnovne škole) in Montenegro.
 
-- **Quiz:** the app shows an animal (photo, local name and scientific name), and the pupil picks its biome from the full list of twelve. After each answer the pupil sees whether it was right and a short explanation of how the animal is adapted to its habitat. A round has 20 questions; animals answered wrongly are asked once more at the end.
-- **Atlas:** a description of every biome, its regional names (steppe, prairie, pampas…) and all 20 of its animals, with no scoring.
+- **Quiz:** the app shows an animal (photo, local name and scientific name), and the pupil picks its biome from the full list of twelve. After each answer the pupil sees whether it was right and a short explanation of how the animal is adapted to its habitat. A round has 10 or 20 questions, as the pupil chooses; animals answered wrongly are asked once more at the end.
+- **Atlas:** a description of every biome, its regional names (steppe, prairie, pampas…) and all of its animals, with no scoring.
 - **Sources:** where the facts come from and who took each photo.
 
-Everything the pupils read is in Montenegrin (ijekavian, Latin script); the list of biomes follows the Montenegrin 9th-grade biology programme. The rest of the repository, including this file, is in English (see [AGENTS.md](AGENTS.md)). The app works offline: all photos and texts are bundled with it.
+Everything the pupils read is in Montenegrin (ijekavian, Latin script); the list of biomes follows the Montenegrin 9th-grade biology programme. The rest of the repository, including this file, is in English (see [AGENTS.md](AGENTS.md)). All photos and texts are bundled with the app; the Mac app works offline.
 
 The same code builds two forms of the app: a **web app** for the browser and a **Mac app** installed from a disk image (DMG, `.dmg`).
+
+## Web app
+
+The web app is public at **https://constantiner.github.io/biome-montenegrin/**. It opens in any current browser, on a computer, tablet or phone, with nothing to install.
+
+### How it is published
+
+Every push to `main` publishes the site through the GitHub Actions workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml):
+
+1. It runs `npm run check` (types, lint, content rules, tests) and `npm run build`, and checks that the build refers to its own files with relative addresses only.
+2. If all of that passes, it publishes `dist/` to GitHub Pages; the new version is online within a few minutes.
+3. If anything fails, nothing is published and the site keeps showing the last good version.
+
+The result of each run is in the repository's **Actions** tab, under "Publish web app"; a successful run shows the address. The same page has a **Run workflow** button to publish again without a new push.
+
+One-time setup, already needed before the first publish: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+### Progress in the browser
+
+The browser keeps a pupil's progress and settings for this site on that device only. A private window forgets them when it closes, and Safari (on Mac, iPhone and iPad) deletes a site's stored data after seven days of using Safari without visiting that site. The Mac app keeps progress until it is reset in the app.
 
 ## Installing the Mac app
 
@@ -93,7 +113,7 @@ To correct a text, edit the file, then run `npm run content:check`. For a new or
 
 ## Checks before handing over
 
-Automated checks: `npm run check` and `npm run build`. Manual checks, with the result of the last pass (9 December 2026). "✓" means checked; an empty cell is waiting for a person at the computer.
+Automated checks: `npm run check` and `npm run build`. Manual checks, with the result of the last pass (10 December 2026). "✓" means checked; an empty cell is waiting for a person at the computer.
 
 | Check                                                                                                                                                                                                   | Web                           | Mac app                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------- |
@@ -101,6 +121,7 @@ Automated checks: `npm run check` and `npm run build`. Manual checks, with the r
 | Window 360 pixels wide: no sideways scrolling, all 12 biomes reachable                                                                                                                                  | ✓                             |                                                                   |
 | A whole round with the keyboard only (numbers, Enter)                                                                                                                                                   | ✓ (and automated test)        | ✓ (through the debugging tools)                                   |
 | Screen reader (VoiceOver) announces whether the answer is right and which biome is                                                                                                                      | announcement tested           |                                                                   |
+| Progress kept after closing and reopening (web: served from the sub-path `/biome-montenegrin/`, browser closed and reopened; Mac: packaged app quit and started again)                                  | ✓                             | ✓ (driven through the debugging port, not by hand)                |
 | Works offline (Wi-Fi off)                                                                                                                                                                               | –                             | no requests outside the app; not tried with Wi-Fi off             |
 | No requests to other sites during a round and an atlas visit                                                                                                                                            | ✓                             | ✓                                                                 |
 | Multi-biome questions: checkboxes, "Provjeri", "Skoro!", "glavni biom", light and dark, 360 pixels and desktop                                                                                          | ✓                             |                                                                   |

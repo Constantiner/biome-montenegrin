@@ -1,0 +1,85 @@
+# Publishes the web app to GitHub Pages: https://constantiner.github.io/biome-montenegrin/
+# Every push to main is checked and built; only a build that passes everything is published.
+# One-time setup: Settings -> Pages -> Source "GitHub Actions".
+
+name: Publish web app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nothing by default; each job asks for what it needs.
+permissions: {}
+
+# One publish at a time. A publish that has started finishes; a newer push waits for it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Runs the project's scripts and its dependencies, so it may only read the repository.
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          # The web build never starts Electron; skip its 100+ MB download.
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+      - name: Check (types, lint, content, tests)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      # The site is served from /biome-montenegrin/, so an address that starts at the root of
+      # the site ("/assets/...") would not load there, though it works on a local dev server.
+      - name: Check that the build uses relative addresses only
+        run: |
+          if grep -nE '(src|href)="/' dist/index.html; then
+            echo "::error file=dist/index.html::An address starts with '/'; it would not load from the repository's sub-path."
+            exit 1
+          fi
+          if grep -nE "url\(['\"]?/" dist/assets/*.css; then
+            echo "::error::The stylesheet has an address that starts with '/'; it would not load from the repository's sub-path."
+            exit 1
+          fi
+          echo "All addresses in dist/ are relative."
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # to publish to Pages
+      id-token: write # to prove the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
