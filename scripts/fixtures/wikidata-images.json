@@ -1,0 +1,49 @@
+{
+  "head": {
+    "vars": ["name", "image"]
+  },
+  "results": {
+    "bindings": [
+      {
+        "name": {
+          "type": "literal",
+          "value": "Rangifer tarandus"
+        },
+        "image": {
+          "type": "uri",
+          "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Caribou.jpg"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Rangifer tarandus"
+        },
+        "image": {
+          "type": "uri",
+          "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rentier%20fws%201.jpg"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Lagopus muta"
+        },
+        "image": {
+          "type": "uri",
+          "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lagopus%20muta2.jpg"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Lagopus muta"
+        },
+        "image": {
+          "type": "uri",
+          "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rock%20Ptarmigan%20%28Lagopus%20Muta%29.jpg"
+        }
+      }
+    ]
+  }
+}

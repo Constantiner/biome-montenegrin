@@ -1,0 +1,144 @@
+[
+  {
+    "id": "tundra",
+    "name": "Tundra",
+    "group": "zonalni",
+    "description": "Tundra se prostire na krajnjem sjeveru Evrope, Azije i Sjeverne Amerike, sjeverno od granice šume. Zime su duge, mračne i veoma hladne, a ljeto traje svega dva do tri mjeseca. Dublji sloj tla je stalno zamrznut (permafrost), pa drveće ne može da raste: tu su samo mahovine, lišajevi, trave i patuljaste vrbe i breze. Ljeti se tlo površinski otopi i nastanu bezbrojne bare, u koje stižu milioni ptica selica.",
+    "regionalNames": [
+      { "name": "arktička tundra", "region": "sjever Evrope, Azije i Sjeverne Amerike" },
+      { "name": "šumotundra", "region": "rubni pojas prema tajgi, s rijetkim niskim drvećem" }
+    ]
+  },
+  {
+    "id": "tajga",
+    "name": "Tajga",
+    "group": "zonalni",
+    "description": "Tajga je najveći kopneni biom: širok pojas četinarskih šuma južno od tundre, kroz Skandinaviju, Rusiju, Sibir, Kanadu i Aljasku. Zime su duge i snježne, a ljeta kratka i umjereno topla. Preovlađuju četinari – smrča, jela, bor i ariš – čije uske iglice prekrivene voskom podnose mraz i zimsku sušu. Tlo je kiselo i siromašno, a ima mnogo jezera i tresetišta.",
+    "regionalNames": [
+      { "name": "borealna šuma", "region": "naučni i opšti naziv za cijeli pojas" },
+      { "name": "tajga", "region": "Rusija i Sibir" },
+      { "name": "sjeverna četinarska šuma", "region": "Kanada, Aljaska i Skandinavija" }
+    ]
+  },
+  {
+    "id": "listopadne-sume",
+    "name": "Listopadne šume umjerenog pojasa",
+    "group": "zonalni",
+    "description": "Listopadne šume rastu u umjerenom pojasu sa četiri jasno izražena godišnja doba i padavinama raspoređenim tokom cijele godine. Drveće – hrast, bukva, grab, javor, lipa – u jesen odbacuje lišće, pa tako štedi vodu i preživljava zimu. Opalo lišće stvara plodno tlo bogato humusom. Ovakve šume pokrivaju veliki dio Evrope, pa i Crne Gore, istok Sjeverne Amerike i istočnu Aziju.",
+    "regionalNames": [
+      { "name": "evropske listopadne šume", "region": "srednja i južna Evropa, Balkan" },
+      { "name": "istočne listopadne šume", "region": "istok Sjedinjenih Američkih Država" },
+      { "name": "šume istočne Azije", "region": "Kina, Koreja i Japan" }
+    ]
+  },
+  {
+    "id": "stepe",
+    "name": "Stepe",
+    "group": "zonalni",
+    "description": "Stepe su travne oblasti umjerenog pojasa, daleko od mora, u unutrašnjosti kontinenata. Ljeta su vruća i suva, zime hladne, a kiše ima premalo za šumu, ali dovoljno za gust travni pokrivač. Česti požari i suša sprečavaju rast drveća. Ispod trave nastaje crnica (černozem), jedno od najplodnijih tala na svijetu, pa je veliki dio stepa danas pretvoren u njive.",
+    "regionalNames": [
+      { "name": "stepa", "region": "Evroazija, od Ukrajine do Mongolije" },
+      { "name": "prerija", "region": "Sjeverna Amerika" },
+      { "name": "pampa", "region": "Argentina i Urugvaj" },
+      { "name": "veld", "region": "Južna Afrika" },
+      { "name": "pusta", "region": "Panonska nizija, Mađarska" }
+    ]
+  },
+  {
+    "id": "mediteranski",
+    "name": "Mediteranska vječnozelena vegetacija",
+    "group": "zonalni",
+    "description": "Ovaj biom postoji tamo gdje su zime blage i kišovite, a ljeta vruća i suva: oko Sredozemnog mora, pa i na Crnogorskom primorju, ali i u Kaliforniji, Čileu, na jugu Afrike i jugozapadu Australije. Biljke su zimzelene i tvrdolisne – crnika, maslina, lovor, planika, mirta – s debelim, kožastim listovima koji ljeti štede vodu. Gusto zimzeleno žbunje zove se makija; kad se makija sječe i pali, nastaje niža i rjeđa gariga. Ljetni požari su prirodni dio ovog bioma.",
+    "regionalNames": [
+      { "name": "makija", "region": "Sredozemlje" },
+      { "name": "gariga", "region": "Sredozemlje, niža i rjeđa od makije" },
+      { "name": "šaparal", "region": "Kalifornija" },
+      { "name": "matoral", "region": "Čile" },
+      { "name": "fynbos", "region": "jug Afrike" },
+      { "name": "kvongan", "region": "jugozapadna Australija" }
+    ]
+  },
+  {
+    "id": "pustinje",
+    "name": "Pustinje i polupustinje",
+    "group": "zonalni",
+    "description": "Pustinje su oblasti sa manje od 250 milimetara padavina godišnje, a kiša često ne padne godinama. Danju je nebo vedro i vrelo, a noću se tlo brzo hladi, pa razlike između dnevne i noćne temperature mogu biti veće od 30 stepeni. Biljke su rijetke: kaktusi i mlječike čuvaju vodu u stablu, a mnoge jednogodišnje biljke niknu i procvjetaju samo poslije kiše. Životinje su uglavnom aktivne noću i dobijaju vodu iz hrane.",
+    "regionalNames": [
+      { "name": "pješčana pustinja (erg)", "region": "Sahara, Arabija" },
+      { "name": "kamenita pustinja (hamada)", "region": "Sahara" },
+      { "name": "hladna pustinja", "region": "Gobi i Srednja Azija, s ledenim zimama" },
+      { "name": "polupustinja", "region": "rubovi pustinja, s nešto više kiše i žbunja" }
+    ]
+  },
+  {
+    "id": "savane",
+    "name": "Savane",
+    "group": "zonalni",
+    "description": "Savane su travne oblasti tropskog pojasa, sjeverno i južno od kišnih šuma. Toplo je tokom cijele godine, a godina se dijeli na kišni i sušni period. Visoke trave prekida rijetko drveće otporno na sušu i požar, kao što su akacija i baobab. Savane hrane najveća krda biljojeda na Zemlji, a za njima idu i brojni grabljivci. Savana nije isto što i stepa: stepa je u umjerenom pojasu, sa hladnim zimama i bez drveća.",
+    "regionalNames": [
+      { "name": "savana", "region": "Afrika, sjever Australije, Indija" },
+      { "name": "ljanos", "region": "Venecuela i Kolumbija" },
+      { "name": "serado", "region": "Brazil" }
+    ]
+  },
+  {
+    "id": "tropske-kisne-sume",
+    "name": "Tropske kišne šume",
+    "group": "zonalni",
+    "description": "Tropske kišne šume rastu oko ekvatora – u Amazoniji, centralnoj Africi i jugoistočnoj Aziji. Toplo je i vlažno cijele godine, a kiše padne više od 2000 milimetara godišnje. Šuma ima više spratova: iznad gustih krošnji izdižu se pojedinačna visoka stabla, a do tla dopire veoma malo svjetla. Ovo je biom sa najvećim brojem biljnih i životinjskih vrsta na Zemlji; mnoge životinje cijeli život provode u krošnjama.",
+    "regionalNames": [
+      { "name": "džungla", "region": "narodni naziv, posebno za Indiju i jugoistočnu Aziju" },
+      { "name": "selva", "region": "Amazonija" },
+      { "name": "tropska prašuma", "region": "opšti naziv" }
+    ]
+  },
+  {
+    "id": "visokoplaninski",
+    "name": "Visokoplaninski biom",
+    "group": "ostali-kopneni",
+    "description": "Iznad gornje granice šume, na visokim planinama, uslovi podsjećaju na tundru: hladno je, duva jak vjetar, snijeg leži veći dio godine, vazduh je razrijeđen, a sunčevo ultraljubičasto zračenje jako. Rastu niske trave, jastučaste biljke i mahovine. Ovaj biom ne zavisi od geografske širine, nego od nadmorske visine, pa ga nalazimo i na Durmitoru i Prokletijama, i na Andima blizu ekvatora.",
+    "regionalNames": [
+      {
+        "name": "alpske livade i rudine",
+        "region": "Alpi, Dinaridi (Durmitor, Prokletije), Karpati"
+      },
+      { "name": "alpska tundra", "region": "visoke planine sjeverne polulopte" },
+      { "name": "páramo", "region": "sjeverni Andi" },
+      { "name": "puna", "region": "centralni Andi" },
+      { "name": "visoravan Tibeta", "region": "Himalaji i Tibet" }
+    ]
+  },
+  {
+    "id": "polarne-oblasti",
+    "name": "Polarne oblasti",
+    "group": "ostali-kopneni",
+    "description": "Polarne oblasti su prekrivene ledom i snijegom tokom cijele godine. Pola godine traje polarna noć, a pola polarni dan. Na ledu skoro da nema biljaka, pa gotovo sva hrana dolazi iz mora: od planktona i krila preko riba do foka. Zato su životinje ovog bioma vezane za ivicu leda i mora. Arktik je zaleđeni okean okružen kopnom, a Antarktik kontinent pod ledom okružen okeanom.",
+    "regionalNames": [
+      { "name": "Arktik", "region": "oko Sjevernog pola, zaleđeni Sjeverni ledeni okean" },
+      { "name": "Antarktik", "region": "oko Južnog pola, Antarktida i okolno more" }
+    ]
+  },
+  {
+    "id": "mora-i-okeani",
+    "name": "Mora i okeani",
+    "group": "vodeni",
+    "description": "Mora i okeani pokrivaju oko 71 odsto površine Zemlje i najveći su biom na planeti. Voda je slana, a svjetlost dopire samo do oko 200 metara dubine, pa se biljni plankton, osnova lanca ishrane, nalazi pri površini. Život se razlikuje po zonama: u otvorenoj vodi plivaju ribe i kitovi, na dnu žive puževi, školjke i bodljokošci, a u toplim plitkim morima rastu koralni grebeni.",
+    "regionalNames": [
+      { "name": "pelagijal", "region": "otvorena voda" },
+      { "name": "bental", "region": "morsko dno" },
+      { "name": "koralni grebeni", "region": "topla plitka tropska mora" },
+      { "name": "dubokomorska zona", "region": "dubine bez svjetlosti" }
+    ]
+  },
+  {
+    "id": "kopnene-vode",
+    "name": "Kopnene vode",
+    "group": "vodeni",
+    "description": "Kopnene vode su slatke vode: rijeke, potoci, jezera, bare i močvare. Čine manje od jednog odsto vode na Zemlji, a u njima živi veliki broj vrsta. U tekućim vodama životinje se moraju odupirati struji, a u stajaćim podnose manje kiseonika i velike promjene temperature. Crna Gora ima mnogo ovakvih staništa: Skadarsko jezero, kanjone Tare i Morače, glečerska jezera na planinama.",
+    "regionalNames": [
+      { "name": "tekuće vode", "region": "rijeke i potoci" },
+      { "name": "stajaće vode", "region": "jezera i bare" },
+      { "name": "močvare", "region": "plitke obrasle vode i tresetišta" }
+    ]
+  }
+]

@@ -1,0 +1,248 @@
+{
+  "biome": "stepe",
+  "species": [
+    {
+      "id": "sajga",
+      "name": "Sajga",
+      "scientificName": "Saiga tatarica",
+      "animalClass": "sisar",
+      "explanation": "Sajga je antilopa evroazijskih stepa sa neobičnim, velikim i povijenim nosom. Ljeti taj nos filtrira prašinu koju diže krdo, a zimi zagrijava ledeni vazduh prije nego što stigne do pluća. Velika krda sele se stotinama kilometara u potrazi za travom. Krajem 20. vijeka skoro je istrijebljena krivolovom, ali se broj sajgi u Kazahstanu ponovo povećao.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Saiga tatarica",
+        "url": "https://animaldiversity.org/accounts/Saiga_tatarica/"
+      }
+    },
+    {
+      "id": "bizon",
+      "name": "Američki bizon",
+      "scientificName": "Bison bison",
+      "animalClass": "sisar",
+      "explanation": "Američki bizon je najveći kopneni sisar Sjeverne Amerike i simbol prerije. Ogromna krda nekada su brojala desetine miliona životinja i ispašom i gaženjem oblikovala su preriju. Gusto krzno na prednjem dijelu tijela štiti ga od mećava, a velikom glavom gura snijeg da dođe do trave. U 19. vijeku skoro je istrijebljen, a danas živi uglavnom u nacionalnim parkovima.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Bison bison",
+        "url": "https://animaldiversity.org/accounts/Bison_bison/"
+      }
+    },
+    {
+      "id": "prerijski-pas",
+      "name": "Prerijski pas",
+      "scientificName": "Cynomys ludovicianus",
+      "animalClass": "sisar",
+      "explanation": "Prerijski pas nije pas, nego glodar iz porodice vjeverica koji živi u preriji Sjeverne Amerike. Živi u velikim kolonijama, u podzemnim gradovima sa mnogo hodnika, gdje je zaštićen od vrućine, hladnoće i grabljivaca. Na otvorenoj preriji nema gdje da se sakrije, pa stražari glasno upozoravaju koloniju, a ime je dobio po tim zvucima nalik lavežu. Kopanjem rahli tlo, a u njegovim jazbinama nalaze zaklon i druge životinje.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Cynomys ludovicianus",
+        "url": "https://animaldiversity.org/accounts/Cynomys_ludovicianus/"
+      }
+    },
+    {
+      "id": "racvoroga-antilopa",
+      "name": "Račvoroga antilopa",
+      "scientificName": "Antilocapra americana",
+      "animalClass": "sisar",
+      "explanation": "Račvoroga antilopa živi u preriji i otvorenim travnim oblastima Sjeverne Amerike. Najbrži je kopneni sisar Amerike: trči i do 90 kilometara na sat i dugo izdržava. Na otvorenom prostoru brzina je najbolja zaštita, a velike oči daleko vide i otkriju grabljivca na vrijeme. Iako je zovemo antilopom, jedini je živi predstavnik posebne porodice.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Antilocapra americana",
+        "url": "https://animaldiversity.org/accounts/Antilocapra_americana/"
+      }
+    },
+    {
+      "id": "crnonogi-tvor",
+      "name": "Crnonogi tvor",
+      "scientificName": "Mustela nigripes",
+      "animalClass": "sisar",
+      "explanation": "Crnonogi tvor živi samo u preriji Sjeverne Amerike i potpuno zavisi od prerijskih pasa. Njima se hrani, a živi i odgaja mlade u njihovim jazbinama. Kad su ljudi istrijebili velike kolonije prerijskih pasa, tvor je skoro izumro. Danas se ponovo naseljava u preriju, zahvaljujući životinjama odgajanim u zatočeništvu.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Mustela nigripes",
+        "url": "https://animaldiversity.org/accounts/Mustela_nigripes/"
+      }
+    },
+    {
+      "id": "stepski-mrmot",
+      "name": "Stepski mrmot (bobak)",
+      "scientificName": "Marmota bobak",
+      "animalClass": "sisar",
+      "explanation": "Stepski mrmot (bobak) živi u stepama od Ukrajine do Kazahstana. Kopa duboke jazbine, u kojima provodi zimski san dug i šest mjeseci, a ljeti se u njima krije od vrućine. Hrani se travama i stepskim biljem, a za zimu nakupi debeo sloj masti. Dok kolonija pase, stražari zviždukom upozoravaju na orlove i lisice.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Marmota bobak",
+        "url": "https://animaldiversity.org/accounts/Marmota_bobak/"
+      },
+      "commonsFile": "Marmota bobak.jpg"
+    },
+    {
+      "id": "tekunica",
+      "name": "Evropska tekunica",
+      "scientificName": "Spermophilus citellus",
+      "animalClass": "sisar",
+      "explanation": "Evropska tekunica je glodar iz porodice vjeverica koji živi u stepama i na pašnjacima Panonske nizije i Balkana. Na otvorenom terenu kopa jazbine u kojima se krije od grabljivaca, a kad ustane na zadnje noge, daleko vidi. Ljeti jede travu i sjemenke, a zimski san traje i šest mjeseci. U Vojvodini živi na pašnjacima, ali je postala rijetka jer se pašnjaci pretvaraju u njive.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Spermophilus citellus",
+        "url": "https://animaldiversity.org/accounts/Spermophilus_citellus/"
+      }
+    },
+    {
+      "id": "hrcak",
+      "name": "Hrčak",
+      "scientificName": "Cricetus cricetus",
+      "animalClass": "sisar",
+      "explanation": "Evropski hrčak živi u stepama i na plodnim poljima od srednje Evrope do Sibira. Kopa duboke jazbine sa komorama za spavanje i za ostavu, u koje za zimu skupi i nekoliko kilograma žita. Hranu nosi u velikim kesama u obrazima. Zimu prespava, budeći se povremeno da jede iz ostave.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Cricetus cricetus",
+        "url": "https://animaldiversity.org/accounts/Cricetus_cricetus/"
+      }
+    },
+    {
+      "id": "korsak",
+      "name": "Stepska lisica (korsak)",
+      "scientificName": "Vulpes corsac",
+      "animalClass": "sisar",
+      "explanation": "Stepska lisica ili korsak živi u stepama i polupustinjama srednje Azije. Manja je od naše lisice, a ima krupne uši i duge noge. Kopa jazbine ili koristi jazbine mrmota, gdje se krije od vrućine ljeti i mraza zimi. Ne skladišti hranu, nego zimi po potrebi seli dalje u potrazi za plijenom.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Vulpes corsac",
+        "url": "https://animaldiversity.org/accounts/Vulpes_corsac/"
+      }
+    },
+    {
+      "id": "mongolska-gazela",
+      "name": "Mongolska gazela",
+      "scientificName": "Procapra gutturosa",
+      "animalClass": "sisar",
+      "explanation": "Mongolska gazela živi u stepama Mongolije, Kine i Rusije u ogromnim krdima. Krda prelaze stotine kilometara u potrazi za svježom travom, jer kiša u stepi pada neravnomjerno. Zimi joj izraste gusto, svijetlo krzno, a ljeti kraće i crvenkasto. Trči i do 65 kilometara na sat.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Procapra gutturosa",
+        "url": "https://animaldiversity.org/accounts/Procapra_gutturosa/"
+      },
+      "commonsFile": "Procapra gutturosa 357203968 (cropped).jpg"
+    },
+    {
+      "id": "przevaljskijev-konj",
+      "name": "Prževaljskijev konj",
+      "scientificName": "Equus przewalskii",
+      "animalClass": "sisar",
+      "explanation": "Prževaljskijev konj je jedini pravi divlji konj koji je preživio do danas. Živi u stepama Mongolije, gdje je izumro u divljini, ali je vraćen zahvaljujući konjima iz zooloških vrtova. Zdepasto tijelo, kratke noge i uspravna griva pomažu mu da podnese hladne i vjetrovite stepske zime. Hrani se tvrdom stepskom travom.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Equus przewalskii",
+        "url": "https://en.wikipedia.org/wiki/Equus_przewalskii"
+      }
+    },
+    {
+      "id": "stepski-tvor",
+      "name": "Stepski tvor",
+      "scientificName": "Mustela eversmanii",
+      "animalClass": "sisar",
+      "explanation": "Stepski tvor živi u otvorenim stepama od istočne Evrope do Mongolije i sjeverne Kine. Svjetlije je boje od šumskog tvora, pa se lako stapa sa suvom stepskom travom. Hrani se uglavnom tekunicama, hrčcima i drugim glodarima, a često se nastani u jazbini svog plijena. Otkako su velike površine stepa preorane u njive, postao je mnogo rjeđi.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web: Mustela eversmanii",
+        "url": "https://animaldiversity.org/accounts/Mustela_eversmanii/"
+      },
+      "commonsFile": "Wild steppe polecat.jpg"
+    },
+    {
+      "id": "mara",
+      "name": "Patagonijska mara",
+      "scientificName": "Dolichotis patagonum",
+      "animalClass": "sisar",
+      "explanation": "Patagonijska mara je glodar iz porodice zamoraca, a liči na zeca dugih nogu. Živi u suvim travnim oblastima i stepi Patagonije i Argentine. Duge noge omogućavaju joj da trči brzinom do 45 kilometara na sat po otvorenom terenu. Mladi žive u zajedničkim jazbinama, a roditelji dolaze da ih hrane.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Dolichotis patagonum",
+        "url": "https://animaldiversity.org/accounts/Dolichotis_patagonum/"
+      }
+    },
+    {
+      "id": "crni-gnu",
+      "name": "Bjelorepi gnu",
+      "scientificName": "Connochaetes gnou",
+      "animalClass": "sisar",
+      "explanation": "Bjelorepi gnu živi u travnim oblastima Južne Afrike, u veldu. Za razliku od plavog gnua iz tropskih savana, živi u umjerenom pojasu, gdje zimi ima mraza. Hrani se kratkom travom, a krda se kreću za kišama i svježom travom. Početkom 20. vijeka bio je skoro istrijebljen, a danas ga ima u nacionalnim parkovima i na farmama.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Connochaetes gnou",
+        "url": "https://animaldiversity.org/accounts/Connochaetes_gnou/"
+      }
+    },
+    {
+      "id": "stepski-orao",
+      "name": "Stepski orao",
+      "scientificName": "Aquila nipalensis",
+      "animalClass": "ptica",
+      "explanation": "Stepski orao gnijezdi se u stepama od južne Rusije do Mongolije. Gnijezdo pravi na tlu ili na niskom žbunu, jer u stepi drveća gotovo da nema. Hrani se uglavnom tekunicama i drugim stepskim glodarima. Zimuje u Africi i južnoj Aziji, a ugrožen je jer se stepe pretvaraju u njive.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "IUCN Crvena lista: Aquila nipalensis",
+        "url": "https://www.iucnredlist.org/search?query=Aquila%20nipalensis&searchType=species"
+      }
+    },
+    {
+      "id": "stepski-soko",
+      "name": "Stepski soko",
+      "scientificName": "Falco cherrug",
+      "animalClass": "ptica",
+      "explanation": "Stepski soko živi u stepama od Panonske nizije do Mongolije. Lovi tekunice i druge glodare, koje juri nisko iznad otvorenog terena. Gnijezdi se u starim gnijezdima drugih ptica na rijetkom drveću, stubovima ili stijenama. Veoma je ugrožen, između ostalog i jer se tekunice gube sa pašnjaka.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Falco cherrug",
+        "url": "https://animaldiversity.org/accounts/Falco_cherrug/"
+      }
+    },
+    {
+      "id": "velika-droplja",
+      "name": "Velika droplja",
+      "scientificName": "Otis tarda",
+      "animalClass": "ptica",
+      "explanation": "Velika droplja je jedna od najtežih ptica koje lete i živi u stepama i otvorenim poljima od Španije do Kine. Pošto u stepi nema zaklona, oprezna je i od opasnosti bježi daleko. U vrijeme parenja mužjaci se naduvaju i okrenu perje, pa izgledaju kao velike bijele lopte. U Srbiji živi samo nekoliko desetina droplji, na sjeveru Banata.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "IUCN Crvena lista: Otis tarda",
+        "url": "https://www.iucnredlist.org/search?query=Otis%20tarda&searchType=species"
+      }
+    },
+    {
+      "id": "zdral-krunasti",
+      "name": "Ždral krunasti",
+      "scientificName": "Grus virgo",
+      "animalClass": "ptica",
+      "explanation": "Ždral krunasti je najmanji ždral i gnijezdi se u stepama od Crnog mora do Mongolije. Za razliku od većine ždralova, ne treba mu močvara, nego suva stepa blizu vode. Iza očiju ima duge pramenove bijelog perja. Zimuje u Indiji i Africi, a na seobi preko Himalaja leti i na visini većoj od 5000 metara.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Grus virgo",
+        "url": "https://en.wikipedia.org/wiki/Grus_virgo"
+      }
+    },
+    {
+      "id": "prerijska-kokoska",
+      "name": "Prerijska kokoška",
+      "scientificName": "Tympanuchus cupido",
+      "animalClass": "ptica",
+      "explanation": "Prerijska kokoška živi u visokotravnoj preriji Sjeverne Amerike. U proljeće se mužjaci okupljaju na otvorenim mjestima, naduvaju narandžaste vratne kese i glasno huču da privuku ženke. Gnijezdo pravi na tlu, skriveno u visokoj travi. Postala je rijetka jer je veći dio prerije pretvoren u njive.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "IUCN Crvena lista: Tympanuchus cupido",
+        "url": "https://www.iucnredlist.org/search?query=Tympanuchus%20cupido&searchType=species"
+      }
+    },
+    {
+      "id": "stepski-skakavac",
+      "name": "Stepski skakavac",
+      "scientificName": "Saga pedo",
+      "animalClass": "beskicmenjak",
+      "explanation": "Stepski skakavac je jedan od najvećih evropskih insekata, a živi u stepama i na suvim travnatim padinama od Španije do srednje Azije. Za razliku od većine skakavaca, grabljivac je: lovi druge insekte jakim nogama sa bodljama. Zeleno ili smeđe tijelo skriva ga u travi. Gotovo svi su ženke, koje polažu jaja bez parenja.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "IUCN Crvena lista: Saga pedo",
+        "url": "https://www.iucnredlist.org/search?query=Saga%20pedo&searchType=species"
+      }
+    }
+  ]
+}

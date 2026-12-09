@@ -1,0 +1,34 @@
+# Mac desktop app "Biomi": universal (Apple Silicon and Intel), ad-hoc signed, not notarized.
+# No Apple Developer account is needed; see README for the first-launch approval.
+appId: me.biomi.app
+productName: Biomi
+copyright: Biomi. Fotografije sa Wikimedia Commons pod navedenim slobodnim licencama.
+
+directories:
+  output: release
+  buildResources: build
+
+# Only the built web app and the Electron files go into the package.
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+asar: true
+
+mac:
+  target:
+    - target: dmg
+      arch: universal
+  category: public.app-category.education
+  icon: build/icon.icns
+  darkModeSupport: true
+  # "-" signs ad hoc: enough for Apple Silicon to start the app, no certificate needed.
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+
+dmg:
+  title: Biomi
+  artifactName: Biomi-${version}-universal.${ext}
+  # The default layout shows the app next to a shortcut to Applications.

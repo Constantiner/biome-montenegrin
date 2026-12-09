@@ -1,0 +1,249 @@
+{
+  "biome": "tropske-kisne-sume",
+  "species": [
+    {
+      "id": "orangutan",
+      "name": "Bornejski orangutan",
+      "scientificName": "Pongo pygmaeus",
+      "animalClass": "sisar",
+      "explanation": "Bornejski orangutan živi u tropskim kišnim šumama ostrva Borneo i najveća je životinja koja gotovo cijeli život provodi na drveću. Ruke su mu duže od nogu, pa se lako kreće sa grane na granu. Svake večeri pravi novo gnijezdo od grana u krošnjama. Hrani se uglavnom plodovima, a pošto se šume sijeku zbog plantaža palme uljarice, veoma je ugrožen.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Pongo pygmaeus",
+        "url": "https://animaldiversity.org/accounts/Pongo_pygmaeus/"
+      },
+      "commonsFile": "Orangutan Kalimantan (Pongo pygmaeus).jpg"
+    },
+    {
+      "id": "gorila",
+      "name": "Zapadna gorila",
+      "scientificName": "Gorilla gorilla",
+      "animalClass": "sisar",
+      "explanation": "Zapadna gorila živi u tropskim kišnim šumama i močvarnim šumama centralne Afrike. Najveći je primat na svijetu, ali je mirna biljojedka koja jede lišće, stabljike i plodove. Grupu vodi stariji mužjak, kome dlaka na leđima posijedi, pa ga zovu srebrnoleđi. Pošto u kišnoj šumi biljne hrane ima cijele godine, gorile ne moraju da sele.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Gorilla gorilla",
+        "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/"
+      }
+    },
+    {
+      "id": "bonobo",
+      "name": "Bonobo",
+      "scientificName": "Pan paniscus",
+      "animalClass": "sisar",
+      "explanation": "Bonobo živi samo u tropskim kišnim šumama južno od rijeke Kongo. Srodnik je šimpanze, a ove dvije vrste su najbliži živi srodnici čovjeka. Hrani se uglavnom plodovima šume, a spava u gnijezdima na drveću. Grupe bonoba poznate su po tome što svađe rješavaju miroljubivo.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Pan paniscus",
+        "url": "https://animaldiversity.org/accounts/Pan_paniscus/"
+      }
+    },
+    {
+      "id": "okapi",
+      "name": "Okapi",
+      "scientificName": "Okapia johnstoni",
+      "animalClass": "sisar",
+      "explanation": "Okapi živi samo u gustim tropskim kišnim šumama Demokratske Republike Kongo. Srodnik je žirafe, a pruge na nogama skrivaju ga u šarenoj igri svjetla i sjenki u šumi. Dugim plavim jezikom kida lišće, a jezikom čisti i uši. Plah je i živi skriveno, pa su ga naučnici otkrili tek 1901. godine.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Okapia johnstoni",
+        "url": "https://animaldiversity.org/accounts/Okapia_johnstoni/"
+      },
+      "commonsFile": "Okapi (okapia johnstoni), Doué-la-Fontaine.jpg"
+    },
+    {
+      "id": "lijenivac",
+      "name": "Troprsti lijenivac",
+      "scientificName": "Bradypus variegatus",
+      "animalClass": "sisar",
+      "explanation": "Troprsti lijenivac živi u krošnjama tropskih kišnih šuma Srednje i Južne Amerike. Hrani se lišćem, koje daje malo energije, pa se kreće veoma sporo i spava i po 15 sati dnevno. Visi na granama, zakačen dugim kandžama. U njegovom krznu rastu alge, pa je zelenkast i teško se uočava među lišćem.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Bradypus variegatus",
+        "url": "https://animaldiversity.org/accounts/Bradypus_variegatus/"
+      }
+    },
+    {
+      "id": "majmun-pauk",
+      "name": "Crnoruki majmun pauk",
+      "scientificName": "Ateles geoffroyi",
+      "animalClass": "sisar",
+      "explanation": "Crnoruki majmun pauk živi u krošnjama tropskih kišnih šuma Srednje Amerike. Ima duge ruke i noge i rep kojim se hvata za grane kao petom rukom. Na donjoj strani repa nema dlake, pa rep čvrsto drži granu. Rijetko silazi na tlo, a hrani se zrelim plodovima i rasijava sjemenke drveća.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Ateles geoffroyi",
+        "url": "https://animaldiversity.org/accounts/Ateles_geoffroyi/"
+      }
+    },
+    {
+      "id": "gibon",
+      "name": "Bjeloruki gibon",
+      "scientificName": "Hylobates lar",
+      "animalClass": "sisar",
+      "explanation": "Bjeloruki gibon živi u krošnjama tropskih kišnih šuma jugoistočne Azije. Kreće se njišući se na dugim rukama sa grane na granu, i to brzinom do 50 kilometara na sat. Svakog jutra mužjak i ženka zajedno glasno pjevaju, da bi druge gibone upozorili da je to njihova teritorija. Gotovo nikad ne silazi na tlo.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Hylobates lar",
+        "url": "https://animaldiversity.org/accounts/Hylobates_lar/"
+      }
+    },
+    {
+      "id": "avetnjak",
+      "name": "Filipinski avetnjak",
+      "scientificName": "Carlito syrichta",
+      "animalClass": "sisar",
+      "explanation": "Filipinski avetnjak je mali primat iz tropskih kišnih šuma Filipina. Ima ogromne oči, od kojih je svako veće od njegovog mozga, pa odlično vidi noću, kad lovi insekte. Oči ne može da pokreće, ali okreće glavu za skoro pun krug. Dugim prstima i nogama skače sa stabla na stablo.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "IUCN Crvena lista: Carlito syrichta",
+        "url": "https://www.iucnredlist.org/search?query=Carlito%20syrichta&searchType=species"
+      }
+    },
+    {
+      "id": "malajski-tapir",
+      "name": "Malajski tapir",
+      "scientificName": "Tapirus indicus",
+      "animalClass": "sisar",
+      "explanation": "Malajski tapir živi u tropskim kišnim šumama Malajskog poluostrva i Sumatre. Crno-bijele šare ga u mraku šume čine neprimjetnim, jer razbijaju oblik tijela. Kratkom surlom kida lišće i plodove. Odlično pliva i bježi od opasnosti u vodu.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Tapirus indicus",
+        "url": "https://animaldiversity.org/accounts/Tapirus_indicus/"
+      },
+      "commonsFile": "Malayan Tapir (Tapirus indicus) (8729168612).jpg"
+    },
+    {
+      "id": "tukan-duginog-kljuna",
+      "name": "Tukan duginog kljuna",
+      "scientificName": "Ramphastos sulfuratus",
+      "animalClass": "ptica",
+      "explanation": "Tukan duginog kljuna živi u tropskim kišnim šumama Srednje Amerike. Veliki šareni kljun je lagan jer je šupalj, a njime dohvata plodove na tankim granama do kojih ne može da priđe. Kroz kljun odaje toplotu, pa se lakše hladi. Gnijezdi se u dupljama drveća, a jedući plodove rasijava sjemenke po šumi.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Ramphastos sulfuratus",
+        "url": "https://animaldiversity.org/accounts/Ramphastos_sulfuratus/"
+      }
+    },
+    {
+      "id": "crvena-ara",
+      "name": "Crvena ara (ara makao)",
+      "scientificName": "Ara macao",
+      "animalClass": "ptica",
+      "explanation": "Crvena ara je veliki papagaj iz tropskih kišnih šuma Srednje i Južne Amerike. Snažnim kljunom lomi i najtvrđe orahe. Grupe ara jedu glinu sa obala rijeka, koja im vjerovatno pomaže da neutrališu otrove iz nezrelih plodova i daje im so. Parovi ostaju zajedno cijeli život, a gnijezde se u dupljama visokih stabala.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Ara macao",
+        "url": "https://animaldiversity.org/accounts/Ara_macao/"
+      }
+    },
+    {
+      "id": "harpija",
+      "name": "Harpija",
+      "scientificName": "Harpia harpyja",
+      "animalClass": "ptica",
+      "explanation": "Harpija je jedan od najvećih i najjačih orlova na svijetu i živi u tropskim kišnim šumama Srednje i Južne Amerike. Kandže su joj duže od kandži medvjeda, a lovi lijenivce i majmune u krošnjama. Ima kratka i široka krila, pa se lako probija između grana. Gnijezdi se na najvišim stablima koja se izdižu iznad krošnji.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Harpia harpyja",
+        "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
+      }
+    },
+    {
+      "id": "rajska-ptica",
+      "name": "Rajska ptica",
+      "scientificName": "Paradisaea raggiana",
+      "animalClass": "ptica",
+      "explanation": "Rajska ptica živi u tropskim kišnim šumama Nove Gvineje. Mužjaci imaju dugo i raskošno perje, a da bi privukli ženke, okupljaju se na granama, plešu i pokazuju perje. U kišnoj šumi hrane ima cijele godine i grabljivaca je malo, pa mužjaci mogu da imaju tako upadljivo perje. Hrani se plodovima i insektima.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "IUCN Crvena lista: Paradisaea raggiana",
+        "url": "https://www.iucnredlist.org/search?query=Paradisaea%20raggiana&searchType=species"
+      }
+    },
+    {
+      "id": "kazuar",
+      "name": "Kazuar",
+      "scientificName": "Casuarius casuarius",
+      "animalClass": "ptica",
+      "explanation": "Kazuar je velika ptica koja ne leti i živi u tropskim kišnim šumama Nove Gvineje i sjeveroistočne Australije. Na glavi ima rožnatu kapu koja ga štiti dok se probija kroz gustu šumu. Hrani se plodovima koji padnu na tlo, pa raznosi sjemenke stotina vrsta drveća. Unutrašnji prst ima kandžu dugu i desetak centimetara, pa može biti opasan.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Casuarius casuarius",
+        "url": "https://animaldiversity.org/accounts/Casuarius_casuarius/"
+      }
+    },
+    {
+      "id": "smaragdni-udav",
+      "name": "Smaragdni udav",
+      "scientificName": "Corallus caninus",
+      "animalClass": "gmizavac",
+      "explanation": "Smaragdni udav živi u krošnjama tropskih kišnih šuma Amazonije. Jarko zelena boja sa bijelim šarama skriva ga u lišću. Danju se odmara obavijen oko grane, a noću lovi ptice i male sisare. Na usnama ima jamice koje osjećaju toplotu, pa plijen pronalazi i u potpunom mraku.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Corallus caninus",
+        "url": "https://animaldiversity.org/accounts/Corallus_caninus/"
+      }
+    },
+    {
+      "id": "leteci-zmaj",
+      "name": "Leteći zmaj",
+      "scientificName": "Draco volans",
+      "animalClass": "gmizavac",
+      "explanation": "Leteći zmaj je gušter iz tropskih kišnih šuma jugoistočne Azije. Sa strane tijela ima kožnu opnu razapetu na produženim rebrima, koju raširi kao krila i klizi sa drveta na drvo i do 60 metara daleko. Tako ne mora da silazi na tlo, gdje ima više grabljivaca. Hrani se mravima koje lovi na stablima.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Draco volans",
+        "url": "https://animaldiversity.org/accounts/Draco_volans/"
+      }
+    },
+    {
+      "id": "otrovna-zaba",
+      "name": "Plava otrovna žaba",
+      "scientificName": "Dendrobates tinctorius",
+      "animalClass": "vodozemac",
+      "explanation": "Plava otrovna žaba živi u tropskim kišnim šumama sjevera Južne Amerike. Njena koža luči jak otrov, a jarke boje upozoravaju grabljivce da je ne diraju. Otrov dobija iz otrovnih mrava i drugih insekata kojima se hrani, pa u zatočeništvu nije otrovna. Mužjak nosi punoglavce na leđima do malih bazena vode u biljkama.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Dendrobates tinctorius",
+        "url": "https://animaldiversity.org/accounts/Dendrobates_tinctorius/"
+      },
+      "commonsFile": "Dendrobates azureus (Dendrobates tinctorius) Edit.jpg"
+    },
+    {
+      "id": "crvenooka-gatalinka",
+      "name": "Crvenooka gatalinka",
+      "scientificName": "Agalychnis callidryas",
+      "animalClass": "vodozemac",
+      "explanation": "Crvenooka gatalinka živi u tropskim kišnim šumama Srednje Amerike. Danju spava na donjoj strani lista, sa nogama skupljenim uz zeleno tijelo, pa se teško vidi. Kad je grabljivac uznemiri, naglo otvori crvene oči i pokaže narandžaste noge, pa ga zbuni. Jaja polaže na lišće iznad vode, a punoglavci padaju pravo u vodu.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Animal Diversity Web (Univerzitet u Mičigenu): Agalychnis callidryas",
+        "url": "https://animaldiversity.org/accounts/Agalychnis_callidryas/"
+      }
+    },
+    {
+      "id": "plavi-morfo",
+      "name": "Plavi morfo",
+      "scientificName": "Morpho peleides",
+      "animalClass": "beskicmenjak",
+      "explanation": "Plavi morfo je veliki leptir iz tropskih kišnih šuma Srednje i Južne Amerike. Plava boja krila ne potiče od pigmenta, nego od sitnih ljuspica koje odbijaju svjetlost. Kad leti, krila bljeskaju plavo, a kad sjedne i sklopi ih, vidi se smeđa donja strana sa šarama nalik očima. Odrasli leptiri piju sok trulog voća.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Morpho peleides",
+        "url": "https://en.wikipedia.org/wiki/Morpho_peleides"
+      }
+    },
+    {
+      "id": "mrav-lisnorezac",
+      "name": "Mrav lisnorezac",
+      "scientificName": "Atta cephalotes",
+      "animalClass": "beskicmenjak",
+      "explanation": "Mrav lisnorezac živi u tropskim kišnim šumama Srednje i Južne Amerike. Radnice sijeku komadiće lišća i nose ih u mravinjak, ali ga ne jedu: na sažvakanom lišću uzgajaju gljivu, kojom se hrane. Jedna kolonija može imati i nekoliko miliona mrava. Svaki mrav ima svoj posao: jedni sijeku, drugi nose, treći čuvaju vrt i brane koloniju.",
+      "inMontenegro": false,
+      "habitatSource": {
+        "title": "Wikipedia (engleski): Atta cephalotes",
+        "url": "https://en.wikipedia.org/wiki/Atta_cephalotes"
+      }
+    }
+  ]
+}

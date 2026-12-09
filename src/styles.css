@@ -1,0 +1,937 @@
+/*
+ * Biomi: a school-atlas look. Quiet "map paper", ink text, map-water blue for links and focus.
+ * The one loud element is the biome legend colour, taken from vegetation maps; it is always
+ * paired with the biome's name, never the only signal.
+ *
+ * Theme: the media query gives the system default with no JavaScript; data-theme on the root
+ * element (set by the "Izgled" switch and the pre-paint script) overrides it.
+ * Contrast values are recorded in docs/design-notes.md.
+ */
+
+:root {
+  color-scheme: light;
+  --paper: #f5f7f8;
+  --surface: #ffffff;
+  --ink: #18232b;
+  --muted: #53616a;
+  --line: #cfd8de;
+  --accent: #1d5f8c;
+  --accent-ink: #ffffff;
+  --focus: #1d5f8c;
+  --right: #1b6e37;
+  --right-bg: #e3f3e8;
+  --wrong: #b3261e;
+  --wrong-bg: #fbe7e5;
+
+  /* Legend colours of the twelve biomes, after school vegetation maps. */
+  --biome-tundra: #a99bc4;
+  --biome-tajga: #2f6b4f;
+  --biome-listopadne-sume: #6aa84f;
+  --biome-stepe: #e3c35a;
+  --biome-mediteranski: #9a9a3c;
+  --biome-pustinje: #ecd9a4;
+  --biome-savane: #d79a4a;
+  --biome-tropske-kisne-sume: #155e2e;
+  --biome-visokoplaninski: #8c7465;
+  --biome-polarne-oblasti: #dfeaf2;
+  --biome-mora-i-okeani: #2f6fb0;
+  --biome-kopnene-vode: #4fb3bf;
+
+  --font: Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', 'Segoe UI', sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --radius: 6px;
+  --measure: 38rem;
+  --page: 64rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #11181d;
+    --surface: #1a232a;
+    --ink: #e5ebee;
+    --muted: #a2afb7;
+    --line: #34424c;
+    --accent: #84bde6;
+    --accent-ink: #0d1a24;
+    --focus: #9fd0f2;
+    --right: #7bd394;
+    --right-bg: #173323;
+    --wrong: #ff9a90;
+    --wrong-bg: #3d1d1b;
+    --biome-polarne-oblasti: #c9dbe8;
+    --biome-tajga: #3f8a66;
+    --biome-tropske-kisne-sume: #23864a;
+    --biome-mora-i-okeani: #4a8ad0;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #11181d;
+  --surface: #1a232a;
+  --ink: #e5ebee;
+  --muted: #a2afb7;
+  --line: #34424c;
+  --accent: #84bde6;
+  --accent-ink: #0d1a24;
+  --focus: #9fd0f2;
+  --right: #7bd394;
+  --right-bg: #173323;
+  --wrong: #ff9a90;
+  --wrong-bg: #3d1d1b;
+  --biome-polarne-oblasti: #c9dbe8;
+  --biome-tajga: #3f8a66;
+  --biome-tropske-kisne-sume: #23864a;
+  --biome-mora-i-okeani: #4a8ad0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--step-3);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: var(--step-2);
+}
+h3 {
+  font-size: var(--step-1);
+}
+p {
+  margin: 0 0 1em;
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+main:focus,
+h1:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--radius);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-header__name {
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-nav {
+  flex: 1 1 auto;
+}
+.site-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a:hover {
+  background: var(--surface);
+}
+.site-nav a[aria-current='page'] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  font-weight: 600;
+}
+
+/* Theme switch: a segmented radio group. */
+.theme-switch {
+  display: inline-flex;
+  margin: 0 0 0 auto;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--surface);
+}
+.theme-switch__option {
+  position: relative;
+}
+.theme-switch__option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.theme-switch__option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.theme-switch__option input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+.theme-switch__option input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* Page body */
+main {
+  display: block;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+/* Legend swatch beside a biome name. Set by data-biome: the CSP forbids inline styles. */
+[data-biome='tundra'] {
+  --swatch: var(--biome-tundra);
+}
+[data-biome='tajga'] {
+  --swatch: var(--biome-tajga);
+}
+[data-biome='listopadne-sume'] {
+  --swatch: var(--biome-listopadne-sume);
+}
+[data-biome='stepe'] {
+  --swatch: var(--biome-stepe);
+}
+[data-biome='mediteranski'] {
+  --swatch: var(--biome-mediteranski);
+}
+[data-biome='pustinje'] {
+  --swatch: var(--biome-pustinje);
+}
+[data-biome='savane'] {
+  --swatch: var(--biome-savane);
+}
+[data-biome='tropske-kisne-sume'] {
+  --swatch: var(--biome-tropske-kisne-sume);
+}
+[data-biome='visokoplaninski'] {
+  --swatch: var(--biome-visokoplaninski);
+}
+[data-biome='polarne-oblasti'] {
+  --swatch: var(--biome-polarne-oblasti);
+}
+[data-biome='mora-i-okeani'] {
+  --swatch: var(--biome-mora-i-okeani);
+}
+[data-biome='kopnene-vode'] {
+  --swatch: var(--biome-kopnene-vode);
+}
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 2px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+  vertical-align: -0.1em;
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    gap: 0.25rem 0.5rem;
+  }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .site-nav a {
+    padding: 0 0.6rem;
+  }
+  h1 {
+    font-size: var(--step-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  border-color: var(--muted);
+}
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.button--primary:hover {
+  border-color: var(--ink);
+}
+.button--large {
+  min-height: 52px;
+  padding: 0 1.6rem;
+  font-size: var(--step-1);
+}
+.button--quiet {
+  font-weight: 400;
+}
+.button--danger {
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+
+.lead {
+  font-size: var(--step-1);
+}
+.muted {
+  color: var(--muted);
+}
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+.badge {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0.05em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step--1);
+}
+
+/* Photo */
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--line);
+}
+.photo--missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: var(--step-1);
+}
+.photo--missing small {
+  font-size: var(--step--1);
+}
+.credit {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.mark-me {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+
+/* Quiz: question on the left, the biome legend on the right; stacked when narrow. */
+.quiz {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+}
+@media (min-width: 860px) {
+  .quiz {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    grid-template-areas:
+      'question answers'
+      'feedback answers';
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .quiz__question {
+    grid-area: question;
+  }
+  .quiz__answers {
+    grid-area: answers;
+  }
+  .quiz__feedback {
+    grid-area: feedback;
+  }
+}
+.quiz__progress {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.quiz__name {
+  margin: 0.9rem 0 0.1rem;
+}
+.quiz__scientific {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+}
+.quiz__ask {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.quiz__keys {
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Biome legend (the answer choices) */
+.picker__group + .picker__group {
+  margin-top: 0.6rem;
+}
+.picker__group-title {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+.picker__hint {
+  font-weight: 400;
+}
+.picker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.biome-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+.biome-option:hover:not([aria-disabled]) {
+  border-color: var(--ink);
+}
+.biome-option[aria-disabled] {
+  cursor: default;
+}
+.biome-option .swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.biome-option__key {
+  width: 1.4em;
+  font-size: var(--step--1);
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.biome-option__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.biome-option__name {
+  font-weight: 600;
+  line-height: 1.2;
+}
+.biome-option__regional {
+  font-size: var(--step--1);
+  color: var(--muted);
+  line-height: 1.25;
+}
+.biome-option__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: 700;
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+.biome-option.is-right {
+  border: 2px solid var(--right);
+  background: var(--right-bg);
+}
+.biome-option.is-right .biome-option__mark {
+  color: var(--right);
+}
+.biome-option.is-wrong {
+  border: 2px solid var(--wrong);
+  background: var(--wrong-bg);
+}
+.biome-option.is-wrong .biome-option__mark {
+  color: var(--wrong);
+}
+
+/* Feedback after an answer */
+.quiz {
+  row-gap: 0;
+}
+.quiz__answers {
+  margin-top: 1.25rem;
+}
+@media (min-width: 860px) {
+  .quiz__answers {
+    margin-top: 0;
+  }
+}
+.feedback {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem 0.25rem;
+  border-left: 5px solid;
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: appear 160ms ease-out;
+}
+.feedback--right {
+  border-color: var(--right);
+}
+.feedback--wrong {
+  border-color: var(--wrong);
+}
+.feedback__verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--step-2);
+}
+.feedback--right .feedback__verdict {
+  color: var(--right);
+}
+.feedback--wrong .feedback__verdict {
+  color: var(--wrong);
+}
+.feedback__lead {
+  font-weight: 600;
+}
+.feedback__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.feedback__hint {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Start screen */
+.start__biomes {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.start__biomes legend {
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.start__bulk {
+  display: flex;
+  gap: 0.5rem;
+}
+.start__group-title {
+  margin: 0.75rem 0 0.25rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+}
+.start__group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0 1rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.form-error {
+  color: var(--wrong);
+  font-weight: 600;
+}
+.start__progress {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.confirm p {
+  font-weight: 600;
+}
+.start__status {
+  min-height: 1.5em;
+  color: var(--muted);
+}
+
+/* Results */
+.results__score {
+  font-size: var(--step-1);
+}
+.results__score strong {
+  font-size: var(--step-3);
+  margin-right: 0.25em;
+}
+.results__missed {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.results__missed li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.results__biome {
+  margin-left: auto;
+}
+.results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.swatch--large {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 3px;
+}
+.backlink {
+  margin: 0 0 1rem;
+}
+.backlink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.backlink a::before {
+  content: '‹';
+  margin-right: 0.35em;
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+/* Atlas: a map legend of the twelve biomes */
+.atlas__group {
+  margin-top: 1.75rem;
+}
+.atlas__group h2 {
+  font-size: var(--step-1);
+}
+.atlas__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 6px;
+}
+.atlas__biome {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 64px;
+  height: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.atlas__biome:hover {
+  border-color: var(--ink);
+}
+.atlas__biome-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.atlas__biome-name {
+  font-weight: 600;
+}
+.atlas__biome-regional,
+.atlas__count {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.atlas__count {
+  white-space: nowrap;
+}
+
+/* Biome page */
+.biome__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.biome__title .swatch {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.biome h2 {
+  margin-top: 2rem;
+}
+.regional {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+}
+.regional__item dt {
+  font-weight: 600;
+}
+.regional__item dd {
+  margin: 0;
+  color: var(--muted);
+}
+.species-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem 1rem;
+}
+@media (max-width: 520px) {
+  .species-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+}
+.species-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+.species-card__photo {
+  margin-bottom: 0.35rem;
+}
+.species-card__name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.species-card:hover .species-card__name {
+  text-decoration: underline;
+}
+.species-card__scientific {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Species page */
+.species {
+  max-width: 46rem;
+}
+.species__name {
+  margin: 1rem 0 0.1rem;
+}
+.species__scientific {
+  color: var(--muted);
+}
+.species__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1rem;
+}
+.species__facts dt {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.species__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.species__explanation {
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+/* Information pages */
+.info h2 {
+  margin-top: 2rem;
+}
+.info h3 {
+  margin-top: 1.5rem;
+  font-size: var(--step-0);
+}
+.info__list {
+  padding-left: 1.2rem;
+}
+.info__list li {
+  margin: 0.3rem 0;
+}
+.info__list--compact li {
+  margin: 0.15rem 0;
+  font-size: var(--step--1);
+}
+.credits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--step--1);
+}
+.credits li {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto auto;
+  gap: 0.25rem 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.credits__species {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .credits li {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .credits__species {
+    grid-column: 1 / -1;
+  }
+}
+.credits li > * {
+  overflow-wrap: anywhere;
+}
+.atlas__group h2 .muted {
+  font-weight: 400;
+}

@@ -1,0 +1,10 @@
+dist
+release
+build
+node_modules
+public/images
+content/credits.json
+openspec
+package-lock.json
+release
+build/icon.icns

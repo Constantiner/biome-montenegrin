@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Kviz i atlas bioma i karakterističnih životinjskih vrsta." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Biomi</title>
+    <script id="theme-init">
+      (function () {
+        try {
+          var t = localStorage.getItem('biomi.theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

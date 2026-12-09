@@ -1,0 +1,22 @@
+.contact-sheet {
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+.contact-sheet ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+.contact-sheet li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.contact-sheet img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #8884;
+}
