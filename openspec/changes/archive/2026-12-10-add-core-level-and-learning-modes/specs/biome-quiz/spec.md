@@ -145,7 +145,7 @@ At the end of a round the app SHALL show how many of the round's questions were 
 - **THEN** the result reads 9 of 10
 
 ### Requirement: Learning progress is kept on the device and can be reset
-The app SHALL remember on the device which species the pupil has learned, SHALL show how many core species have been learned out of all core species, how many of all species have been learned, and a count for each biome, and SHALL let the pupil reset this. The count for each biome SHALL follow the chosen level: core species at "Osnovno", all species at "Sve". A multi-biome species SHALL count in each biome it lives in and once in each total. Progress stored before multi-biome species existed SHALL stay valid.
+The app SHALL remember on the device which species the pupil has learned and SHALL let the pupil reset this. It SHALL show the learned core species out of all core species, the learned species out of all species, and a count for each biome that follows the chosen level: core species at "Osnovno", all species at "Sve". A multi-biome species SHALL count in each of its biomes and once in each total. Progress stored before multi-biome species existed SHALL stay valid.
 
 #### Scenario: Progress survives a restart
 - **WHEN** the pupil closes and reopens the app
@@ -162,6 +162,10 @@ The app SHALL remember on the device which species the pupil has learned, SHALL 
 #### Scenario: Core goal
 - **WHEN** the pupil has learned 34 of the 78 core species
 - **THEN** the start screen reads "Osnovno: 34 od 78"
+
+#### Scenario: Earlier progress is kept
+- **WHEN** a pupil who learned 40 species with an earlier version opens the new version
+- **THEN** those 40 species still count as learned
 
 ### Requirement: Rounds of ten or twenty questions
 A round SHALL consist of 10 or 20 different species, as the pupil chooses before the round. The app SHALL start with 20 and SHALL remember the last choice on the device. The app SHALL show how far the pupil is in the round.

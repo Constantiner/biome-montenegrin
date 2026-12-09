@@ -14,14 +14,18 @@ The atlas SHALL list all twelve biomes in their groups with their regional names
 - **THEN** the biome's description, its regional names with their regions, and its species are shown
 
 ### Requirement: Browse the species of a biome
-For an open biome, the atlas SHALL show every species of that biome with its photo, local name and Latin scientific name.
+For an open biome, the atlas SHALL show every species of that biome with its photo, local name and Latin scientific name. A multi-biome species SHALL be shown under each biome it lists, with a visible note that it also lives in other biomes.
 
 #### Scenario: All species are listed
-- **WHEN** a biome with 20 species is open
-- **THEN** 20 species are shown, each with photo and both names
+- **WHEN** a biome listed by 20 species is open
+- **THEN** those 20 species are shown, each with photo and both names
+
+#### Scenario: Multi-biome species appear in each of their biomes
+- **WHEN** the wolf lists Tajga, Tundra, Listopadne šume umjerenog pojasa and Stepe
+- **THEN** the wolf is shown in the species list of each of those four biomes, marked as living in several biomes
 
 ### Requirement: Read a species
-The atlas SHALL let the pupil open a species to see a larger photo, both names, the biome, the explanation, the mark "Živi u Crnoj Gori" when it applies, and the photo's author and licence.
+The atlas SHALL let the pupil open a species to see a larger photo, both names, the biome, the explanation, the mark "Živi u Crnoj Gori" when it applies, and the photo's author and licence. For a multi-biome species it SHALL show all of its biomes, each leading to that biome in the atlas, with the primary one marked "glavni biom".
 
 #### Scenario: Open a species
 - **WHEN** the pupil chooses a species in the atlas
@@ -31,9 +35,63 @@ The atlas SHALL let the pupil open a species to see a larger photo, both names, 
 - **WHEN** the pupil closes the species
 - **THEN** the atlas shows the same biome at the same place in its species list
 
+#### Scenario: All biomes of a multi-biome species
+- **WHEN** the pupil opens a multi-biome species that has a primary biome
+- **THEN** every biome it lives in is listed and the primary one carries the mark "glavni biom"
+
+#### Scenario: Return goes to the biome the pupil came from
+- **WHEN** the pupil opens the wolf from the biome Stepe and closes it
+- **THEN** the atlas shows Stepe, not the wolf's primary biome
+
 ### Requirement: Move between atlas and quiz
 The pupil SHALL be able to switch between the atlas and the quiz from every screen. Switching to the atlas during a round SHALL NOT lose the round.
 
 #### Scenario: Round is kept
 - **WHEN** the pupil is on question 7, opens the atlas and returns to the quiz
 - **THEN** the round continues at question 7 with the same score
+
+### Requirement: Meet the animals without being asked
+The app SHALL offer a browse mode, "Upoznaj životinje", that shows one species at a time with its photo, names, biomes and explanation, best-known first. It SHALL ask no question, keep no score and not change which species count as learned. The pupil SHALL be able to go forward and back and SHALL see the position. The mode SHALL follow the chosen level.
+
+#### Scenario: What a card shows
+- **WHEN** the wolf is shown in this mode
+- **THEN** its photo, Montenegrin name, scientific name, all its biomes with the primary one marked, and its explanation are visible, with the position, for example 3 of 12
+
+#### Scenario: Level "Osnovno"
+- **WHEN** the level is "Osnovno"
+- **THEN** only core species are shown
+
+#### Scenario: Open for the chosen biomes
+- **WHEN** the pupil has chosen Tundra and Tajga on the start screen and opens "Upoznaj životinje"
+- **THEN** the species of the tundra are shown first, then those of the taiga, each once, best-known first
+
+#### Scenario: Open from a biome page
+- **WHEN** the pupil opens "Upoznaj životinje" on the atlas page of the steppe
+- **THEN** only species of the steppe are shown
+
+#### Scenario: Nothing is scored
+- **WHEN** the pupil goes through all species in this mode
+- **THEN** the count of learned species is unchanged
+
+#### Scenario: From the last species to the quiz
+- **WHEN** the pupil reaches the last species
+- **THEN** the app offers to start a quiz with the same biomes
+
+#### Scenario: Keyboard
+- **WHEN** the pupil presses the right arrow key
+- **THEN** the next species is shown and its name is announced to a screen reader
+
+### Requirement: Species name in Russian and English on request
+Wherever one species is presented, on its atlas page and in "Upoznaj životinje", the app SHALL offer a button, "Prikaži prevod", that reveals the Russian and the English name of that species, shown without language labels. The names SHALL be hidden whenever another species or page is shown, and the pupil SHALL press the button again to see them. The revealed names SHALL be marked with their language for screen readers.
+
+#### Scenario: Hidden until asked
+- **WHEN** a species page is opened
+- **THEN** no Russian or English name is visible
+
+#### Scenario: Revealed on request
+- **WHEN** the pupil presses "Prikaži prevod" on the page of the wolf
+- **THEN** "Волк" and "Wolf" are shown, with no language labels
+
+#### Scenario: Hidden again on the next species
+- **WHEN** the pupil has revealed the names and moves to the next species
+- **THEN** the names of the next species are hidden until the button is pressed again
