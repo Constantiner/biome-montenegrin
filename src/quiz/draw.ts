@@ -21,14 +21,21 @@ function shuffle<T>(items: readonly T[], random: Random): T[] {
   return a;
 }
 
+/** How strongly a rank pulls a species into a round. */
+export function rankWeight(rank: number): number {
+  return Math.max(1, rank) ** 2;
+}
+
 /**
- * Orders species at random, weighted by rank, without repeats (Efraimidis and Spirakis):
- * each gets the key u^(1/rank) and the highest keys come first. Taking the first k of the
- * order is drawing k species where each draw favours higher ranks in proportion to rank.
+ * Orders species at random, weighted by rank squared, without repeats (Efraimidis and
+ * Spirakis): each gets the key u^(1/weight) and the highest keys come first. Taking the first
+ * k of the order is drawing k species where each draw favours higher ranks in proportion to
+ * the weight. The square keeps the many low-ranked species from crowding out the few
+ * important ones: rank 10 is drawn 4 times as often as rank 5 and 100 times as often as rank 1.
  */
 export function weightedOrder(species: readonly Species[], random: Random): Species[] {
   return species
-    .map((s) => ({ s, key: random() ** (1 / Math.max(1, s.rank)) }))
+    .map((s) => ({ s, key: random() ** (1 / rankWeight(s.rank)) }))
     .sort((a, b) => b.key - a.key)
     .map((x) => x.s);
 }

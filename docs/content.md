@@ -76,7 +76,7 @@ In the quiz a multi-biome species is answered with checkboxes. It counts as lear
 
 ## Rank
 
-Every species has a `rank` from 1 to 10: how likely a biology teacher in a Montenegrin 9th grade is to ask about it. It is **one scale for all species**, not a scale within each biome: a rank 8 animal of the tundra and a rank 8 animal of the savanna are equally likely to be asked. The quiz draws higher ranks more often. The pupil never sees the rank.
+Every species has a `rank` from 1 to 10: how likely a biology teacher in a Montenegrin 9th grade is to ask about it. It is **one scale for all species**, not a scale within each biome: a rank 8 animal of the tundra and a rank 8 animal of the savanna are equally likely to be asked. The quiz draws higher ranks more often, in proportion to the square of the rank: a rank 10 species about four times as often as a rank 5 species. The pupil never sees the rank.
 
 The quiz prepares pupils for a real school test, and many of them are not native speakers of Montenegrin. Each low-ranked species is one more name to learn, so a rank is high only when the animal is worth that effort.
 

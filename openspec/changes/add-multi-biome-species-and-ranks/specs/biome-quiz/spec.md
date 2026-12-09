@@ -86,11 +86,11 @@ A single-biome species SHALL count as learned when it is answered correctly at t
 - **THEN** the outcome is "Skoro!" and the species does not count as learned
 
 ### Requirement: Higher-ranked species are asked more often
-Within the species eligible for a round, the chance of a species being drawn SHALL grow with its rank, so that over many rounds a species of rank 10 is asked about ten times as often as a species of rank 1 in the same situation.
+Within the species eligible for a round, the chance of a species being drawn SHALL grow with the square of its rank, so that over many rounds a species of rank 10 is asked about four times as often as a species of rank 5, and about a hundred times as often as a species of rank 1, in the same situation.
 
 #### Scenario: Rank decides the odds
-- **WHEN** many rounds are drawn from two unlearned species of rank 10 and rank 1 with room for only one of them
-- **THEN** the rank 10 species is drawn in roughly ten of every eleven rounds
+- **WHEN** many rounds are drawn from two unlearned species of rank 10 and rank 5 with room for only one of them
+- **THEN** the rank 10 species is drawn in roughly four of every five rounds
 
 ### Requirement: A round mixes both kinds of question
 A round SHALL mix single-biome and multi-biome questions in random order. No more than 8 of the 20 questions SHALL be multi-biome when enough single-biome species are eligible to fill the rest.

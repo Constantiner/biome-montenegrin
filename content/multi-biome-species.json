@@ -202,7 +202,7 @@
       "scientificName": "Sciurus vulgaris",
       "animalClass": "sisar",
       "biomes": ["tajga", "listopadne-sume"],
-      "primaryBiome": "tajga",
+      "primaryBiome": "listopadne-sume",
       "explanation": "Evropska vjeverica živi u četinarskim šumama tajge i u listopadnim šumama Evrope i Azije. Hrani se sjemenkama iz šišarki, lješnicima, žirom i gljivama, pa nalazi hranu u obje vrste šume. Na jesen zakopava zalihe hrane, a zimi ih pronalazi i ispod snijega. Dugi čupavi rep joj služi za ravnotežu pri skakanju sa grane na granu i kao pokrivač dok spava.",
       "inMontenegro": true,
       "rank": 7,

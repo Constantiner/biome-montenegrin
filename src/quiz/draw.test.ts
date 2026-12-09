@@ -73,16 +73,16 @@ describe('drawRound: biomes and ranks', () => {
     expect(seen.has('vuk')).toBe(true);
   });
 
-  it('rank 10 beats rank 1 for one slot about ten times in eleven', () => {
-    const pool = [fake('high', 10), fake('low', 1)];
+  it('rank 10 beats rank 5 for one slot about four times in five', () => {
+    const pool = [fake('high', 10), fake('low', 5)];
     const random = seeded(42);
     let high = 0;
     const runs = 4000;
     for (let i = 0; i < runs; i++) {
       if (drawRound(pool, ['stepe'], new Set(), random, 1)[0]?.id === 'high') high++;
     }
-    expect(high / runs).toBeGreaterThan(0.88);
-    expect(high / runs).toBeLessThan(0.94);
+    expect(high / runs).toBeGreaterThan(0.77);
+    expect(high / runs).toBeLessThan(0.83);
   });
 });
 

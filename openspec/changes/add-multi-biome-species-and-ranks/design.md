@@ -130,7 +130,7 @@ multi:   asking --toggle(biome)*--> asking --check--> answered --next--> ...
 All in `drawRound`, still pure with injected randomness:
 
 1. **Eligible:** species with at least one biome among the chosen ones.
-2. **Weighted order:** each species gets the key `u^(1/rank)` with `u` from the injected random function; sorting by key, highest first, gives a weighted order without replacement (the Efraimidis–Spirakis method). With one slot and ranks 10 and 1 the odds are 10 to 1, which is what the spec scenario tests.
+2. **Weighted order:** each species gets the key `u^(1/rank²)` with `u` from the injected random function; sorting by key, highest first, gives a weighted order without replacement (the Efraimidis–Spirakis method). With one slot and ranks 10 and 5 the odds are 4 to 1, which is what the spec scenario tests. The weight was first the rank itself; a simulation after the rank review showed a new pupil still got 5 species of rank 1 to 3 in a round of 20, and needed 13 rounds to meet every species of rank 8 to 10. With the square it is 2 and 9.
 3. **Review share:** review slots = `min(5, floor(learned eligible / 4))`. Dividing by four keeps a pupil who has learned only a handful of species from meeting the same ones every round. The remaining slots go to unlearned species; whichever group runs short is topped up from the other.
 4. **Mix cap:** walking the weighted order, a multi-biome species is skipped once 8 are in the round; skipped ones fill the round only if it would otherwise be short.
 5. **Shuffle** the final 20.
