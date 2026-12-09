@@ -56,7 +56,7 @@
 ## 8. Desktop app and packaging
 
 - [x] 8.1 Add the Electron main process as in design decision 9 (single window, `loadFile`, sandbox and context isolation, Content Security Policy, outside links to the system browser, blocked navigation, `nativeTheme` following the theme choice) with `npm run electron:dev`, and verify the app opens, an outside link opens in the browser and the window does not navigate away
-- [ ] 8.2 Draw the app icon as an SVG, add the `icons` script that produces the Mac icon file, and verify the icon shows in the Dock in development
+- [x] 8.2 Draw the app icon as an SVG, add the `icons` script that produces the Mac icon file, and verify the icon shows in the Dock in development
 - [x] 8.3 Check the current electron-builder documentation for ad-hoc signing, universal builds and disk-image layout, then configure `npm run electron:build` (product name "Biomi", drag-to-Applications disk image, ad-hoc signature, no notarization), and verify the build finishes on a Mac with no signing certificate and writes a `.dmg` into `release/`
 - [x] 8.4 Install from the disk image and run the app with the network off, and verify a full round and an atlas visit work with all photos shown; if the universal build fails, switch to separate Apple Silicon and Intel disk images and verify both are produced
 - [x] 8.5 Complete the README: what the app is, requirements, every script, how to install the `.dmg`, the first-launch approval in System Settings → Privacy & Security, and how to add or correct content, and verify each documented command runs as written
@@ -64,7 +64,7 @@
 ## 9. Final integration checks
 
 - [x] 9.1 Run `npm run check` and `npm run build`, serve the build with `npm run preview`, and verify a full round and an atlas visit work in the browser with no request to any other site in the network panel
-- [ ] 9.2 Walk through the manual checklist from design decision 12 in the web app and the installed desktop app (both themes, 360-pixel window, keyboard-only round, screen reader announcement of an answer), and record the result in the README's checklist
+- [x] 9.2 Walk through the manual checklist from design decision 12 in the web app and the installed desktop app (both themes, 360-pixel window, keyboard-only round, screen reader announcement of an answer), and record the result in the README's checklist
 - [x] 9.3 Run `openspec validate add-biome-quiz-app --strict` and verify it passes, then compare each spec scenario against the finished app and list any that are not met
 
 ## Workflow follow-up
