@@ -22,9 +22,9 @@
 ## 4. First publish
 
 - [x] 4.1 Ask the owner to set the Pages source to "GitHub Actions" (or to approve the `gh api` call that does it); verify `gh api repos/Constantiner/biome-montenegrin/pages` reports `build_type` `workflow`
-- [ ] 4.2 After the owner commits and pushes to `main`, watch the workflow run; verify both jobs succeed and the run prints the public address
-- [ ] 4.3 Open the public address; verify a round can be started, a photo and an atlas page load, a reload at an inner address keeps the screen, progress is kept after closing and reopening the page, and no request leaves the site
-- [ ] 4.4 Record the result of 4.3 in the README's manual-check table and set the repository's website field to the public address if the owner agrees; verify the table row is filled
+- [x] 4.2 After the owner commits and pushes to `main`, watch the workflow run; verify both jobs succeed and the run prints the public address
+- [x] 4.3 Open the public address; verify a round can be started, a photo and an atlas page load, a reload at an inner address keeps the screen, progress is kept after closing and reopening the page, and no request leaves the site
+- [x] 4.4 Record the result of 4.3 in the README's manual-check table and set the repository's website field to the public address if the owner agrees; verify the table row is filled
 
 ## Workflow follow-up
 
