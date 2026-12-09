@@ -6,7 +6,7 @@
 For an open biome, the atlas SHALL show every species of that biome with its photo, local name and Latin scientific name. A multi-biome species SHALL be shown under each biome it lists, with a visible note that it also lives in other biomes.
 
 #### Scenario: All species are listed
-- **WHEN** a biome with 20 single-biome species is open
+- **WHEN** a biome listed by 20 species is open
 - **THEN** those 20 species are shown, each with photo and both names
 
 #### Scenario: Multi-biome species appear in each of their biomes

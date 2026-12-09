@@ -13,6 +13,14 @@ Every species SHALL list the biomes it lives in: exactly one for a single-biome 
 - **WHEN** a species such as the wolf is checked
 - **THEN** it lists two or more different biomes, each from the fixed list of twelve
 
+#### Scenario: A rare occurrence is not a biome
+- **WHEN** a species such as the polar bear only occasionally reaches another biome
+- **THEN** that biome is not listed and the species stays single-biome
+
+#### Scenario: Earlier single-biome species are reclassified
+- **WHEN** a species that was catalogued with one biome, such as the reindeer, regularly lives in a second biome
+- **THEN** it lists both biomes and keeps its identifier, photo and photo credit
+
 #### Scenario: No species is listed twice
 - **WHEN** the catalog is checked
 - **THEN** no scientific name and no species identifier occurs more than once
@@ -57,15 +65,19 @@ Every species SHALL have a rank, a whole number from 1 to 10, where 10 marks the
 ## MODIFIED Requirements
 
 ### Requirement: Twenty species per biome
-Every biome SHALL have 20 single-biome animal species. A biome SHALL have fewer than 20 only when no further species meets the curation rule, and the shortfall SHALL be recorded with its reason in the project documentation. Multi-biome species SHALL be additional and SHALL NOT count toward the 20.
+Every biome SHALL be listed by at least 20 animal species, of which at least 15 SHALL be single-biome species of that biome. A biome SHALL have fewer only when no further species meets the curation rule, and the shortfall SHALL be recorded with its reason in the project documentation.
 
 #### Scenario: A complete biome
 - **WHEN** the catalog is checked
-- **THEN** each biome has 20 single-biome species, or fewer with a documented reason
+- **THEN** each biome is listed by at least 20 species, at least 15 of them single-biome, or by fewer with a documented reason
 
-#### Scenario: Multi-biome species do not fill a biome
-- **WHEN** a biome has 19 single-biome species and several multi-biome species list it
-- **THEN** the check still reports the biome as one species short
+#### Scenario: Reclassifying a species does not leave a gap
+- **WHEN** a biome has 18 single-biome species and 6 multi-biome species list it
+- **THEN** the check accepts the biome
+
+#### Scenario: Too few single-biome species
+- **WHEN** a biome has 14 single-biome species and 10 multi-biome species list it
+- **THEN** the check reports that the biome needs more single-biome species
 
 ### Requirement: Species entry content
 Every species SHALL have a local name, the Latin scientific name, one photo, and an explanation of three to five sentences. The explanation SHALL say why the species belongs to its biome by naming its adaptations, and SHALL mention other biomes where it also occurs when that is the case. The explanation of a multi-biome species SHALL say what lets the animal live in several biomes.
@@ -101,4 +113,4 @@ The biome assignment of every species SHALL be checked against the habitat infor
 
 ### Requirement: One correct biome per species
 **Reason**: Leaving out every animal with more than one defensible biome removed the best-known species (wolf, brown bear, red fox). Species now list all their biomes.
-**Migration**: The 240 existing species keep their single biome and need no change beyond a rank. The uniqueness of scientific names moves to "A species lists every biome it lives in"; the choice of one main biome moves to "A multi-biome species names its primary biome when it has one".
+**Migration**: Each of the 240 existing species is reviewed: it keeps its single biome unless it regularly lives in another biome too, in which case it becomes a multi-biome species under the same identifier. All gain a rank. The uniqueness of scientific names moves to "A species lists every biome it lives in"; the choice of one main biome moves to "A multi-biome species names its primary biome when it has one".

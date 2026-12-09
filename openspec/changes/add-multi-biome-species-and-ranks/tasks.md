@@ -4,22 +4,24 @@
 
 - [ ] 1.1 Change `Species` in `src/content/types.ts` to `biomes`, `primaryBiome` and `rank` (remove `biome`), add the type of the multi-biome file, and make `flattenSpecies` in `src/content/catalog.ts` build single-biome species with `biomes: [biome]` and `primaryBiome` set; verify with a unit test of `flattenSpecies` for one single-biome and one multi-biome entry
 - [ ] 1.2 Load `content/multi-biome-species.json` in `src/content/catalog.ts` and `scripts/load-content.ts` (start with an empty `species` list in the file); make `speciesOfBiome` return species whose `biomes` include the biome, single-biome ones first; verify with unit tests
-- [ ] 1.3 Extend `src/content/validate.ts`: `rank` whole number 1 to 10, multi-biome entry has two or more distinct known biomes, `primaryBiome` is one of `biomes`, ids and scientific names unique across all files, multi-biome species not counted toward 20 per biome; verify with one failing-case test per rule in `src/content/validate.test.ts`
+- [ ] 1.3 Extend `src/content/validate.ts`: `rank` whole number 1 to 10, multi-biome entry has two or more distinct known biomes, `primaryBiome` is one of `biomes`, ids and scientific names unique across all files, and each biome listed by at least 20 species with at least 15 single-biome (replacing the exact count of 20, still honouring `content/exceptions.json`); verify with one failing-case test per rule in `src/content/validate.test.ts`
 - [ ] 1.4 Add the "at least 30 multi-biome species, every biome listed by at least one" rule to the check behind a threshold the tests can set; verify with a test for each half of the rule (the real content passes it only after group 3)
 - [ ] 1.5 Update every remaining reader of `species.biome` just enough to compile and keep current behaviour (`draw.ts`, `reducer.ts` callers in `App.tsx`, `QuizScreen`, `ResultsScreen`, `SourcesScreen`, atlas screens, `ContactSheet`); verify `npm run typecheck` and the existing test suite pass
 - [ ] 1.6 Document the new fields, the multi-biome file, the changed selection rule and the ranking rubric in `docs/content.md`, with a valid multi-biome example; extend `scripts/docs-content.test.ts` to validate that example and verify it passes
 
 ## 2. Ranks for existing species
 
-- [ ] 2.1 Add `rank` to all 240 entries in `content/species/*.json` following the rubric in `docs/content.md`; verify `npm run content:check` reports no missing or out-of-range rank
+- [ ] 2.1 Add `rank` to all 240 existing entries following the rubric in `docs/content.md`; verify `npm run content:check` reports no missing or out-of-range rank
 - [ ] 2.2 Review the rank spread per biome (each biome has at least one species at 9 or 10 and no more than a quarter at 9 or 10) with a short script run or a test over the real catalog; verify the test passes
 
 ## 3. Multi-biome species content
 
 - [ ] 3.1 Extend `scripts/verify-species.ts` to read the multi-biome file and print each species' ADW (Animal Diversity Web) habitat tags beside its listed biomes; verify by running it on two hand-written entries
 - [ ] 3.2 Verify each candidate from `design.md` against its source, drop or replace those that fail, and record the final list with biomes, primary biome and source; verify every kept species has a source that supports each listed biome
-- [ ] 3.3 Write the entries in `content/multi-biome-species.json`: ijekavian name, scientific name, class, biomes, primary biome where there is one, rank, `inMontenegro`, source and an explanation of 3 to 5 sentences that says what lets the animal live in several biomes; verify `npm run content:check` passes apart from missing photos
-- [ ] 3.4 Make `scripts/content-images.ts` process the multi-biome file, download the photos and credits with `npm run content:images`, and review every new photo on the development-only review page, replacing unsuitable ones through `commonsFile`; verify `npm run content:check` passes in full, including the "at least 30, every biome covered" rule
+- [ ] 3.3 Review all 240 existing species against the rule in `design.md` (regularly breeds or feeds in another biome), starting from its expected list, and record for each reclassified species its biomes, primary biome and a source that supports every biome; verify the recorded list names each decision and that doubtful cases were left single-biome
+- [ ] 3.4 Move each reclassified species from its per-biome file to `content/multi-biome-species.json` with the same `id`, add its biomes and primary biome, and rewrite its explanation to name every listed biome; verify `npm run content:check` passes, no photo or credit became orphaned, and every biome still has at least 15 single-biome species
+- [ ] 3.5 Write the entries for the new species in `content/multi-biome-species.json`: ijekavian name, scientific name, class, biomes, primary biome where there is one, rank, `inMontenegro`, source and an explanation of 3 to 5 sentences that says what lets the animal live in several biomes; verify `npm run content:check` passes apart from missing photos
+- [ ] 3.6 Make `scripts/content-images.ts` process the multi-biome file, download the photos and credits with `npm run content:images`, and review every new photo on the development-only review page, replacing unsuitable ones through `commonsFile`; verify `npm run content:check` passes in full, including the "at least 30, every biome covered" rule
 
 ## 4. Judging answers and the round state machine
 

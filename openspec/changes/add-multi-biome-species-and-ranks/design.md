@@ -24,7 +24,6 @@ See `proposal.md` for the motivation. What the code looks like today, as far as 
 
 **Non-Goals:**
 
-- Reclassifying existing species. Some current single-biome species (otter, badger, red deer, orca) could be argued into several biomes; they stay as they are.
 - Showing ranks to the pupil, or letting the pupil or teacher edit them in the app.
 - Partial points. The score stays a count of exact first answers.
 - Changes to themes, packaging or the Electron shell.
@@ -68,9 +67,9 @@ A new file, `content/multi-biome-species.json`:
 }
 ```
 
-`primaryBiome` is left out when there is none. The twelve per-biome files keep their shape and only gain `rank` on each entry. The "20 per biome" check keeps counting those files only.
+`primaryBiome` is left out when there is none. The twelve per-biome files keep their shape and gain `rank` on each entry. A reclassified existing species moves from its per-biome file into this file with the same `id`, so its photo, credit and any stored progress stay attached.
 
-*Alternative considered:* put each multi-biome species in the file of its primary biome with an extra `alsoIn` field. Rejected: species with no primary biome have no home, and the 20-per-biome count would need exceptions.
+*Alternative considered:* put each multi-biome species in the file of its primary biome with an extra `alsoIn` field. Rejected: species with no primary biome have no home, and one species would be defined in a file named after only one of its biomes.
 
 ### 3. Content check
 
@@ -80,6 +79,7 @@ A new file, `content/multi-biome-species.json`:
 - a multi-biome entry has two or more distinct, known biomes;
 - `primaryBiome`, when present, is one of `biomes`;
 - ids and scientific names are unique across the per-biome files and the new file together;
+- each biome is listed by at least 20 species, at least 15 of them from its own per-biome file, unless `content/exceptions.json` gives a reason (this replaces the exact count of 20 per file);
 - at least 30 multi-biome species, and every biome is listed by at least one;
 - photo, credit, licence, source, explanation length and language checks apply to the new species unchanged.
 
@@ -155,7 +155,35 @@ All in `drawRound`, still pure with injected randomness:
 - `SourcesScreen` keeps its per-biome sections for single-biome species and adds one section for multi-biome species, each line showing the species, all its biomes with the primary marked, and its source.
 - `StartScreen` shows "learned / total" next to each biome, counting a multi-biome species in each of its biomes.
 
-### 10. Candidate species
+### 10. Reclassifying existing species
+
+All 240 existing species are reviewed with one test: does the animal regularly breed or feed in another of the twelve biomes? If yes, it becomes multi-biome; if it only turns up there occasionally, or the case is arguable, it stays single-biome. When in doubt, leave it: a shorter biome list is fairer to quiz on.
+
+Expected to be reclassified (to be confirmed against the source like any other entry):
+
+| Species (current biome) | Biomes after review (primary in bold) |
+| ----------------------- | ------------------------------------- |
+| Reindeer (tundra) | **tundra**, tajga |
+| Arctic fox (tundra) | **tundra**, polarne-oblasti |
+| Snowy owl (tundra) | **tundra**, polarne-oblasti |
+| Moose (tajga) | **tajga**, listopadne-sume |
+| Red deer (listopadne-sume) | **listopadne-sume**, tajga, visokoplaninski |
+| Roe deer (listopadne-sume) | **listopadne-sume**, stepe, mediteranski |
+| Orca (mora-i-okeani) | **mora-i-okeani**, polarne-oblasti |
+| Humpback whale (mora-i-okeani) | **mora-i-okeani**, polarne-oblasti |
+| Blue whale (mora-i-okeani) | **mora-i-okeani**, polarne-oblasti |
+| Hippopotamus (kopnene-vode) | **kopnene-vode**, savane |
+| Nile crocodile (kopnene-vode) | **kopnene-vode**, savane |
+| Cheetah (savane) | **savane**, pustinje |
+| Giant anteater (savane) | **savane**, tropske-kisne-sume |
+
+Expected to stay single-biome because the second biome is a rare or marginal case: polar bear, otter, beaver, badger, wildcat, chamois, snow leopard, lion, African savanna elephant.
+
+Because a reclassified species leaves its per-biome file, the old rule "exactly 20 per file" would force a replacement species for each one. The count rule is therefore changed (see the catalog spec): at least 20 species list the biome, at least 15 of them single-biome. With the expected list no biome loses more than three single-biome species.
+
+*Alternative considered:* keep 20 single-biome species per biome and add a new single-biome species for every reclassified one. Rejected: it adds a dozen fillers that are, by construction, less well known than the animals they replace.
+
+### 11. Candidate species
 
 About 36 candidates, to be confirmed one by one against Animal Diversity Web (ADW) habitat tags, or the IUCN (International Union for Conservation of Nature) Red List or Wikipedia where ADW has no page, exactly as for the existing species. Biomes and primaries below are the starting point, not the final word; a candidate that fails verification or has no usable photo is replaced.
 
@@ -207,6 +235,7 @@ Together these cover all twelve biomes.
 - **ADW often cannot tell steppe from savanna or deciduous forest from taiga** (known from the first round of content work) → the species' range decides, as documented in `docs/content.md`; uncertain candidates are dropped, not forced.
 - **Multi-biome questions are harder and could discourage** → the count hint, the "Skoro!" outcome, the learned-through-primary rule and the cap of 8 per round all soften this.
 - **The review share slows first exposure to new species slightly** (up to 5 of 20 slots) → accepted; it is what makes high ranks "asked more often", and it only applies once enough species are learned.
+- **Reclassifying a species changes a question the pupil may already have learned as single-biome** → it keeps its learned status and simply shows up with checkboxes at its next review; the explanation is rewritten to name every listed biome.
 - **Removing `Species.biome` touches many files at once** → intended; the compiler lists every reader. Tasks order the work so the model, catalog and checks land first and are green before the screens change.
 - **About 36 more photos** → same pipeline (`npm run content:images`) and the same by-eye review on the development-only review page; the desktop app grows by a few megabytes.
 - **Enter both checks and moves on** → key repeat is ignored and the feedback takes focus, so two deliberate presses are needed.
