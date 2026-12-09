@@ -1,6 +1,8 @@
 import { catalog, speciesOfBiome } from '../content/catalog';
 import { t } from '../texts';
 
+export const REPOSITORY_URL = 'https://github.com/Constantiner/biome-montenegrin';
+
 export function SourcesScreen() {
   return (
     <div className="info">
@@ -38,6 +40,13 @@ export function SourcesScreen() {
           </ul>
         </section>
       ))}
+      <h2>{t.info.codeTitle}</h2>
+      <p>
+        {t.info.codeText}{' '}
+        <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
+          {t.info.codeLink}
+        </a>
+      </p>
     </div>
   );
 }

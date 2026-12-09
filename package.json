@@ -3,10 +3,35 @@
   "productName": "Biomi",
   "version": "1.0.0",
   "description": "Biome quiz and atlas for 9th-grade pupils in Montenegro.",
+  "keywords": [
+    "biology",
+    "biomes",
+    "quiz",
+    "atlas",
+    "education",
+    "montenegro",
+    "react",
+    "electron"
+  ],
+  "homepage": "https://github.com/Constantiner/biome-montenegrin#readme",
+  "bugs": {
+    "url": "https://github.com/Constantiner/biome-montenegrin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Constantiner/biome-montenegrin.git"
+  },
   "license": "MIT",
+  "author": {
+    "name": "Konstantin Kovalev",
+    "url": "https://github.com/Constantiner"
+  },
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "npm run content:check && npm run typecheck && vite build",
@@ -49,6 +74,5 @@
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
-  },
-  "author": "Konstantin Kovalev"
+  }
 }

@@ -25,6 +25,10 @@ Rules for that content: ijekavian forms only (rijeka, mlijeko, vrijeme), never e
 
 Quoting a Montenegrin interface string inside English text is fine, for example: the button "Dalje" moves to the next question. URL path segments that pupils see in the address bar (`#/atlas`, `#/izvori`) count as content.
 
+## Git
+
+The user alone is responsible for every Git operation: staging, committing, branching, merging, rebasing, tagging, pushing, pulling, and opening or merging pull requests. Agents do not run commands that change the repository's history, branches, index or remotes unless the user explicitly asks for that operation in the current request; approval for one operation does not cover later ones. Read-only commands (`git status`, `git diff`, `git log`, `git show`) are fine. When explicit Git instructions are given, follow exactly those and nothing more.
+
 ## Checks
 
 Run `npm run check` before finishing a change; `npm run build` must also pass, since it stops on broken content. See `README.md` for every script and `docs/content.md` for the content rules.

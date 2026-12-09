@@ -8,6 +8,7 @@ import type { BiomeId } from '../content/types';
 import { expectNoAxeViolations } from '../test/axe';
 import { mockSystemTheme } from '../test/matchMedia';
 import { seeded } from '../test/random';
+import { REPOSITORY_URL } from './SourcesScreen';
 
 function go(hash: string) {
   act(() => {
@@ -169,5 +170,13 @@ describe('information pages', () => {
       );
     }
     await expectNoAxeViolations(container);
+  });
+
+  it('"Izvori" links to the source code repository', () => {
+    window.location.hash = '#/izvori';
+    render(<App />);
+    expect(
+      screen.getByRole('link', { name: 'github.com/Constantiner/biome-montenegrin' }),
+    ).toHaveAttribute('href', REPOSITORY_URL);
   });
 });

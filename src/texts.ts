@@ -153,6 +153,10 @@ export const t = {
       },
       { title: 'Wikimedia Commons', note: 'fotografije', url: 'https://commons.wikimedia.org/' },
     ],
+    codeTitle: 'Kod aplikacije',
+    codeText:
+      'Aplikacija je otvorenog koda, pod licencom MIT. Kod, tekstovi i spisak izmjena nalaze se na GitHubu:',
+    codeLink: 'github.com/Constantiner/biome-montenegrin',
   },
 
   notFound: 'Ova stranica ne postoji.',
