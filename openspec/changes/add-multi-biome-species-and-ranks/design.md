@@ -1,0 +1,220 @@
+# Design
+
+## Context
+
+See `proposal.md` for the motivation. What the code looks like today, as far as it shapes this change:
+
+- `Species` in `src/content/types.ts` has one `biome`, taken from the file it sits in (`content/species/<biome-id>.json`, 20 entries each, 240 in all). `flattenSpecies` in `src/content/catalog.ts` tags each entry with the file's biome.
+- `species.biome` is read in the catalog (`speciesOfBiome`), the draw (`src/quiz/draw.ts`), the round state (`Question.biome` in `src/quiz/reducer.ts`), `QuizScreen`, `ResultsScreen`, `SourcesScreen`, the atlas screens, and the route check in `src/App.tsx` (`findSpecies(id)?.biome === route.biomeId`).
+- A round is a pure state machine: `asking --choose--> answered --next--> asking`, then a repeat stage for missed species. One answer is one `BiomeId`.
+- `drawRound` takes unlearned species first (shuffled), then learned ones, cuts to 20 and shuffles again. Randomness is injected, so tests are repeatable.
+- `BiomePicker` renders twelve buttons; a click or a key (1–9, 0, Q, W) answers at once. Enter moves on after an answer.
+- Progress is a set of learned species ids under `biomi.progress.v1`.
+- The Content Security Policy forbids inline styles; biome colours come from `[data-biome]` selectors.
+- Pupil-facing text is Montenegrin (ijekavian, Latin script) in `src/texts.ts` and `content/`; everything else is English (`AGENTS.md`).
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- One species model that covers single-biome and multi-biome species, so the quiz, the atlas and the checks have no special cases beyond "how many biomes".
+- Keep the quiz logic pure and testable: judging an answer, deciding "learned" and drawing a round are functions with injected randomness.
+- Leave the single-biome question exactly as it is for the pupil.
+- Keep stored progress valid without a migration.
+
+**Non-Goals:**
+
+- Reclassifying existing species. Some current single-biome species (otter, badger, red deer, orca) could be argued into several biomes; they stay as they are.
+- Showing ranks to the pupil, or letting the pupil or teacher edit them in the app.
+- Partial points. The score stays a count of exact first answers.
+- Changes to themes, packaging or the Electron shell.
+
+## Decisions
+
+### 1. Data model: `biomes`, `primaryBiome`, `rank`
+
+`Species` becomes:
+
+```ts
+biomes: BiomeId[];              // one or more, in the fixed biome order
+primaryBiome: BiomeId | null;   // the only biome for single-biome species
+rank: number;                   // 1..10
+```
+
+The `biome` field is removed, not kept beside `biomes`. Every reader then fails to compile until it is updated, which is the safest way to find them all. Single-biome species get `primaryBiome` set to their only biome when the catalog is built, so the "learned" rule (primary ticked, nothing wrong) is one rule for both kinds.
+
+*Alternative considered:* keep `biome` as the primary and add `otherBiomes`. Rejected: species with no primary biome would need a fake one, and old code reading `biome` would keep compiling with wrong behaviour.
+
+### 2. Where the new species live
+
+A new file, `content/multi-biome-species.json`:
+
+```json
+{
+  "species": [
+    {
+      "id": "vuk",
+      "name": "Vuk",
+      "scientificName": "Canis lupus",
+      "animalClass": "sisar",
+      "biomes": ["tundra", "tajga", "listopadne-sume", "stepe"],
+      "primaryBiome": "tajga",
+      "rank": 10,
+      "explanation": "…",
+      "inMontenegro": true,
+      "habitatSource": { "title": "…", "url": "…" }
+    }
+  ]
+}
+```
+
+`primaryBiome` is left out when there is none. The twelve per-biome files keep their shape and only gain `rank` on each entry. The "20 per biome" check keeps counting those files only.
+
+*Alternative considered:* put each multi-biome species in the file of its primary biome with an extra `alsoIn` field. Rejected: species with no primary biome have no home, and the 20-per-biome count would need exceptions.
+
+### 3. Content check
+
+`src/content/validate.ts` gains, with English messages:
+
+- `rank` is a whole number from 1 to 10 on every species;
+- a multi-biome entry has two or more distinct, known biomes;
+- `primaryBiome`, when present, is one of `biomes`;
+- ids and scientific names are unique across the per-biome files and the new file together;
+- at least 30 multi-biome species, and every biome is listed by at least one;
+- photo, credit, licence, source, explanation length and language checks apply to the new species unchanged.
+
+The arctic wolf (`Canis lupus arctos`, tundra) and the wolf (`Canis lupus`) have different scientific names, so both stay.
+
+### 4. Ranking rubric
+
+Ranks are editorial. The rubric goes into `docs/content.md`:
+
+| Rank | Meaning |
+| ---- | ------- |
+| 10 | Flagship of its biome, the example a lesson on that biome starts with (polar bear, camel, lion, reindeer, wolf, brown bear) |
+| 8–9 | Well-known, typical example a teacher is likely to name |
+| 6–7 | Familiar animal, less emblematic of the biome |
+| 4–5 | Recognisable, rarely used as a class example |
+| 2–3 | Specialist example |
+| 1 | Obscure; included for variety |
+
+A species that lives in Montenegro goes one step up (never above 10), because local animals are more likely to come up in class. The textbook itself was not available, so the ranks follow the 9th-grade programme and general familiarity; see Open Questions.
+
+### 5. Judging an answer: one pure function
+
+```
+judge(species biomes, primary, ticked) -> 'exact' | 'almost' | 'wrong'
+
+  wrong ticked?            -> wrong
+  ticked == biomes         -> exact
+  primary != null          -> primary ticked ? almost : wrong
+  primary == null          -> at least one ticked ? almost : wrong
+```
+
+A second function decides "learned": `exact`, or `almost` when the species has a primary biome. A single-biome answer is a set of one, so it only ever yields `exact` or `wrong` and the single-biome behaviour does not change. Both functions live in `src/quiz/` next to the reducer; `App.tsx` keeps writing progress, now through the "learned" function instead of comparing two biome ids.
+
+### 6. Round state machine
+
+```
+single:  asking --choose(biome)--> answered --next--> ...
+multi:   asking --toggle(biome)*--> asking --check--> answered --next--> ...
+```
+
+- `Question` carries `biomes` and `primaryBiome`; state gains `ticked: BiomeId[]`, cleared on every new question.
+- `choose` is ignored for multi-biome questions; `toggle` and `check` are ignored for single-biome questions; `check` is ignored with nothing ticked.
+- `FirstAnswer` stores the ticked biomes and the outcome. Repeats are every first answer whose outcome is not `exact`.
+- `roundScore` counts `exact` first answers. The streak is derived from the tail of `firstAnswers`; no extra state.
+
+### 7. Drawing a round
+
+All in `drawRound`, still pure with injected randomness:
+
+1. **Eligible:** species with at least one biome among the chosen ones.
+2. **Weighted order:** each species gets the key `u^(1/rank)` with `u` from the injected random function; sorting by key, highest first, gives a weighted order without replacement (the Efraimidis–Spirakis method). With one slot and ranks 10 and 1 the odds are 10 to 1, which is what the spec scenario tests.
+3. **Review share:** review slots = `min(5, floor(learned eligible / 4))`. Dividing by four keeps a pupil who has learned only a handful of species from meeting the same ones every round. The remaining slots go to unlearned species; whichever group runs short is topped up from the other.
+4. **Mix cap:** walking the weighted order, a multi-biome species is skipped once 8 are in the round; skipped ones fill the round only if it would otherwise be short.
+5. **Shuffle** the final 20.
+
+*Alternative considered:* keep "unlearned strictly first" and use rank only to order them. Rejected: a learned rank 10 species would then not return until all of the roughly 275 species were learned, which is the opposite of "asked more often".
+
+### 8. Picker and question screen
+
+- `BiomePicker` gets a mode. Single mode is today's buttons. Multi mode renders native checkboxes inside labels, in the same rows, groups and order, with the same key badge, swatch and regional names, so the list does not jump between question kinds.
+- After "Provjeri" the rows reuse the existing marker classes (`is-right`, `is-wrong`, and the "tačan odgovor" mark for a missed biome) and add a "glavni biom" tag. Meaning never rests on colour alone: each state has an icon and a word.
+- The question text switches to "U kojim biomima živi?" with the hint (for example "Živi u 3 bioma. Označi sve."). "Provjeri" sits under the list; with nothing ticked it stays focusable and explains itself instead of being disabled, so keyboard and screen reader users are not left with a dead control.
+- Keyboard: biome keys toggle in multi mode; Enter checks when something is ticked, then moves on. Key repeat (`event.repeat`) is ignored for Enter, so a held key cannot jump over the feedback.
+- The verdict block gains the third state "Skoro!" with its own neutral-warm style, plus the list of all biomes with the primary marked and the streak note.
+- New pupil-facing strings go into `src/texts.ts` in ijekavian Latin script.
+
+### 9. Atlas, results and sources
+
+- `speciesOfBiome(id)` returns species whose `biomes` include `id`: the 20 single-biome ones first, then multi-biome ones, which carry a small "više bioma" mark on their card.
+- The species route `#/atlas/<biome>/<species>` is valid for any biome the species lists, so "close" returns to the biome the pupil came from. Links from results and sources use the primary biome, or the first listed biome when there is none.
+- The species page lists all biomes as links, the primary tagged "glavni biom".
+- `ResultsScreen` lists every non-exact first answer with all biomes of the species.
+- `SourcesScreen` keeps its per-biome sections for single-biome species and adds one section for multi-biome species, each line showing the species, all its biomes with the primary marked, and its source.
+- `StartScreen` shows "learned / total" next to each biome, counting a multi-biome species in each of its biomes.
+
+### 10. Candidate species
+
+About 36 candidates, to be confirmed one by one against Animal Diversity Web (ADW) habitat tags, or the IUCN (International Union for Conservation of Nature) Red List or Wikipedia where ADW has no page, exactly as for the existing species. Biomes and primaries below are the starting point, not the final word; a candidate that fails verification or has no usable photo is replaced.
+
+| Species | Biomes (primary in bold) |
+| ------- | ------------------------ |
+| Wolf *Canis lupus* | **tajga**, tundra, listopadne-sume, stepe |
+| Brown bear *Ursus arctos* | **tajga**, listopadne-sume, visokoplaninski, tundra |
+| Red fox *Vulpes vulpes* | **listopadne-sume**, tajga, stepe, mediteranski |
+| Wild boar *Sus scrofa* | **listopadne-sume**, mediteranski |
+| Eurasian lynx *Lynx lynx* | **tajga**, listopadne-sume, visokoplaninski |
+| European hare *Lepus europaeus* | **stepe**, listopadne-sume, mediteranski |
+| Hedgehog *Erinaceus roumanicus* | **listopadne-sume**, mediteranski |
+| Red squirrel *Sciurus vulgaris* | tajga, listopadne-sume (none) |
+| Stoat *Mustela erminea* | tundra, tajga, listopadne-sume, visokoplaninski (none) |
+| Golden jackal *Canis aureus* | mediteranski, stepe, savane (none) |
+| Coyote *Canis latrans* | **stepe**, pustinje, listopadne-sume |
+| Leopard *Panthera pardus* | **savane**, tropske-kisne-sume |
+| Tiger *Panthera tigris* | **tropske-kisne-sume**, tajga, listopadne-sume |
+| Jaguar *Panthera onca* | **tropske-kisne-sume**, savane |
+| Puma *Puma concolor* | visokoplaninski, tropske-kisne-sume, pustinje, tajga (none) |
+| Chimpanzee *Pan troglodytes* | **tropske-kisne-sume**, savane |
+| African buffalo *Syncerus caffer* | **savane**, tropske-kisne-sume |
+| Red kangaroo *Osphranter rufus* | **pustinje**, savane |
+| Guanaco *Lama guanicoe* | visokoplaninski, stepe, pustinje (none) |
+| Harbour seal *Phoca vitulina* | **mora-i-okeani**, polarne-oblasti |
+| Golden eagle *Aquila chrysaetos* | **visokoplaninski**, tundra, stepe |
+| Peregrine falcon *Falco peregrinus* | tundra, visokoplaninski, mediteranski (none) |
+| Raven *Corvus corax* | tundra, tajga, visokoplaninski, pustinje (none) |
+| Eagle owl *Bubo bubo* | listopadne-sume, tajga, mediteranski, visokoplaninski (none) |
+| White stork *Ciconia ciconia* | **kopnene-vode**, stepe, savane |
+| White-tailed eagle *Haliaeetus albicilla* | kopnene-vode, mora-i-okeani (none) |
+| Mallard *Anas platyrhynchos* | **kopnene-vode**, tundra |
+| Arctic tern *Sterna paradisaea* | tundra, polarne-oblasti, mora-i-okeani (none) |
+| Barn swallow *Hirundo rustica* | stepe, savane (none) |
+| Nose-horned viper *Vipera ammodytes* | **mediteranski**, listopadne-sume |
+| Adder *Vipera berus* | tajga, listopadne-sume, visokoplaninski (none) |
+| Grass snake *Natrix natrix* | **kopnene-vode**, listopadne-sume |
+| Common toad *Bufo bufo* | **listopadne-sume**, kopnene-vode, tajga |
+| Atlantic salmon *Salmo salar* | mora-i-okeani, kopnene-vode (none) |
+| European eel *Anguilla anguilla* | kopnene-vode, mora-i-okeani (none) |
+| Honey bee *Apis mellifera* | listopadne-sume, stepe, mediteranski (none) |
+
+Together these cover all twelve biomes.
+
+## Risks / Trade-offs
+
+- **Ranks are a judgement call** → the rubric is documented, ranks are one number per entry in plain JSON, and the weighting is the only thing that reads them, so corrections are a content edit with no code change.
+- **"Which biomes" is fuzzier than "which biome"; a pupil may feel an answer was marked unfairly** → list a biome only when the species regularly breeds or feeds there, keep lists short (two to four biomes), require the source to support every listed biome, and say in the explanation why the animal lives in each.
+- **ADW often cannot tell steppe from savanna or deciduous forest from taiga** (known from the first round of content work) → the species' range decides, as documented in `docs/content.md`; uncertain candidates are dropped, not forced.
+- **Multi-biome questions are harder and could discourage** → the count hint, the "Skoro!" outcome, the learned-through-primary rule and the cap of 8 per round all soften this.
+- **The review share slows first exposure to new species slightly** (up to 5 of 20 slots) → accepted; it is what makes high ranks "asked more often", and it only applies once enough species are learned.
+- **Removing `Species.biome` touches many files at once** → intended; the compiler lists every reader. Tasks order the work so the model, catalog and checks land first and are green before the screens change.
+- **About 36 more photos** → same pipeline (`npm run content:images`) and the same by-eye review on the development-only review page; the desktop app grows by a few megabytes.
+- **Enter both checks and moves on** → key repeat is ignored and the feedback takes focus, so two deliberate presses are needed.
+
+## Migration Plan
+
+No data migration. Stored progress is a list of species ids, all of which stay valid; new species simply start unlearned. Rollback is a revert of the change; progress entries for the new species ids would then be ignored, because unknown ids are never counted.
+
+## Open Questions
+
+- The 9th-grade biology textbook was not available. If photos of its biome pages, or the teacher's list of animals, become available, ranks should be adjusted to match. This changes only `rank` values in content files.
