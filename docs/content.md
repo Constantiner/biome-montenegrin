@@ -135,6 +135,14 @@ Options: `--only <id>` handles one species; `--refresh` downloads existing photo
 
 Every photo is checked by eye on the review page (in development: `npm run dev`, then the address `#/pregled-fotografija`). If a photo shows the wrong species, a drawing, a skull or a museum specimen, put another file name in `commonsFile` and run `npm run content:images -- --only <id> --refresh`. The longer side of a photo must be at least 600 pixels, so that it is sharp when opened in full; choose a file at least 960 pixels wide.
 
+### Illustrations
+
+A scientific illustration may replace a photograph only when no photograph on Wikimedia Commons with an allowed licence shows the whole animal recognisably. Each one is listed here with its reason:
+
+| Species                           | File                          | Reason                                                                                                                      |
+| --------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Bowhead whale (`grenlandski-kit`) | `Balaena mysticetus NOAA.jpg` | Commons photographs show only a tail, a skeleton, a dead whale or a tiny whale seen from the air (checked 10 December 2026) |
+
 ### Framing a photo
 
 Every photo is shown in a 3:2 frame. The frame is for recognising the animal, not for composition, so choose the framing that shows the most of the animal at the largest size:

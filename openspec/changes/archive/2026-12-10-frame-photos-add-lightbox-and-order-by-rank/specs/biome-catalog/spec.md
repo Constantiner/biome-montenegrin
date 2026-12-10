@@ -46,3 +46,20 @@ The longer side of every photo file SHALL be at least 600 pixels. The catalog SH
 #### Scenario: Size is recorded
 - **WHEN** the catalog is checked
 - **THEN** every photo has a recorded width and height equal to those of its file
+
+## MODIFIED Requirements
+
+### Requirement: Photos are real, credited and correctly licensed
+Every photo SHALL be a real photograph of the named species under a licence that permits redistribution. The catalog SHALL record the author, the licence and the source link of every photo. A scientific illustration of the species MAY take the place of a photograph only when no photograph with an allowed licence on Wikimedia Commons shows the whole animal recognisably; such a species SHALL be listed, with the reason, under "Illustrations" in `docs/content.md`.
+
+#### Scenario: Credit data is complete
+- **WHEN** the catalog is checked
+- **THEN** every photo has an author, a licence name and a source link
+
+#### Scenario: Unusable licence is rejected
+- **WHEN** a candidate photo has no licence that permits redistribution
+- **THEN** it is not used
+
+#### Scenario: Illustration where no photograph shows the animal
+- **WHEN** the only Commons photographs of the bowhead whale show a tail, a skeleton or a tiny whale seen from the air
+- **THEN** a public-domain scientific illustration may be used, and the bowhead whale is listed under "Illustrations" in `docs/content.md`
