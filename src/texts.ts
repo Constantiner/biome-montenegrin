@@ -158,6 +158,18 @@ export const t = {
     showTranslation: 'Prikaži prevod',
   },
 
+  lightbox: {
+    /** Name of the button that opens a photo in full; also the name of the lightbox. */
+    open: (name: string) => `Uvećaj fotografiju: ${name}`,
+    label: (name: string) => `Fotografija: ${name}`,
+    previous: 'Prethodna fotografija',
+    next: 'Sljedeća fotografija',
+    navLabel: 'Prethodna i sljedeća fotografija',
+    position: (n: number, total: number) => `${n} / ${total}`,
+    positionLabel: (n: number, total: number) => `Fotografija ${n} od ${total}`,
+    close: 'Zatvori',
+  },
+
   meet: {
     title: 'Upoznaj životinje',
     startHint: 'Pogledaj životinje izabranih bioma jednu po jednu, bez pitanja i bez bodova.',

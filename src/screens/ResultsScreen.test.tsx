@@ -41,7 +41,7 @@ describe('ResultsScreen', () => {
     expect(items).toHaveLength(3);
     expect(items[0]).toHaveTextContent('Stepe');
     expect(items[0]).not.toHaveTextContent('glavni biom');
-    expect(items[1]).toHaveTextContent(/Tundra.*Tajga.*glavni biom.*Listopadne/);
+    expect(items[1]).toHaveTextContent(/Tajga.*glavni biom.*Tundra.*Listopadne/);
     // No primary biome: no tag.
     expect(items[2]).toHaveTextContent(/Tundra.*Tajga.*Pustinje/);
     expect(items[2]).not.toHaveTextContent('glavni biom');

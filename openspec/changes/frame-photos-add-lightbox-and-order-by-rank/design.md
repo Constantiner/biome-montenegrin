@@ -76,7 +76,7 @@ A small pure function reads the size from the bytes of a JPEG file (it scans for
 
 ### 6. The lightbox is a native `<dialog>` opened with `showModal()`
 
-One `Lightbox` component. The browser then provides the focus trap, makes the page behind inert, closes on Escape (the `cancel` event) and draws the backdrop. A press on the backdrop is a click whose target is the dialog element itself. The dialog has `aria-labelledby` pointing at the species name; the caption is a live region so stepping announces the new name.
+One `Lightbox` component. The browser then provides the focus trap, makes the page behind inert and closes on Escape (the `cancel` event). The dialog fills the window with an opaque dark background, because a translucent one let the page show through behind the controls. A press on the dark area outside the photo and its controls is a click whose target is the dialog element itself. The dialog is named "Fotografija: <name>" with `aria-label`; the caption is a live region so stepping announces the new name.
 
 Contents, top to bottom: the image (`max-width: 100%`, a `max-height` that leaves room for the caption, natural size as the upper limit), then the name, the Latin name, the translated names or the "Prikaži prevod" button, the credit when allowed, and the controls: previous, position, next, "Zatvori". Controls are at least 44 by 44 pixels. Transitions are fades only, and none under reduced motion.
 
@@ -84,15 +84,15 @@ Contents, top to bottom: the image (`max-width: 100%`, a `max-height` that leave
 
 ### 7. Each screen owns the lightbox state through one hook
 
-A hook, `useLightbox(species[])`, holds which species is open (or none) and the set of species whose photo failed to load, and returns: the props for the `Lightbox`, an `open(id)` function, and an `onPhotoError(id)` function. The screen passes its list in page order (one species for a question, a species page or "Upoznaj životinje"; four for a reverse question; the grid's list for a biome page). Stepping moves through that list and skips failed photos; a failed photo gets no enlarge control.
+A hook, `useLightbox(species[], pageKey)`, holds which species is open (or none) and the set of species whose photo failed to load, and returns: the props for the `Lightbox`, an `open(id)` function, and an `onPhotoError(id)` function. The screen passes its list in page order (one species for a question, a species page or "Upoznaj životinje"; four for a reverse question; the grid's list for a biome page). Stepping moves through that list and skips failed photos; a failed photo gets no enlarge control.
 
-The open state is tied to the page it was opened for with the pattern already used for reveals ("open for this key"), so no effect resets state.
+The open state is tied to the page it was opened for with the pattern already used for reveals ("open for this key"): `pageKey` names the question, species or biome, so no effect resets state.
 
 On close, the hook focuses the control of the species shown last and scrolls it into view (`block: 'nearest'`, no smooth scrolling under reduced motion). Controls are found by a `data-enlarge` attribute holding the species id.
 
 ### 8. The translation state is lifted to the screens
 
-`RevealNames` stops owning its state where a lightbox needs it. `QuizScreen`, `SpeciesScreen` and `MeetScreen` hold "revealed for this question or species", in the same way `BiomeScreen` already holds "revealed for this biome", and pass `revealed` and `onReveal` to both the page's names and the lightbox. `ReverseQuiz` already has this state. A reveal in the lightbox therefore is a reveal on the page, and it ends when the page's own state ends (next question, next species, another biome).
+`RevealNames` stops owning its state where a lightbox needs it. Since every screen then owns the state, `RevealNames` is removed and its two parts remain: `RevealButton` ("Prikaži prevod") and `TranslatedNames` (the Russian and English names, which take focus when they replace the button). `QuizScreen`, `SpeciesScreen` and `MeetScreen` hold "revealed for this question or species", in the same way `BiomeScreen` already holds "revealed for this biome", and pass `revealed` and `onReveal` to both the page's names and the lightbox. `ReverseQuiz` already has this state. A reveal in the lightbox therefore is a reveal on the page, and it ends when the page's own state ends (next question, next species, another biome).
 
 Pages move focus when names are revealed (to the names, or to the first card of the grid). Those moves are skipped while a dialog is open, so focus stays on the names inside the lightbox.
 
@@ -125,6 +125,8 @@ Starting lists from the exploration, to be re-measured:
 - **Whole**: Weddell seal, sea otter, huchen, emperor penguin, Iberian magpie.
 - **Check again**: harpy eagle, whale shark, spider monkey, steppe eagle.
 
+Outcome of the curation (checked on 10 December 2026): positions for the 15 photos of the position list plus the steppe eagle, spider monkey, tawny owl and Canada lynx; `"whole"` for the five photos of the whole list plus the harpy eagle (its 960×336 photo lost the wingtips), the emperor dragonfly and the replaced bowhead whale; the whale shark keeps the centre crop. The filter also lists 4:3 photos, which nearly all work with the centre crop. For the bowhead whale no Commons photo shows the whole animal (only tails, skeletons, or a tiny whale from the air), so the replacement is a public-domain NOAA illustration.
+
 Replacements (10 species): steppe grasshopper, bird of paradise, crayfish (not recognisable); Eurasian lynx, polar bear, chiru, dorcas gazelle, bowhead whale, seahorse, olm (under 600 pixels). For each: pick a Wikimedia Commons file with an allowed licence, at least 960 pixels wide, close to 3:2 where possible, showing the whole animal clearly; set `commonsFile`; run `npm run content:images -- --only <id> --refresh`; review. If no suitable file exists for a species, stop and ask the user instead of lowering the rule.
 
 ## Risks / Trade-offs
@@ -132,7 +134,7 @@ Replacements (10 species): steppe grasshopper, bird of paradise, crayfish (not r
 - [The test environment (jsdom) may not implement `showModal()` and does not make the page inert] → Add a small stub in the test setup that sets and removes the `open` attribute; test the component's own logic (contents, stepping, shared reveal, guards) in Vitest, and the browser-provided parts (focus trap, Escape, backdrop press, focus return) by hand in the browser and the packaged app, recorded in the README manual checks.
 - [The style-object approach could be blocked by the policy in some environment] → Verified early in the task list against the built web app and the packaged app; decision 3 names the fallback.
 - [A replaced photo keeps a framing made for the old one] → The image script warns, the review page shows it, and the content check catches the case where the new photo no longer needs a position.
-- [The enlarge button covers a corner of a small card photo] → It is semi-transparent until hovered or focused, and sits in a corner; the animal's head is at the top centre in positioned crops.
+- [The enlarge button covers a corner of a small card photo] → Its 44-pixel target is drawn as a smaller semi-transparent disc that darkens when hovered or focused, and sits in the corner; the animal's head is at the top centre in positioned crops.
 - [Twenty more tab stops on a biome page] → Accepted: every action must be reachable by keyboard, and the button follows its own card in the tab order.
 - [Existing tests assert the old biome order and the old grid order] → Expected failures; they are updated in the ordering task group, which lands first.
 - [No suitable replacement photo for a rare species such as the chiru or the olm] → Stop and ask; the user decides between a smaller photo with a recorded exception and another choice.

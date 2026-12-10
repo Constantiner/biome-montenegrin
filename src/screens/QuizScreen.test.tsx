@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useReducer } from 'react';
 import { describe, expect, it } from 'vitest';
-import { findSpecies } from '../content/catalog';
+import { catalog, findSpecies } from '../content/catalog';
 import { quizReducer, startRound, type Question } from '../quiz/reducer';
 import { expectNoAxeViolations } from '../test/axe';
 import { t } from '../texts';
@@ -107,10 +107,13 @@ const WOLF_FIRST = [question('vuk'), question('sajga')];
 describe('QuizScreen, multi-biome question', () => {
   it('asks in which biomes, says how many, and offers checkboxes and "Provjeri"', async () => {
     const { container } = render(<Harness questions={WOLF_FIRST} />);
-    expect(wolf?.biomes).toEqual(['tundra', 'tajga', 'listopadne-sume']);
+    expect(wolf?.biomes).toEqual(['tajga', 'tundra', 'listopadne-sume']);
     expect(screen.getByText('U kojim biomima živi?')).toBeInTheDocument();
     expect(screen.getByText(/Živi u 3 bioma\./)).toBeInTheDocument();
     expect(screen.getAllByRole('checkbox')).toHaveLength(12);
+    // The answers keep the fixed biome order, whatever the species' primary biome.
+    const answerNames = screen.getAllByRole('checkbox').map((c) => c.closest('label')?.textContent);
+    catalog.biomes.forEach((b, i) => expect(answerNames[i]).toContain(b.name));
     expect(screen.getByRole('group', { name: 'Izaberi biom' })).toHaveAccessibleDescription(
       /Živi u 3 bioma/,
     );
@@ -133,13 +136,13 @@ describe('QuizScreen, multi-biome question', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Provjeri' }));
     expect(screen.getByRole('heading', { level: 2, name: /Tačno\./ })).toHaveFocus();
     const biomesLine = container.querySelector('.feedback__biomes');
-    expect(biomesLine).toHaveTextContent(/Tundra, Tajga, Listopadne šume/);
+    expect(biomesLine).toHaveTextContent(/Tajga, Tundra, Listopadne šume/);
     expect(biomesLine).toHaveTextContent(/Glavni biom: Tajga\./);
     expect(screen.getByRole('checkbox', { name: /^Tajga/ }).closest('label')).toHaveTextContent(
       'glavni biom',
     );
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Tačno. Biomi: Tundra, Tajga, Listopadne šume umjerenog pojasa. Glavni biom: Tajga.',
+      'Tačno. Biomi: Tajga, Tundra, Listopadne šume umjerenog pojasa. Glavni biom: Tajga.',
     );
     expect(screen.queryByRole('button', { name: 'Provjeri' })).not.toBeInTheDocument();
     await expectNoAxeViolations(container);
@@ -155,7 +158,7 @@ describe('QuizScreen, multi-biome question', () => {
     expect(screen.getByRole('checkbox', { name: /^Listopadne/ }).closest('label')).toHaveClass(
       'is-missed',
     );
-    expect(screen.getByRole('status')).toHaveTextContent(/^Skoro! Biomi: Tundra, Tajga/);
+    expect(screen.getByRole('status')).toHaveTextContent(/^Skoro! Biomi: Tajga, Tundra/);
   });
 
   it('a wrong biome ticked: "Netačno", the wrong one marked red', async () => {
@@ -244,14 +247,16 @@ describe('QuizScreen, reverse question', () => {
     );
     const group = screen.getByRole('group', { name: 'Izaberi životinju' });
     expect(group).toHaveAccessibleDescription(/Tundra/);
-    expect(within(group).getAllByRole('button')).toHaveLength(4);
+    expect(container.querySelectorAll('.species-option')).toHaveLength(4);
+    // Each card also has its own button that opens the photo.
+    expect(within(group).getAllByRole('button', { name: /^Uvećaj fotografiju/ })).toHaveLength(4);
     expect(container.querySelectorAll('.species-option img')).toHaveLength(4);
     await expectNoAxeViolations(container);
   });
 
   it('right answer: marked "Tačno", biomes under every species, the explanation, and announced', async () => {
     const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
-    await userEvent.click(screen.getByRole('button', { name: /Sjeverni jelen/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Sjeverni jelen/ }));
     expect(screen.getByRole('heading', { level: 2, name: /Tačno\./ })).toHaveFocus();
     for (const li of container.querySelectorAll('[data-option]'))
       expect(li.querySelector('.species-choice__biomes')).not.toBeNull();
@@ -346,5 +351,105 @@ describe('QuizScreen, Russian and English names', () => {
     await userEvent.keyboard('2');
     await userEvent.keyboard('{Enter}');
     expect(container.querySelector('.translated-names')).toBeNull();
+  });
+});
+
+describe('QuizScreen, photo lightbox', () => {
+  const openPhoto = () =>
+    userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Sajga' }));
+
+  it('pressing the photo opens the lightbox and gives no answer; no credit before the answer', async () => {
+    render(<Harness />);
+    await openPhoto();
+    const dialog = screen.getByRole('dialog', { name: 'Fotografija: Sajga' });
+    expect(dialog).toHaveTextContent('Sajga');
+    expect(dialog).not.toHaveTextContent('Foto:');
+    expect(dialog).not.toHaveTextContent('Stepe');
+    expect(
+      screen.queryByRole('heading', { level: 2, name: /Tačno|Netačno/ }),
+    ).not.toBeInTheDocument();
+    fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Uvećaj fotografiju: Sajga' })).toHaveFocus();
+  });
+
+  it('while it is open, biome keys and Enter do nothing', async () => {
+    render(<Harness />);
+    await openPhoto();
+    fireEvent.keyDown(window, { key: '4' });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(
+      screen.queryByRole('heading', { level: 2, name: /Tačno|Netačno/ }),
+    ).not.toBeInTheDocument();
+    expect(document.querySelector('.is-right, .is-wrong')).toBeNull();
+  });
+
+  it('shares the translation with the question, which the next question starts without', async () => {
+    render(<Harness />);
+    await openPhoto();
+    await userEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Prikaži prevod' }),
+    );
+    expect(
+      within(screen.getByRole('dialog')).getByText(saiga?.names.en ?? '?'),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
+    expect(screen.getByText(saiga?.names.en ?? '?')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Prikaži prevod' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /Stepe/ }));
+    await openPhoto();
+    expect(screen.getByRole('dialog')).toHaveTextContent('Foto:');
+    await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Dalje' }));
+    expect(screen.queryByText(findSpecies('bizon')?.names.en ?? '?')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /Uvećaj fotografiju/ }));
+    expect(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Prikaži prevod' }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe('QuizScreen, reverse question photo lightbox', () => {
+  it('the enlarge button chooses no species; the lightbox steps through the four, without credit or biome', async () => {
+    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Lav' }));
+    expect(screen.queryByRole('heading', { level: 2, name: /Tačno|Netačno/ })).toBeNull();
+    const dialog = screen.getByRole('dialog');
+    expect(screen.getByText('Fotografija 1 od 4')).toBeInTheDocument();
+    expect(dialog).not.toHaveTextContent('Foto:');
+    expect(dialog).not.toHaveTextContent('Savane');
+    // Keys 1 to 4 belong to the page, which waits while the lightbox is open.
+    fireEvent.keyDown(window, { key: '2' });
+    expect(screen.queryByRole('heading', { level: 2, name: /Tačno|Netačno/ })).toBeNull();
+    for (const name of ['Sjeverni jelen', 'Jednogrba kamila', 'Bornejski orangutan']) {
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Sljedeća fotografija' }));
+      expect(dialog).toHaveTextContent(name);
+    }
+    await userEvent.click(within(dialog).getByRole('button', { name: /Zatvori/ }));
+    expect(
+      screen.getByRole('button', { name: 'Uvećaj fotografiju: Bornejski orangutan' }),
+    ).toHaveFocus();
+    await expectNoAxeViolations(container);
+
+    // Closed: the keys work again.
+    fireEvent.keyDown(window, { key: '2' });
+    expect(screen.getByRole('heading', { level: 2, name: /Tačno\./ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Lav' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Foto:');
+  });
+
+  it('names revealed for the question show in the lightbox, and a reveal there shows them on the cards', async () => {
+    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Lav' }));
+    const dialog = screen.getByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
+    expect(within(dialog).getByText('Lion')).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Sljedeća fotografija' }));
+    expect(
+      within(dialog).getByText(findSpecies('sjeverni-jelen')?.names.en ?? '?'),
+    ).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: /Zatvori/ }));
+    expect(container.querySelectorAll('.species-choice__names')).toHaveLength(4);
   });
 });

@@ -222,7 +222,8 @@
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Proteus anguinus",
         "url": "https://animaldiversity.org/accounts/Proteus_anguinus/"
-      }
+      },
+      "commonsFile": "Protée anguillard (Proteus anguinus).jpg"
     },
     {
       "id": "aksolotl",
@@ -261,6 +262,7 @@
     },
     {
       "id": "glavatica",
+      "photoFrame": "whole",
       "name": "Glavatica",
       "names": {
         "ru": "Мраморная форель",
@@ -326,10 +328,12 @@
       "habitatSource": {
         "title": "IUCN Crvena lista: Austropotamobius torrentium",
         "url": "https://www.iucnredlist.org/search?query=Austropotamobius%20torrentium&searchType=species"
-      }
+      },
+      "commonsFile": "Steinkrebs1.jpg"
     },
     {
       "id": "carski-vilin-konjic",
+      "photoFrame": "whole",
       "name": "Veliki car (vilin konjic)",
       "names": {
         "ru": "Дозорщик-император",

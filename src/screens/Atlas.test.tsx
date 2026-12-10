@@ -2,7 +2,7 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
-import { catalog, findSpecies, speciesOfBiome } from '../content/catalog';
+import { atlasSpecies, catalog, findSpecies, speciesOfBiome } from '../content/catalog';
 import { expectNoAxeViolations } from '../test/axe';
 import { mockSystemTheme } from '../test/matchMedia';
 import { answerAndNext } from '../test/quiz';
@@ -152,11 +152,11 @@ describe('atlas', () => {
     const term = screen.getByText('Biomi', { selector: 'dt' });
     const biomes = within(term.nextElementSibling as HTMLElement).getAllByRole('listitem');
     expect(biomes.map((li) => li.textContent)).toEqual([
-      ' Tundra',
       ' Tajgaglavni biom',
+      ' Tundra',
       ' Listopadne šume umjerenog pojasa',
     ]);
-    expect(within(biomes[1] as HTMLElement).getByRole('link', { name: 'Tajga' })).toHaveAttribute(
+    expect(within(biomes[0] as HTMLElement).getByRole('link', { name: 'Tajga' })).toHaveAttribute(
       'href',
       '#/atlas/tajga',
     );
@@ -273,7 +273,7 @@ describe('information pages', () => {
     const multi = catalog.species.filter((s) => s.biomes.length > 1);
     expect(container.querySelectorAll('[data-multi-source]')).toHaveLength(multi.length);
     const wolf = container.querySelector('[data-multi-source="vuk"]');
-    expect(wolf).toHaveTextContent(/Vuk \(Tundra, Tajgaglavni biom, Listopadne/);
+    expect(wolf).toHaveTextContent(/Vuk \(Tajgaglavni biom, Tundra, Listopadne/);
     // Under the biome headings, only single-biome species are listed.
     const tundra = screen.getByRole('region', { name: 'Tundra' });
     expect(tundra).not.toHaveTextContent('Vuk');
@@ -285,5 +285,83 @@ describe('information pages', () => {
     expect(
       screen.getByRole('link', { name: 'github.com/Constantiner/biome-montenegrin' }),
     ).toHaveAttribute('href', REPOSITORY_URL);
+  });
+});
+
+describe('species page, photo lightbox', () => {
+  it('opens the whole photo with names and credit, and returns focus to the photo', async () => {
+    window.location.hash = '#/atlas/tundra/vuk';
+    const { container } = render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Vuk' }));
+    const dialog = screen.getByRole('dialog', { name: 'Fotografija: Vuk' });
+    expect(dialog).toHaveTextContent('Canis lupus');
+    expect(dialog).toHaveTextContent('Foto:');
+    expect(dialog).not.toHaveTextContent('Tajga');
+    expect(within(dialog).queryByRole('button', { name: 'Sljedeća fotografija' })).toBeNull();
+    await expectNoAxeViolations(container);
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
+    await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
+    expect(screen.getByRole('button', { name: 'Uvećaj fotografiju: Vuk' })).toHaveFocus();
+    expect(screen.getByText('Wolf')).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/atlas/tundra/vuk');
+  });
+});
+
+describe('biome page, photo lightbox', () => {
+  it('opens a card photo without leaving the page, steps in grid order and shares the translation', async () => {
+    window.location.hash = '#/atlas/tundra';
+    const { container } = render(<App />);
+    const list = atlasSpecies('tundra');
+    const [first, second, third] = list;
+    if (!first || !second || !third) throw new Error('too few species');
+
+    await userEvent.click(
+      screen.getByRole('button', { name: `Uvećaj fotografiju: ${first.name}` }),
+    );
+    expect(window.location.hash).toBe('#/atlas/tundra');
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent(first.name);
+    expect(screen.getByText(`Fotografija 1 od ${list.length}`)).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Sljedeća fotografija' }));
+    expect(dialog).toHaveTextContent(third.name);
+    expect(screen.getByText(`Fotografija 3 od ${list.length}`)).toBeInTheDocument();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
+    expect(within(dialog).getByText(third.names.en)).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: /Zatvori/ }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `Uvećaj fotografiju: ${third.name}` })).toHaveFocus();
+    // The reveal holds for the whole grid, as the button above it would.
+    expect(container.querySelectorAll('.species-card__names')).toHaveLength(list.length);
+    expect(container.querySelector('.biome__translate')).toBeNull();
+  });
+
+  it('the card link still opens the species page', async () => {
+    window.location.hash = '#/atlas/tundra';
+    const { container } = render(<App />);
+    const first = atlasSpecies('tundra')[0];
+    const link = container.querySelector(`[data-species="${first?.id}"] a`) as HTMLElement;
+    expect(link).toHaveTextContent(first?.name ?? '?');
+    await userEvent.click(link);
+    expect(window.location.hash).toBe(`#/atlas/tundra/${first?.id}`);
+  });
+
+  it('a photo that fails to load has no enlarge button and the card still works', async () => {
+    window.location.hash = '#/atlas/tundra';
+    const { container } = render(<App />);
+    const first = atlasSpecies('tundra')[0];
+    const card = container.querySelector(`[data-species="${first?.id}"]`) as HTMLElement;
+    act(() => {
+      card.querySelector('img')?.dispatchEvent(new Event('error'));
+    });
+    expect(card.querySelector('.photo--missing')).not.toBeNull();
+    expect(
+      within(card).queryByRole('button', { name: /Uvećaj fotografiju/ }),
+    ).not.toBeInTheDocument();
+    expect(within(card).getByRole('link')).toHaveAttribute('href', `#/atlas/tundra/${first?.id}`);
   });
 });

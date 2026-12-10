@@ -1,12 +1,15 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { catalog, getBiome } from '../content/catalog';
 import { isMultiBiome, type Species } from '../content/types';
 import { Credit } from '../components/Credit';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { Photo } from '../components/Photo';
-import { RevealNames } from '../components/RevealNames';
+import { Lightbox } from '../components/Lightbox';
+import { RevealButton, TranslatedNames } from '../components/RevealNames';
+import { useLightbox } from '../components/useLightbox';
 import { navigate, type Route } from '../router';
 import { t } from '../texts';
+import { isDialogOpen } from '../components/dialog';
 import { isTyping } from './QuizScreen';
 
 interface Props {
@@ -36,7 +39,15 @@ export function MeetScreen({ list, position, routeFor, context, back, end }: Pro
   // Left and right arrows move; a held key is ignored so species are not skipped unseen.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat || isTyping(e.target))
+      if (
+        isDialogOpen() ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.shiftKey ||
+        e.repeat ||
+        isTyping(e.target)
+      )
         return;
       const to = e.key === 'ArrowRight' ? n + 1 : e.key === 'ArrowLeft' ? n - 1 : 0;
       if (to < 1 || to > total) return;
@@ -53,6 +64,12 @@ export function MeetScreen({ list, position, routeFor, context, back, end }: Pro
     </p>
   );
   const species = list[n - 1];
+  const pageKey = species?.id ?? '';
+  // The species whose Russian and English names are revealed, on the page and in the lightbox.
+  const [revealedFor, setRevealedFor] = useState<string | null>(null);
+  const revealed = revealedFor === pageKey;
+  const reveal = () => setRevealedFor(pageKey);
+  const lightbox = useLightbox(species ? [species] : [], pageKey);
   if (!species) {
     return (
       <div className="meet">
@@ -77,12 +94,22 @@ export function MeetScreen({ list, position, routeFor, context, back, end }: Pro
           <span className="visually-hidden">{t.meet.positionLabel(n, total)}</span>
         </span>
       </p>
-      <Photo key={species.id} species={species} className="meet__photo" />
+      <Photo
+        key={species.id}
+        species={species}
+        className="meet__photo"
+        onOpen={() => lightbox.open(species.id)}
+        onError={() => lightbox.onPhotoError(species.id)}
+      />
       <h1 className="meet__name">{species.name}</h1>
       <p className="meet__scientific">
         <i lang="la">{species.scientificName}</i>
       </p>
-      <RevealNames key={`names-${species.id}`} names={species.names} />
+      {revealed ? (
+        <TranslatedNames key={`names-${species.id}`} names={species.names} focus />
+      ) : (
+        <RevealButton onReveal={reveal} />
+      )}
       <ul className="species__biomes meet__biomes">
         {species.biomes.map((id) => (
           <li key={id}>
@@ -124,6 +151,9 @@ export function MeetScreen({ list, position, routeFor, context, back, end }: Pro
         </div>
       )}
       <p className="quiz__keys">{t.meet.keyboardHint}</p>
+      {lightbox.props && (
+        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit />
+      )}
     </article>
   );
 }

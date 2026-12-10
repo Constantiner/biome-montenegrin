@@ -1,23 +1,24 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeViolations } from '../test/axe';
-import { RevealNames } from './RevealNames';
+import { RevealButton, TranslatedNames } from './RevealNames';
 
 const WOLF = { ru: 'Волк', en: 'Wolf' };
 
-describe('RevealNames', () => {
-  it('hides the names until "Prikaži prevod" is pressed', async () => {
-    const { container } = render(<RevealNames names={WOLF} />);
-    expect(screen.queryByText('Волк')).not.toBeInTheDocument();
-    expect(screen.queryByText('Wolf')).not.toBeInTheDocument();
+describe('RevealButton', () => {
+  it('is named "Prikaži prevod" and reports the press', async () => {
+    const onReveal = vi.fn();
+    const { container } = render(<RevealButton onReveal={onReveal} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    expect(onReveal).toHaveBeenCalledOnce();
     await expectNoAxeViolations(container);
   });
+});
 
-  it('shows both names with their languages and no labels, and takes focus', async () => {
-    const { container } = render(<RevealNames names={WOLF} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+describe('TranslatedNames', () => {
+  it('shows both names with their languages and no labels, and takes focus when asked', async () => {
+    const { container } = render(<TranslatedNames names={WOLF} focus />);
     expect(screen.getByText('Волк')).toHaveAttribute('lang', 'ru');
     expect(screen.getByText('Wolf')).toHaveAttribute('lang', 'en');
     const names = container.querySelector('.translated-names');
@@ -26,11 +27,15 @@ describe('RevealNames', () => {
     await expectNoAxeViolations(container);
   });
 
-  it('starts hidden again under a new key', async () => {
-    const { rerender } = render(<RevealNames key="a" names={WOLF} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
-    rerender(<RevealNames key="b" names={{ ru: 'Лиса', en: 'Red fox' }} />);
-    expect(screen.queryByText('Лиса')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Prikaži prevod' })).toBeInTheDocument();
+  it('does not take focus from an open dialog when it appears on the page behind', () => {
+    const dialog = document.createElement('dialog');
+    const button = document.createElement('button');
+    dialog.append(button);
+    document.body.append(dialog);
+    dialog.showModal();
+    button.focus();
+    render(<TranslatedNames names={WOLF} focus />);
+    expect(button).toHaveFocus();
+    dialog.remove();
   });
 });

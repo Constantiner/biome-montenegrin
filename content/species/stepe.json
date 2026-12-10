@@ -37,6 +37,7 @@
     },
     {
       "id": "prerijski-pas",
+      "photoFrame": 20,
       "name": "Prerijski pas",
       "names": {
         "ru": "Чернохвостая луговая собачка",
@@ -140,6 +141,7 @@
     },
     {
       "id": "korsak",
+      "photoFrame": 13,
       "name": "Stepska lisica (korsak)",
       "names": {
         "ru": "Корсак",
@@ -244,6 +246,7 @@
     },
     {
       "id": "stepski-orao",
+      "photoFrame": 52,
       "name": "Stepski orao",
       "names": {
         "ru": "Степной орёл",
@@ -342,7 +345,8 @@
       "habitatSource": {
         "title": "IUCN Crvena lista: Saga pedo",
         "url": "https://www.iucnredlist.org/search?query=Saga%20pedo&searchType=species"
-      }
+      },
+      "commonsFile": "Saga pedo 01.jpg"
     }
   ]
 }

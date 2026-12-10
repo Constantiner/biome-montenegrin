@@ -10,6 +10,7 @@ import type {
   SpeciesFile,
 } from '../src/content/types';
 import type { ValidationInput } from '../src/content/validate';
+import { jpegSize } from './images/jpeg-size';
 
 export const ROOT = process.cwd();
 export const CONTENT_DIR = join(ROOT, 'content');
@@ -67,6 +68,10 @@ export function loadValidationInput(): ValidationInput {
     credits: loadCredits(),
     exceptions: readJson<ExceptionsFile>(join(CONTENT_DIR, 'exceptions.json')),
     photoExists: (id) => existsSync(join(IMAGES_DIR, `${id}.jpg`)),
+    photoSize: (id) => {
+      const file = join(IMAGES_DIR, `${id}.jpg`);
+      return existsSync(file) ? jpegSize(readFileSync(file)) : undefined;
+    },
     extraTexts: existsSync(join(ROOT, 'src', 'texts.ts'))
       ? [{ source: 'src/texts.ts', text: readFileSync(join(ROOT, 'src', 'texts.ts'), 'utf8') }]
       : [],

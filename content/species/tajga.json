@@ -3,6 +3,7 @@
   "species": [
     {
       "id": "kanadski-ris",
+      "photoFrame": 45,
       "name": "Kanadski ris",
       "names": {
         "ru": "Канадская рысь",
@@ -225,6 +226,7 @@
     },
     {
       "id": "troprsti-djetlic",
+      "photoFrame": 37,
       "name": "Troprsti djetlić",
       "names": {
         "ru": "Трёхпалый дятел",

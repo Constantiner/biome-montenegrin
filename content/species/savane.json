@@ -3,6 +3,7 @@
   "species": [
     {
       "id": "africki-slon",
+      "photoFrame": 28,
       "name": "Afrički savanski slon",
       "names": {
         "ru": "Африканский саванный слон",
@@ -295,6 +296,7 @@
     },
     {
       "id": "crna-mamba",
+      "photoFrame": 25,
       "name": "Crna mamba",
       "names": {
         "ru": "Чёрная мамба",

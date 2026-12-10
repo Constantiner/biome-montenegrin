@@ -36,17 +36,18 @@ A single-biome species is an entry in the file of its biome, for example `conten
 }
 ```
 
-| Field            | Rule                                                                                                                                                                                                                                                                               |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`             | Lowercase letters, digits and hyphens, made from the Montenegrin name (it appears in the address, for example `#/atlas/tundra/snjezna-jarebica`); unique across the catalog; the photo file has the same name                                                                      |
-| `name`           | The established Montenegrin/Serbian name, ijekavian, Latin script                                                                                                                                                                                                                  |
-| `names`          | The common name in Russian (`ru`, Cyrillic letters only) and English (`en`, no Cyrillic), in sentence case like `name`. Shown only when the pupil presses "Prikaži prevod". Suggested by `npm run content:names` and read by a person before use                                   |
-| `scientificName` | Latin name of the species, of the form `Genus species` (a subspecies may add a third word); must not repeat in another biome                                                                                                                                                       |
-| `animalClass`    | `sisar` (mammal), `ptica` (bird), `gmizavac` (reptile), `vodozemac` (amphibian), `riba` (fish) or `beskicmenjak` (invertebrate)                                                                                                                                                    |
-| `explanation`    | 3 to 5 sentences for a 14-year-old. Names at least one adaptation (body or behaviour) and links it to the conditions of the biome. If the species also lives in another biome, says so. No abbreviations with a full stop (npr., tj.), because sentences are counted by full stops |
-| `inMontenegro`   | `true` if the species lives in the wild in Montenegro; the app then shows "Živi u Crnoj Gori"                                                                                                                                                                                      |
-| `habitatSource`  | The source that supports the biome: Animal Diversity Web, or where it has no page, an IUCN Red List search or English Wikipedia. The title is shown to pupils, so it is written in Montenegrin                                                                                     |
-| `commonsFile`    | Optional: the exact Wikimedia Commons file name, when the Wikidata image is not suitable                                                                                                                                                                                           |
+| Field            | Rule                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | Lowercase letters, digits and hyphens, made from the Montenegrin name (it appears in the address, for example `#/atlas/tundra/snjezna-jarebica`); unique across the catalog; the photo file has the same name                                                                                                                                                                         |
+| `name`           | The established Montenegrin/Serbian name, ijekavian, Latin script                                                                                                                                                                                                                                                                                                                     |
+| `names`          | The common name in Russian (`ru`, Cyrillic letters only) and English (`en`, no Cyrillic), in sentence case like `name`. Shown only when the pupil presses "Prikaži prevod". Suggested by `npm run content:names` and read by a person before use                                                                                                                                      |
+| `scientificName` | Latin name of the species, of the form `Genus species` (a subspecies may add a third word); must not repeat in another biome                                                                                                                                                                                                                                                          |
+| `animalClass`    | `sisar` (mammal), `ptica` (bird), `gmizavac` (reptile), `vodozemac` (amphibian), `riba` (fish) or `beskicmenjak` (invertebrate)                                                                                                                                                                                                                                                       |
+| `explanation`    | 3 to 5 sentences for a 14-year-old. Names at least one adaptation (body or behaviour) and links it to the conditions of the biome. If the species also lives in another biome, says so. No abbreviations with a full stop (npr., tj.), because sentences are counted by full stops                                                                                                    |
+| `inMontenegro`   | `true` if the species lives in the wild in Montenegro; the app then shows "Živi u Crnoj Gori"                                                                                                                                                                                                                                                                                         |
+| `habitatSource`  | The source that supports the biome: Animal Diversity Web, or where it has no page, an IUCN Red List search or English Wikipedia. The title is shown to pupils, so it is written in Montenegrin                                                                                                                                                                                        |
+| `commonsFile`    | Optional: the exact Wikimedia Commons file name, when the Wikidata image is not suitable                                                                                                                                                                                                                                                                                              |
+| `photoFrame`     | Optional: how the photo is framed in the 3:2 frame of every layout. Leave it out for a crop around the centre. A whole number from 0 to 100 moves the crop along the side the frame cuts: from the top (0) to the bottom (100) of a tall photo, from the left to the right of a wide one. `"whole"` shows the entire photo over a blurred copy of itself. See "Framing a photo" below |
 
 A multi-biome species is an entry in `content/multi-biome-species.json`. It has the same fields, plus `biomes` and, when one biome stands out, `primaryBiome`:
 
@@ -75,6 +76,8 @@ A multi-biome species is an entry in `content/multi-biome-species.json`. It has 
 | `primaryBiome` | Optional: one of `biomes`, the one that holds most of the range or shaped the most visible adaptations. Leave it out when no biome stands out (for example a salmon, which needs both sea and river) |
 | `explanation`  | As for every species, and it also says what lets the animal live in several biomes (a varied diet, migration, thick fur…)                                                                            |
 
+Wherever the app lists the biomes of a species, the primary biome comes first and the others follow in the fixed biome order, whatever order `biomes` has in the file. The answer list of a question always keeps the fixed order.
+
 In the quiz a multi-biome species is answered with checkboxes. It counts as learned when the pupil ticks its primary biome and no wrong biome; with no primary biome, only the exact set counts. The rules are in `openspec/specs/biome-quiz/spec.md`.
 
 ## Russian and English names
@@ -83,7 +86,7 @@ In the quiz a multi-biome species is answered with checkboxes. It counts as lear
 
 ## Rank
 
-Every species has a `rank` from 1 to 10: how likely a biology teacher in a Montenegrin 9th grade is to ask about it. It is **one scale for all species**, not a scale within each biome: a rank 8 animal of the tundra and a rank 8 animal of the savanna are equally likely to be asked. The quiz draws higher ranks more often, in proportion to the square of the rank: a rank 10 species about four times as often as a rank 5 species. The pupil never sees the rank.
+Every species has a `rank` from 1 to 10: how likely a biology teacher in a Montenegrin 9th grade is to ask about it. It is **one scale for all species**, not a scale within each biome: a rank 8 animal of the tundra and a rank 8 animal of the savanna are equally likely to be asked. The quiz draws higher ranks more often, in proportion to the square of the rank: a rank 10 species about four times as often as a rank 5 species. The pupil never sees the rank, but it sets the order of the atlas: a biome page and "Upoznaj životinje" list the best-known species first (highest rank), and species of the same rank keep their order in the content files.
 
 The quiz prepares pupils for a real school test, and many of them are not native speakers of Montenegrin. Each low-ranked species is one more name to learn, so a rank is high only when the animal is worth that effort.
 
@@ -124,11 +127,23 @@ For every species with no photo, `npm run content:images`:
 1. finds the species on Wikidata by its scientific name and reads its image (or takes `commonsFile`, when set);
 2. reads the author and licence from Wikimedia Commons;
 3. accepts only free licences: public domain, CC0, CC BY and CC BY-SA; it rejects NC (non-commercial) and ND (no derivatives) licences;
-4. downloads a version 960 pixels wide to `public/images/species/<id>.jpg` and records the details in `content/credits.json`.
+4. downloads a version 960 pixels wide to `public/images/species/<id>.jpg` and records the details, with the width and height of the file, in `content/credits.json`.
+
+Every run first records the size of every photo already present, without using the network. When it replaces a photo of a species that has `photoFrame`, it prints a warning: the framing was chosen for the old photo.
 
 Options: `--only <id>` handles one species; `--refresh` downloads existing photos again.
 
-Every photo is checked by eye on the review page (in development: `npm run dev`, then the address `#/pregled-fotografija`). If a photo shows the wrong species, a drawing, a skull or a museum specimen, put another file name in `commonsFile` and run `npm run content:images -- --only <id> --refresh`.
+Every photo is checked by eye on the review page (in development: `npm run dev`, then the address `#/pregled-fotografija`). If a photo shows the wrong species, a drawing, a skull or a museum specimen, put another file name in `commonsFile` and run `npm run content:images -- --only <id> --refresh`. The longer side of a photo must be at least 600 pixels, so that it is sharp when opened in full; choose a file at least 960 pixels wide.
+
+### Framing a photo
+
+Every photo is shown in a 3:2 frame. The frame is for recognising the animal, not for composition, so choose the framing that shows the most of the animal at the largest size:
+
+- **Centre crop** (no `photoFrame`): right for most photos, and for every photo already close to 3:2.
+- **Position**: when the centre crop cuts off the head of a tall photo, set the crop so the top of the animal (head, ears or horns) touches the top edge of the frame, with no space above. For a photo `W` pixels wide and `H` high, whose animal starts `y` pixels from the top, the value is `y / (H − W × 2/3) × 100`, rounded. For a wide photo the number moves the crop sideways in the same way.
+- **`"whole"`**: when every crop cuts off part of the animal (a long fish, a group of penguins, a long tail).
+
+The review page shows each photo as framed next to the whole photo; its filter lists the photos that are far from 3:2 or have a framing. If no framing shows a recognisable animal, replace the photo.
 
 ## What `npm run content:check` verifies
 
@@ -139,6 +154,8 @@ Every photo is checked by eye on the review page (in development: `npm run dev`,
 - every biome is listed by at least 20 species, at least 15 of them single-biome, or by fewer with a reason in `exceptions.json`;
 - at least 30 multi-biome species, and every biome listed by at least one of them;
 - every species has a photo, an author, a source and an allowed licence;
+- every photo has a recorded size equal to that of its file, and its longer side is at least 600 pixels;
+- `photoFrame` is `"whole"` or a whole number from 0 to 100, and a position is not set on a photo that already fits the 3:2 frame;
 - no Cyrillic and no common ekavian forms (reka, vreme, sever…) anywhere in the content or the interface texts (`src/texts.ts`).
 
 The check cannot judge whether facts are right or whether the language reads well; that stays with the person reading the texts.

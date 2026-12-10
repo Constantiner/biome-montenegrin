@@ -37,6 +37,8 @@ const CREDIT = {
   author: 'Autor',
   license: 'CC BY-SA 4.0',
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
+  width: 960,
+  height: 640,
 };
 
 function multiEntry(id: string, biomes: BiomeId[], primaryBiome?: BiomeId): MultiBiomeEntry {
@@ -365,5 +367,68 @@ describe('helpers', () => {
     // "vremena" is the genitive of ijekavian "vrijeme" as well as of ekavian "vreme".
     expect(findEkavian('Ostaje pod vodom više vremena.')).toBeUndefined();
     expect(findEkavian('Lijepo je vreme.')).toBe('vreme');
+  });
+});
+
+describe('photo size and framing', () => {
+  function withFrame(frame: unknown, size = { width: 960, height: 1413 }) {
+    const input = validInput();
+    const s = input.speciesFiles[0]?.data.species[0];
+    if (!s) throw new Error('no species');
+    (s as { photoFrame?: unknown }).photoFrame = frame;
+    input.credits[s.id] = { ...CREDIT, ...size };
+    return { input, id: s.id };
+  }
+
+  it('accepts "whole", 0, 50 and 100 on a tall photo', () => {
+    for (const frame of ['whole', 0, 50, 100]) {
+      expect(validateContent(withFrame(frame).input)).toEqual([]);
+    }
+  });
+
+  it('rejects a position outside 0 to 100, a fraction and another word', () => {
+    for (const frame of [140, -1, 12.5, 'top']) {
+      const { input, id } = withFrame(frame);
+      const errors = validateContent(input);
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toMatch(new RegExp(`${id}: photoFrame must be`));
+    }
+  });
+
+  it('rejects a position on a photo that already fits the frame', () => {
+    const { input, id } = withFrame(30, { width: 960, height: 640 });
+    expect(validateContent(input)).toEqual([
+      expect.stringMatching(new RegExp(`${id}: photoFrame position has no effect`)),
+    ]);
+  });
+
+  it('accepts "whole" on a photo that fits the frame', () => {
+    expect(validateContent(withFrame('whole', { width: 960, height: 640 }).input)).toEqual([]);
+  });
+
+  it('rejects a photo whose longer side is under 600 pixels', () => {
+    const { input, id } = withFrame(undefined, { width: 392, height: 580 });
+    expect(validateContent(input)).toEqual([
+      expect.stringMatching(new RegExp(`${id}: photo is 392×580 pixels`)),
+    ]);
+  });
+
+  it('rejects a photo with no recorded size', () => {
+    const input = validInput();
+    const id = input.speciesFiles[0]?.data.species[0]?.id ?? '';
+    input.credits[id] = { ...CREDIT, width: undefined, height: undefined };
+    expect(validateContent(input)).toEqual([
+      expect.stringMatching(new RegExp(`${id}: photo has no recorded size`)),
+    ]);
+  });
+
+  it('rejects a recorded size that differs from the file', () => {
+    const input = validInput();
+    const id = input.speciesFiles[0]?.data.species[0]?.id ?? '';
+    input.photoSize = (sid) =>
+      sid === id ? { width: 900, height: 600 } : { width: 960, height: 640 };
+    expect(validateContent(input)).toEqual([
+      expect.stringMatching(new RegExp(`${id}: recorded photo size 960×640 differs from the file`)),
+    ]);
   });
 });

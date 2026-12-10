@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { catalog, speciesOfBiome } from '../content/catalog';
-import { Photo } from '../components/Photo';
+import { atlasSpecies, catalog } from '../content/catalog';
+import { Lightbox } from '../components/Lightbox';
+import { EnlargeButton, Photo } from '../components/Photo';
+import { useLightbox } from '../components/useLightbox';
 import { RevealButton } from '../components/RevealNames';
 import { isMultiBiome } from '../content/types';
+import { isDialogOpen } from '../components/dialog';
 import { t } from '../texts';
 
 export function BiomeScreen({ biomeId }: { biomeId: string }) {
@@ -13,12 +16,16 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
 
   // The button is gone once pressed: continue at the first card, which now has its names.
   useEffect(() => {
-    if (revealed) gridRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    // Revealed from the lightbox: focus stays in the dialog.
+    if (revealed && !isDialogOpen())
+      gridRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   }, [revealed]);
 
   const biome = catalog.biomes.find((b) => b.id === biomeId);
+  const species = biome ? atlasSpecies(biome.id) : [];
+  const lightbox = useLightbox(species, biomeId);
   if (!biome) return null;
-  const species = speciesOfBiome(biome.id);
+  const reveal = () => setRevealedFor(biome.id);
   return (
     <div className="biome">
       <p className="backlink">
@@ -48,14 +55,20 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
       <h2>{t.atlas.animals}</h2>
       {!revealed && (
         <p className="biome__translate">
-          <RevealButton onReveal={() => setRevealedFor(biome.id)} />
+          <RevealButton onReveal={reveal} />
         </p>
       )}
       <ul ref={gridRef} className="species-grid">
         {species.map((s) => (
-          <li key={s.id} data-species={s.id}>
+          <li key={s.id} data-species={s.id} className="species-grid__item">
             <a className="species-card" href={`#/atlas/${biome.id}/${s.id}`}>
-              <Photo key={s.id} species={s} lazy className="species-card__photo" />
+              <Photo
+                key={s.id}
+                species={s}
+                lazy
+                className="species-card__photo"
+                onError={() => lightbox.onPhotoError(s.id)}
+              />
               <span className="species-card__name">{s.name}</span>
               <i lang="la" className="species-card__scientific">
                 {s.scientificName}
@@ -67,9 +80,15 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
               )}
               {isMultiBiome(s) && <span className="species-card__multi">{t.atlas.multiBiome}</span>}
             </a>
+            {lightbox.canOpen(s.id) && (
+              <EnlargeButton species={s} onOpen={() => lightbox.open(s.id)} />
+            )}
           </li>
         ))}
       </ul>
+      {lightbox.props && (
+        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit />
+      )}
     </div>
   );
 }

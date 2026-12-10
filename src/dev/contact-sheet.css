@@ -2,9 +2,13 @@
   padding: 1rem;
   font-family: system-ui, sans-serif;
 }
+.contact-sheet__filter {
+  display: block;
+  margin-bottom: 1rem;
+}
 .contact-sheet ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
   gap: 1rem;
   list-style: none;
   padding: 0;
@@ -14,9 +18,16 @@
   flex-direction: column;
   gap: 0.2rem;
 }
-.contact-sheet img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+/* The photo as framed in the app (184 pixels wide, as a card on a phone) next to the whole photo. */
+.contact-sheet__pair {
+  display: grid;
+  grid-template-columns: 184px 184px;
+  gap: 4px;
+}
+.contact-sheet__whole {
+  width: 184px;
+  height: 123px;
+  object-fit: contain;
   background: #8884;
+  border-radius: 6px;
 }

@@ -421,14 +421,30 @@ main {
   font-size: var(--step--1);
 }
 
-/* Photo */
+/* Photo: a 3:2 frame; the image inside is cropped or shown whole as the species records. */
 .photo {
+  position: relative;
+  display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: var(--radius);
   background: var(--line);
+}
+.photo__img,
+.photo__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo--whole .photo__img {
+  object-fit: contain;
+}
+.photo__backdrop {
+  filter: blur(14px) brightness(0.7);
+  transform: scale(1.15);
 }
 .photo--missing {
   display: flex;
@@ -1310,4 +1326,171 @@ main {
 .meet__end p {
   margin-top: 0;
   font-weight: 600;
+}
+
+/* Opening a photo in full. A plain photo is itself the button; a card (a link or an answer)
+   gets a round button in the top right corner of its photo. */
+.photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: zoom-in;
+}
+.species-grid__item,
+.species-choice {
+  position: relative;
+}
+/* A 44-pixel target in the corner of the photo, drawn as a smaller disc so it hides less of it. */
+.enlarge-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #ffffff;
+  cursor: zoom-in;
+  opacity: 0.85;
+}
+.enlarge-button::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 999px;
+  background: rgb(10 14 17 / 0.6);
+}
+.enlarge-button:hover,
+.enlarge-button:focus-visible {
+  opacity: 1;
+}
+.enlarge-button:hover::before,
+.enlarge-button:focus-visible::before {
+  background: rgb(10 14 17 / 0.85);
+}
+.enlarge-button .icon {
+  position: relative;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* The lightbox: always dark, like a photo viewer, in both themes. */
+.lightbox {
+  --lightbox-ink: #e5ebee;
+  --lightbox-muted: #a2afb7;
+  --lightbox-link: #84bde6;
+  --lightbox-focus: #9fd0f2;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: #0a0e11;
+  color: var(--lightbox-ink);
+}
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.lightbox::backdrop {
+  background: transparent;
+}
+.lightbox :focus-visible {
+  outline-color: var(--lightbox-focus);
+}
+.lightbox__photo {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  height: auto;
+  /* Room for the names and the controls; never larger than the photo file itself. */
+  max-height: calc(100dvh - 13rem);
+  object-fit: contain;
+}
+.lightbox__caption {
+  max-width: 40rem;
+  text-align: center;
+}
+.lightbox__caption p {
+  margin: 0.1rem 0;
+}
+.lightbox__name {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+.lightbox__scientific,
+.lightbox .credit {
+  color: var(--lightbox-muted);
+}
+.lightbox .credit a {
+  color: var(--lightbox-link);
+}
+.lightbox .translated-names {
+  color: var(--lightbox-ink);
+}
+.lightbox .reveal-button {
+  margin: 0.35rem 0;
+}
+.lightbox__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lightbox__position {
+  min-width: 4.5ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lightbox__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--lightbox-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.lightbox__button:hover:not([aria-disabled]) {
+  background: rgb(255 255 255 / 0.2);
+}
+.lightbox__button[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lightbox-fade 150ms ease-out;
+  }
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
 }

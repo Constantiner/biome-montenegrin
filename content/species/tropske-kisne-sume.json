@@ -21,6 +21,7 @@
     },
     {
       "id": "gorila",
+      "photoFrame": 26,
       "name": "Zapadna gorila",
       "names": {
         "ru": "Западная горилла",
@@ -90,6 +91,7 @@
     },
     {
       "id": "majmun-pauk",
+      "photoFrame": 40,
       "name": "Crnoruki majmun pauk",
       "names": {
         "ru": "Коата Жоффруа",
@@ -193,6 +195,7 @@
     },
     {
       "id": "harpija",
+      "photoFrame": "whole",
       "name": "Harpija",
       "names": {
         "ru": "Гарпия",
@@ -223,7 +226,8 @@
       "habitatSource": {
         "title": "IUCN Crvena lista: Paradisaea raggiana",
         "url": "https://www.iucnredlist.org/search?query=Paradisaea%20raggiana&searchType=species"
-      }
+      },
+      "commonsFile": "Raggiana bird of paradise national aviary 2.16.22 DSC 1985.jpg"
     },
     {
       "id": "kazuar",

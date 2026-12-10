@@ -154,7 +154,8 @@
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Pantholops hodgsonii",
         "url": "https://animaldiversity.org/accounts/Pantholops_hodgsonii/"
-      }
+      },
+      "commonsFile": "Chiru (Pantholops hodgsonii) 03.jpg"
     },
     {
       "id": "gelada",
@@ -277,6 +278,7 @@
     },
     {
       "id": "kea",
+      "photoFrame": 26,
       "name": "Kea",
       "names": {
         "ru": "Кеа",

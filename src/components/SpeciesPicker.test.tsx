@@ -39,4 +39,16 @@ describe('SpeciesPicker', () => {
     expect(onPick).not.toHaveBeenCalled();
     await expectNoAxeViolations(container);
   });
+
+  it('once answered, lists the primary biome of a species first', () => {
+    const { container } = render(
+      <SpeciesPicker
+        options={['lav', 'mrki-medvjed', 'dromedar', 'orangutan']}
+        answer={{ right: 'lav', picked: 'lav' }}
+        onPick={vi.fn()}
+      />,
+    );
+    const bear = container.querySelector('[data-option="mrki-medvjed"] .species-choice__biomes');
+    expect(bear).toHaveTextContent(/^\s*Tajga\s*glavni biom\s*Tundra.*Listopadne.*Visokoplaninski/);
+  });
 });

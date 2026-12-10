@@ -79,6 +79,7 @@
     },
     {
       "id": "gepard",
+      "photoFrame": 23,
       "name": "Gepard",
       "names": {
         "ru": "Гепард",
@@ -246,7 +247,8 @@
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Lynx lynx",
         "url": "https://animaldiversity.org/accounts/Lynx_lynx/"
-      }
+      },
+      "commonsFile": "Lynx lynx carpaticus in Liberec ZOO in Liberec, Liberec District.jpg"
     },
     {
       "id": "vjeverica",
@@ -307,6 +309,7 @@
     },
     {
       "id": "kojot",
+      "photoFrame": 0,
       "name": "Kojot",
       "names": {
         "ru": "Койот",
@@ -364,6 +367,7 @@
     },
     {
       "id": "puma",
+      "photoFrame": 5,
       "name": "Puma",
       "names": {
         "ru": "Пума",

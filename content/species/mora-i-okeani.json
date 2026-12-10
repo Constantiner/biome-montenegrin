@@ -37,6 +37,7 @@
     },
     {
       "id": "morska-vidra",
+      "photoFrame": "whole",
       "name": "Morska vidra",
       "names": {
         "ru": "Калан",
@@ -187,7 +188,8 @@
       "habitatSource": {
         "title": "IUCN Crvena lista: Hippocampus guttulatus",
         "url": "https://www.iucnredlist.org/search?query=Hippocampus%20guttulatus&searchType=species"
-      }
+      },
+      "commonsFile": "Hippocampus guttulatus 1.jpg"
     },
     {
       "id": "klovn-riba",

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { SpeciesNames } from '../content/types';
 import { t } from '../texts';
+import { isDialogOpen } from './dialog';
 
 /**
  * The Russian and the English name, each marked with its language. No labels: the scripts
@@ -20,7 +21,10 @@ export function TranslatedNames({
   // Only as the names appear: later renders of the question must not pull focus back here.
   const focusOnMount = useRef(focus);
   useEffect(() => {
-    if (focusOnMount.current) ref.current?.focus({ preventScroll: true });
+    const el = ref.current;
+    // Names revealed from the lightbox also appear on the page behind: leave focus in the dialog.
+    if (focusOnMount.current && el && (el.closest('dialog') || !isDialogOpen()))
+      el.focus({ preventScroll: true });
   }, []);
   return (
     <p ref={ref} className={`translated-names ${className}`} tabIndex={focus ? -1 : undefined}>
@@ -35,18 +39,5 @@ export function RevealButton({ onReveal }: { onReveal: () => void }) {
     <button type="button" className="button button--quiet reveal-button" onClick={onReveal}>
       {t.species.showTranslation}
     </button>
-  );
-}
-
-/**
- * A button that reveals the Russian and English name of one species. It remembers nothing:
- * render it with a `key` of the species or question so every new one starts hidden.
- */
-export function RevealNames({ names }: { names: SpeciesNames }) {
-  const [shown, setShown] = useState(false);
-  return shown ? (
-    <TranslatedNames names={names} focus />
-  ) : (
-    <RevealButton onReveal={() => setShown(true)} />
   );
 }

@@ -3,6 +3,7 @@
   "species": [
     {
       "id": "srna",
+      "photoFrame": 10,
       "name": "Srna",
       "names": {
         "ru": "Косуля",
@@ -54,6 +55,7 @@
     },
     {
       "id": "divlja-macka",
+      "photoFrame": 23,
       "name": "Divlja mačka",
       "names": {
         "ru": "Лесной кот",
@@ -207,6 +209,7 @@
     },
     {
       "id": "sumska-sova",
+      "photoFrame": 23,
       "name": "Šumska sova",
       "names": {
         "ru": "Серая неясыть",

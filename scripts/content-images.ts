@@ -4,7 +4,7 @@
  * See docs/content.md.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CreditsFile, Species } from '../src/content/types';
 import {
@@ -18,6 +18,8 @@ import {
   toCredit,
   type ImageInfo,
 } from './images/commons';
+import { framingWarnings } from './images/framing';
+import { jpegSize } from './images/jpeg-size';
 import { CREDITS_PATH, IMAGES_DIR, loadAllSpecies, loadCredits } from './load-content';
 
 const args = process.argv.slice(2);
@@ -111,6 +113,15 @@ async function download(info: ImageInfo, target: string): Promise<void> {
   }
 }
 
+/** Writes the size of the species' photo file into its credit, when both exist. */
+function recordSize(credits: CreditsFile, id: string): void {
+  const file = join(IMAGES_DIR, `${id}.jpg`);
+  const credit = credits[id];
+  if (!credit || !existsSync(file)) return;
+  const { width, height } = jpegSize(readFileSync(file));
+  credits[id] = { ...credit, width, height };
+}
+
 /** Writes credits sorted by id, dropping species that no longer exist. */
 function saveCredits(credits: CreditsFile, ids: Set<string>): void {
   const sorted = Object.fromEntries(
@@ -125,6 +136,12 @@ async function main() {
   mkdirSync(IMAGES_DIR, { recursive: true });
   const credits: CreditsFile = loadCredits();
   const all: Species[] = loadAllSpecies();
+  const ids = new Set(all.map((s) => s.id));
+
+  // Sizes of the photos already present: no network needed.
+  for (const s of all) recordSize(credits, s.id);
+  saveCredits(credits, ids);
+
   const todo = all.filter((s) => {
     if (only && s.id !== only) return false;
     const has = existsSync(join(IMAGES_DIR, `${s.id}.jpg`)) && credits[s.id];
@@ -148,8 +165,8 @@ async function main() {
   }
   const info = await commonsInfo([...new Set([...candidates.values()].flat())]);
 
-  const ids = new Set(all.map((s) => s.id));
   const failures: string[] = [];
+  const replaced: Species[] = [];
   for (const s of todo) {
     const titles = candidates.get(s.id) ?? [];
     if (titles.length === 0) {
@@ -169,6 +186,7 @@ async function main() {
         reasons.push(`${title}: ${decision.reason}`);
         continue;
       }
+      const hadPhoto = existsSync(join(IMAGES_DIR, `${s.id}.jpg`));
       try {
         await download(i, join(IMAGES_DIR, `${s.id}.jpg`));
       } catch (e) {
@@ -176,6 +194,8 @@ async function main() {
         continue;
       }
       credits[s.id] = decision.credit;
+      recordSize(credits, s.id);
+      if (hadPhoto) replaced.push(s);
       saveCredits(credits, ids);
       console.log(`  ✓ ${s.id}  ${i.title}  (${decision.credit.license})`);
       done = true;
@@ -186,6 +206,12 @@ async function main() {
   }
 
   saveCredits(credits, ids);
+
+  const warnings = framingWarnings(replaced);
+  if (warnings.length > 0) {
+    console.warn(`\nCheck the framing of ${warnings.length} replaced photos:`);
+    for (const w of warnings) console.warn(`  - ${w}`);
+  }
 
   if (failures.length > 0) {
     console.error(`\nFailed for ${failures.length} species:`);

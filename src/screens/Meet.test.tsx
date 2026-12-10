@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -60,6 +60,10 @@ describe('Upoznaj životinje', () => {
     }
     if (wolf?.primaryBiome)
       expect(container.querySelector('.meet__biomes .biome-tag')).toHaveTextContent('glavni biom');
+    // The primary biome comes first, the others follow in the fixed order.
+    expect(container.querySelector('.meet__biomes')).toHaveTextContent(
+      /^Tajga\s*glavni biom.*Tundra.*Listopadne/,
+    );
     expect(screen.getByText(wolf?.explanation ?? '?')).toBeInTheDocument();
     expect(screen.getByText(`${n} / ${list.length}`)).toBeInTheDocument();
     expect(screen.getByText(`Životinja ${n} od ${list.length}`)).toBeInTheDocument();
@@ -167,5 +171,25 @@ describe('Upoznaj životinje', () => {
     window.location.hash = '#/atlas/mjesec/upoznaj/1';
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ova stranica ne postoji.');
+  });
+});
+
+describe('"Upoznaj životinje", photo lightbox', () => {
+  it('opens the photo, keeps the arrow keys for itself, and shares the translation', async () => {
+    window.location.hash = '#/atlas/stepe/upoznaj/1';
+    render(<App />);
+    const first = screen.getByRole('heading', { level: 1 }).textContent ?? '';
+    await userEvent.click(screen.getByRole('button', { name: `Uvećaj fotografiju: ${first}` }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('Foto:');
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
+    await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
+    expect(position()[0]).toBe(1);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(first);
+    expect(document.querySelector('.meet .translated-names')).not.toBeNull();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(position()[0]).toBe(2);
+    expect(document.querySelector('.meet .translated-names')).toBeNull();
   });
 });

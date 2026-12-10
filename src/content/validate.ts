@@ -3,10 +3,19 @@ import type {
   CreditsFile,
   ExceptionsFile,
   MultiBiomeFile,
+  PhotoCredit,
   SpeciesEntry,
   SpeciesFile,
 } from './types';
-import { ANIMAL_CLASSES, BIOME_GROUPS, BIOME_IDS, CORE_RANK, isCore } from './types';
+import {
+  ANIMAL_CLASSES,
+  BIOME_GROUPS,
+  BIOME_IDS,
+  CORE_RANK,
+  fitsFrame,
+  isCore,
+  MIN_PHOTO_SIDE,
+} from './types';
 
 /** Every biome is listed by at least this many species... */
 export const SPECIES_PER_BIOME = 20;
@@ -191,8 +200,14 @@ export interface ValidationInput {
   credits: CreditsFile;
   exceptions: ExceptionsFile;
   photoExists: (speciesId: string) => boolean;
+  /** Size of the photo file, to compare with the recorded size; absent to skip that check. */
+  photoSize?: (speciesId: string) => { width: number; height: number } | undefined;
   /** Further texts to check for language rules, e.g. the interface texts. */
   extraTexts?: TextSource[];
+}
+
+function isPositiveInteger(v: unknown): v is number {
+  return typeof v === 'number' && Number.isInteger(v) && v > 0;
 }
 
 function isNonEmptyString(v: unknown): v is string {
@@ -237,6 +252,42 @@ export function validateContent(input: ValidationInput): string[] {
   const singleCounts = new Map<string, number>();
   const coreCounts = new Map<string, number>();
   const multiCounts = new Map<string, number>();
+
+  function checkPhotoSize(where: string, id: string, credit: PhotoCredit): void {
+    const { width, height } = credit;
+    if (!isPositiveInteger(width) || !isPositiveInteger(height)) {
+      errors.push(`${where}: photo has no recorded size (run npm run content:images)`);
+      return;
+    }
+    if (Math.max(width, height) < MIN_PHOTO_SIDE) {
+      errors.push(
+        `${where}: photo is ${width}×${height} pixels; its longer side must be at least ${MIN_PHOTO_SIDE}`,
+      );
+    }
+    const actual = input.photoSize?.(id);
+    if (actual && (actual.width !== width || actual.height !== height)) {
+      errors.push(
+        `${where}: recorded photo size ${width}×${height} differs from the file (${actual.width}×${actual.height}); run npm run content:images`,
+      );
+    }
+  }
+
+  function checkPhotoFrame(where: string, frame: unknown, credit: PhotoCredit | undefined): void {
+    if (frame === undefined) return;
+    if (frame === 'whole') return;
+    if (typeof frame !== 'number' || !Number.isInteger(frame) || frame < 0 || frame > 100) {
+      errors.push(
+        `${where}: photoFrame must be "whole" or a whole number from 0 to 100 (found: ${JSON.stringify(frame)})`,
+      );
+      return;
+    }
+    const { width, height } = credit ?? {};
+    if (isPositiveInteger(width) && isPositiveInteger(height) && fitsFrame(width, height)) {
+      errors.push(
+        `${where}: photoFrame position has no effect: the ${width}×${height} photo already fits the 3:2 frame`,
+      );
+    }
+  }
 
   /** Rules every entry meets, whichever file it is in. */
   function checkEntry(file: string, s: SpeciesEntry): void {
@@ -295,7 +346,9 @@ export function validateContent(input: ValidationInput): string[] {
         if (!isAllowedLicense(credit.license ?? '')) {
           errors.push(`${where}: photo licence "${credit.license}" is not allowed`);
         }
+        checkPhotoSize(where, s.id, credit);
       }
+      checkPhotoFrame(where, s.photoFrame, credit);
     }
     if (isNonEmptyString(s.scientificName)) {
       const key = s.scientificName.toLowerCase();

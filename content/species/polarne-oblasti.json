@@ -16,7 +16,8 @@
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Ursus maritimus",
         "url": "https://animaldiversity.org/accounts/Ursus_maritimus/"
-      }
+      },
+      "commonsFile": "Polar Bear AdF.jpg"
     },
     {
       "id": "morz",
@@ -88,6 +89,7 @@
     },
     {
       "id": "vedelova-foka",
+      "photoFrame": "whole",
       "name": "Vedelova foka",
       "names": {
         "ru": "Тюлень Уэдделла",
@@ -174,6 +176,7 @@
     },
     {
       "id": "grenlandski-kit",
+      "photoFrame": "whole",
       "name": "Grenlandski kit",
       "names": {
         "ru": "Гренландский кит",
@@ -187,10 +190,12 @@
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Balaena mysticetus",
         "url": "https://animaldiversity.org/accounts/Balaena_mysticetus/"
-      }
+      },
+      "commonsFile": "Balaena mysticetus NOAA.jpg"
     },
     {
       "id": "carski-pingvin",
+      "photoFrame": "whole",
       "name": "Carski pingvin",
       "names": {
         "ru": "Императорский пингвин",

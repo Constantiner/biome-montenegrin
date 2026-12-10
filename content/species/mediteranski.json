@@ -140,6 +140,7 @@
     },
     {
       "id": "iberijski-ris",
+      "photoFrame": 27,
       "name": "Iberijski ris",
       "names": {
         "ru": "Пиренейская рысь",
@@ -294,6 +295,7 @@
     },
     {
       "id": "iberijska-svraka",
+      "photoFrame": "whole",
       "name": "Iberijska plava svraka",
       "names": {
         "ru": "Иберийская голубая сорока",

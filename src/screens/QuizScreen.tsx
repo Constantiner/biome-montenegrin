@@ -6,7 +6,9 @@ import { Credit } from '../components/Credit';
 import { AlmostIcon, CheckIcon, CrossIcon } from '../components/Icons';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { Photo } from '../components/Photo';
-import { RevealNames } from '../components/RevealNames';
+import { Lightbox } from '../components/Lightbox';
+import { RevealButton, TranslatedNames } from '../components/RevealNames';
+import { useLightbox } from '../components/useLightbox';
 import {
   currentQuestion,
   currentStreak,
@@ -18,6 +20,7 @@ import {
   type QuizState,
 } from '../quiz/reducer';
 import { ReverseQuiz } from './ReverseQuiz';
+import { isDialogOpen } from '../components/dialog';
 import { t } from '../texts';
 
 interface Props {
@@ -100,6 +103,11 @@ function BiomeQuiz({
   const [needOneFor, setNeedOneFor] = useState<string | null>(null);
   const needOne = needOneFor === questionKey;
   const setNeedOne = (on: boolean) => setNeedOneFor(on ? questionKey : null);
+  // The question whose Russian and English names are revealed, on the page and in the lightbox.
+  const [revealedFor, setRevealedFor] = useState<string | null>(null);
+  const revealed = revealedFor === questionKey;
+  const reveal = () => setRevealedFor(questionKey);
+  const lightbox = useLightbox(species ? [species] : [], questionKey);
 
   function check() {
     if (state.chosen.length === 0) {
@@ -113,7 +121,8 @@ function BiomeQuiz({
   // A held key repeats keydown events; those are ignored so feedback is never skipped.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || isTyping(e.target)) return;
+      if (isDialogOpen() || e.ctrlKey || e.metaKey || e.altKey || e.repeat || isTyping(e.target))
+        return;
       if (state.status === 'asking') {
         const biome = biomeForKey(catalog.biomes, e.key);
         if (biome) {
@@ -213,14 +222,24 @@ function BiomeQuiz({
     <div className="quiz">
       <div className="quiz__question">
         <QuizProgress state={state} />
-        <Photo key={species.id} species={species} className="quiz__photo" />
+        <Photo
+          key={species.id}
+          species={species}
+          className="quiz__photo"
+          onOpen={() => lightbox.open(species.id)}
+          onError={() => lightbox.onPhotoError(species.id)}
+        />
         <h1 ref={headingRef} tabIndex={-1} className="quiz__name">
           {species.name}
         </h1>
         <p className="quiz__scientific">
           <i lang="la">{species.scientificName}</i>
         </p>
-        <RevealNames key={questionKey} names={species.names} />
+        {revealed ? (
+          <TranslatedNames key={questionKey} names={species.names} focus />
+        ) : (
+          <RevealButton onReveal={reveal} />
+        )}
         <p className="quiz__ask" id="pitanje">
           {multi ? t.quiz.questionMulti : t.quiz.question}
           {multi && <span className="quiz__hint"> {t.quiz.multiHint(question.biomes.length)}</span>}
@@ -301,6 +320,9 @@ function BiomeQuiz({
           </section>
         )}
       </div>
+      {lightbox.props && (
+        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit={answered} />
+      )}
     </div>
   );
 }

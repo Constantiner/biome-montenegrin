@@ -55,6 +55,7 @@
     },
     {
       "id": "pustinjska-macka",
+      "photoFrame": 36,
       "name": "Pustinjska mačka",
       "names": {
         "ru": "Барханный кот",
@@ -102,7 +103,8 @@
       "habitatSource": {
         "title": "Animal Diversity Web (Univerzitet u Mičigenu): Gazella dorcas",
         "url": "https://animaldiversity.org/accounts/Gazella_dorcas/"
-      }
+      },
+      "commonsFile": "Maroccan dorcas gazelle (Gazella dorcas massaesyla).jpg"
     },
     {
       "id": "merkat",

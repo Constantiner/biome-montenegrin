@@ -9,6 +9,8 @@ const CREDIT = {
   author: 'Author',
   license: 'CC BY-SA 4.0',
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
+  width: 960,
+  height: 640,
 };
 
 describe('docs/content.md', () => {
@@ -27,6 +29,7 @@ describe('docs/content.md', () => {
     input.multiBiome = { file: 'multi-biome-example.json', data: { species: [multi] } };
     input.minMultiBiomeSpecies = 0;
     input.photoExists = () => true;
+    input.photoSize = undefined;
     input.credits = { [single.id]: CREDIT, [multi.id]: CREDIT };
     // Only errors about the examples themselves matter; counts per biome are not the point here.
     const errors = validateContent(input).filter(

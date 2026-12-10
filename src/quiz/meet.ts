@@ -1,3 +1,4 @@
+import { byRankDesc } from '../content/species';
 import type { BiomeId, Species } from '../content/types';
 import { speciesAtLevel } from './learning';
 import type { Level } from './settings';
@@ -18,9 +19,7 @@ export function meetList<S extends Pick<Species, 'id' | 'rank' | 'biomes'>>(
   const list: S[] = [];
   for (const biome of biomeOrder) {
     if (!chosen.includes(biome)) continue;
-    const here = pool
-      .filter((s) => s.biomes.includes(biome) && !seen.has(s.id))
-      .sort((a, b) => b.rank - a.rank);
+    const here = pool.filter((s) => s.biomes.includes(biome) && !seen.has(s.id)).sort(byRankDesc);
     for (const s of here) {
       seen.add(s.id);
       list.push(s);

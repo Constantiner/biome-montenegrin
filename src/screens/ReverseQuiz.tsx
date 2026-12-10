@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { findSpecies, getBiome } from '../content/catalog';
 import { MontenegroMark } from '../components/MontenegroMark';
 import { CheckIcon, CrossIcon } from '../components/Icons';
+import { Lightbox } from '../components/Lightbox';
 import { RevealButton } from '../components/RevealNames';
+import { useLightbox } from '../components/useLightbox';
+import type { Species } from '../content/types';
 import { SPECIES_KEYS, SpeciesPicker } from '../components/SpeciesPicker';
 import { currentStreak, STREAK_MIN, type QuizState, type SpeciesQuestion } from '../quiz/reducer';
 import { t } from '../texts';
+import { isDialogOpen } from '../components/dialog';
 import { isRoundStart, isTyping, QuizProgress } from './QuizScreen';
 
 interface Props {
@@ -26,7 +30,8 @@ export function ReverseQuiz({ state, question, onPick, onNext }: Props) {
   // Keys 1–4 pick a species; Enter moves on once answered. A held key is ignored.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || isTyping(e.target)) return;
+      if (isDialogOpen() || e.ctrlKey || e.metaKey || e.altKey || e.repeat || isTyping(e.target))
+        return;
       if (state.status === 'asking') {
         const i = (SPECIES_KEYS as readonly string[]).indexOf(e.key);
         const id = question.options[i];
@@ -49,6 +54,11 @@ export function ReverseQuiz({ state, question, onPick, onNext }: Props) {
   // The question whose translations are shown; any other question starts hidden.
   const [revealedFor, setRevealedFor] = useState<string | null>(null);
   const revealed = revealedFor === questionKey;
+  const reveal = () => setRevealedFor(questionKey);
+  const optionSpecies = question.options
+    .map((id) => findSpecies(id))
+    .filter((s): s is Species => !!s);
+  const lightbox = useLightbox(optionSpecies, questionKey);
   const firstQuestion = useRef(isRoundStart(state));
   useEffect(() => {
     if (firstQuestion.current) {
@@ -88,9 +98,10 @@ export function ReverseQuiz({ state, question, onPick, onNext }: Props) {
       </div>
 
       <div className="quiz__answers">
-        {!revealed && <RevealButton onReveal={() => setRevealedFor(questionKey)} />}
+        {!revealed && <RevealButton onReveal={reveal} />}
         <SpeciesPicker
           showNames={revealed}
+          lightbox={lightbox}
           options={question.options}
           answer={answered && state.picked ? { right: right.id, picked: state.picked } : null}
           onPick={onPick}
@@ -126,6 +137,9 @@ export function ReverseQuiz({ state, question, onPick, onNext }: Props) {
           </section>
         )}
       </div>
+      {lightbox.props && (
+        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit={answered} />
+      )}
     </div>
   );
 }

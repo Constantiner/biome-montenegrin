@@ -4,7 +4,8 @@ import type { Species } from '../content/types';
 import { t } from '../texts';
 import { Credit } from './Credit';
 import { CheckIcon, CrossIcon } from './Icons';
-import { Photo } from './Photo';
+import { EnlargeButton, Photo } from './Photo';
+import type { LightboxState } from './useLightbox';
 import { TranslatedNames } from './RevealNames';
 
 /** Keys that pick the four species, in the order shown. */
@@ -20,6 +21,8 @@ interface Props {
   describedBy?: string;
   /** Show each species' Russian and English name under its card. */
   showNames?: boolean;
+  /** The question's lightbox: each card gets a button that opens its photo. */
+  lightbox?: Pick<LightboxState, 'open' | 'canOpen' | 'onPhotoError'>;
 }
 
 type Mark = 'right' | 'missed' | 'wrong' | null;
@@ -34,7 +37,14 @@ function markOf(id: string, answer: Props['answer']): Mark {
  * The four species of a reverse question, as photo cards. After the answer each card shows
  * a mark, the biomes of its species and the photo's credit.
  */
-export function SpeciesPicker({ options, answer, onPick, describedBy, showNames = false }: Props) {
+export function SpeciesPicker({
+  options,
+  answer,
+  onPick,
+  describedBy,
+  showNames = false,
+  lightbox,
+}: Props) {
   const locked = answer !== null;
   const species = options.map((id) => findSpecies(id)).filter((s): s is Species => !!s);
 
@@ -77,7 +87,13 @@ export function SpeciesPicker({ options, answer, onPick, describedBy, showNames 
                   if (!locked) onPick(s.id);
                 }}
               >
-                <Photo key={s.id} species={s} decorative className="species-option__photo" />
+                <Photo
+                  key={s.id}
+                  species={s}
+                  decorative
+                  className="species-option__photo"
+                  onError={() => lightbox?.onPhotoError(s.id)}
+                />
                 <span className="species-option__label">
                   <span className="biome-option__key" aria-hidden="true">
                     {key}
@@ -95,6 +111,9 @@ export function SpeciesPicker({ options, answer, onPick, describedBy, showNames 
                   )}
                 </span>
               </button>
+              {lightbox?.canOpen(s.id) && (
+                <EnlargeButton species={s} onOpen={() => lightbox.open(s.id)} />
+              )}
               {showNames && (
                 <TranslatedNames
                   names={s.names}

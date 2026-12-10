@@ -1,7 +1,7 @@
 import biomesJson from '../../content/biomes.json';
 import creditsJson from '../../content/credits.json';
 import multiBiomeJson from '../../content/multi-biome-species.json';
-import { flattenSpecies } from './species';
+import { byRankDesc, flattenSpecies } from './species';
 import type {
   Biome,
   BiomeId,
@@ -50,6 +50,17 @@ export function speciesOfBiome(
 ): Species[] {
   const here = species.filter((s) => s.biomes.includes(id));
   return [...here.filter((s) => !isMultiBiome(s)), ...here.filter(isMultiBiome)];
+}
+
+/**
+ * The species list of a biome page in the atlas: best-known first (highest rank), multi-biome
+ * species mixed in by their rank; species of the same rank keep the catalog order.
+ */
+export function atlasSpecies(
+  id: BiomeId,
+  species: readonly Species[] = catalog.species,
+): Species[] {
+  return species.filter((s) => s.biomes.includes(id)).sort(byRankDesc);
 }
 
 /** Path of a species photo, relative so it works from a file and from a sub-path. */

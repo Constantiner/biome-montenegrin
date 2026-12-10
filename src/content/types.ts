@@ -65,7 +65,10 @@ export interface Species {
   names: SpeciesNames;
   scientificName: string;
   animalClass: AnimalClass;
-  /** Every biome the species regularly breeds or feeds in, in the fixed biome order. */
+  /**
+   * Every biome the species regularly breeds or feeds in: the primary biome first, then the
+   * others in the fixed biome order (all in the fixed order when there is no primary biome).
+   */
   biomes: BiomeId[];
   /**
    * The biome that holds most of its range or shaped its most visible adaptations.
@@ -80,6 +83,25 @@ export interface Species {
   habitatSource: Source;
   /** Optional Wikimedia Commons file name that overrides the Wikidata image. */
   commonsFile?: string;
+  /**
+   * How the photo is framed in a layout: absent for a crop around the centre, a whole percent
+   * (0 to 100) for a crop at that position along the axis the crop removes, or 'whole' for the
+   * entire photo over a blurred copy of itself.
+   */
+  photoFrame?: PhotoFrame;
+}
+
+export type PhotoFrame = number | 'whole';
+
+/** Width to height of the frame every photo is shown in. */
+export const FRAME_RATIO = 3 / 2;
+
+/** Shortest allowed length of the longer side of a photo, in pixels. */
+export const MIN_PHOTO_SIDE = 600;
+
+/** True when a photo of this size already fills the frame, so a position has no effect. */
+export function fitsFrame(width: number, height: number): boolean {
+  return Math.abs(width / height / FRAME_RATIO - 1) <= 0.02;
 }
 
 /** An entry of a per-biome file: the biome comes from the file. */
@@ -132,6 +154,9 @@ export interface PhotoCredit {
   license: string;
   licenseUrl?: string;
   sourceUrl: string;
+  /** Size of the photo file in pixels, written by `npm run content:images`. */
+  width?: number;
+  height?: number;
 }
 
 /** content/credits.json: species id -> photo credit. */
