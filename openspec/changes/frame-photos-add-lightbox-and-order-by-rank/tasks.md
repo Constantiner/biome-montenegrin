@@ -58,3 +58,8 @@
 
 - The user reviews and commits the work; agents do not run Git operations that change the repository.
 - Archive the change with `/opsx:archive` after the review, syncing the three delta specs into the main specs.
+
+## 8. Follow-up from review
+
+- [x] 8.1 Replace the "Zatvori" button under the caption with a round cross button without visible text, named "Zatvori", positioned absolutely in the top right corner of the lightbox (over the photo where needed), first in the tab order and focused on opening; give the photo the freed height. Verify with the component tests and visually at 360 pixels dark and 1280 pixels light on a tall photo.
+- [x] 8.2 Remove the "Prikaži prevod" button from the lightbox: it shows the Russian and English names only when the page has them revealed, and has no `onReveal`. Remove the focus guards that only served a reveal inside the dialog. Verify with the component and screen tests.

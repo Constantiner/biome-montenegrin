@@ -26,16 +26,4 @@ describe('TranslatedNames', () => {
     expect(names).toHaveFocus();
     await expectNoAxeViolations(container);
   });
-
-  it('does not take focus from an open dialog when it appears on the page behind', () => {
-    const dialog = document.createElement('dialog');
-    const button = document.createElement('button');
-    dialog.append(button);
-    document.body.append(dialog);
-    dialog.showModal();
-    button.focus();
-    render(<TranslatedNames names={WOLF} focus />);
-    expect(button).toHaveFocus();
-    dialog.remove();
-  });
 });

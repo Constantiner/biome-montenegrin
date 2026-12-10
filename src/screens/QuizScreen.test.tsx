@@ -384,18 +384,20 @@ describe('QuizScreen, photo lightbox', () => {
     expect(document.querySelector('.is-right, .is-wrong')).toBeNull();
   });
 
-  it('shares the translation with the question, which the next question starts without', async () => {
+  it('follows the translation of the question and has no button of its own; the next question starts hidden', async () => {
     render(<Harness />);
     await openPhoto();
-    await userEvent.click(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Prikaži prevod' }),
-    );
+    const hidden = screen.getByRole('dialog');
+    expect(within(hidden).queryByText(saiga?.names.en ?? '?')).not.toBeInTheDocument();
+    expect(within(hidden).queryByRole('button', { name: 'Prikaži prevod' })).toBeNull();
+    await userEvent.click(within(hidden).getByRole('button', { name: 'Zatvori' }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    await openPhoto();
     expect(
       within(screen.getByRole('dialog')).getByText(saiga?.names.en ?? '?'),
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
-    expect(screen.getByText(saiga?.names.en ?? '?')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Prikaži prevod' })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: /Stepe/ }));
     await openPhoto();
@@ -405,8 +407,8 @@ describe('QuizScreen, photo lightbox', () => {
     expect(screen.queryByText(findSpecies('bizon')?.names.en ?? '?')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /Uvećaj fotografiju/ }));
     expect(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Prikaži prevod' }),
-    ).toBeInTheDocument();
+      within(screen.getByRole('dialog')).queryByText(findSpecies('bizon')?.names.en ?? '?'),
+    ).not.toBeInTheDocument();
   });
 });
 
@@ -439,17 +441,19 @@ describe('QuizScreen, reverse question photo lightbox', () => {
     expect(screen.getByRole('dialog')).toHaveTextContent('Foto:');
   });
 
-  it('names revealed for the question show in the lightbox, and a reveal there shows them on the cards', async () => {
-    const { container } = render(<Harness questions={[REVERSE, question('sajga')]} />);
+  it('names revealed for the question show in the lightbox for each of the four', async () => {
+    render(<Harness questions={[REVERSE, question('sajga')]} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Lav' }));
+    expect(within(screen.getByRole('dialog')).queryByText('Lion')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Zatvori' }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
     await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Lav' }));
     const dialog = screen.getByRole('dialog');
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
     expect(within(dialog).getByText('Lion')).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Sljedeća fotografija' }));
     expect(
       within(dialog).getByText(findSpecies('sjeverni-jelen')?.names.en ?? '?'),
     ).toBeInTheDocument();
-    await userEvent.click(within(dialog).getByRole('button', { name: /Zatvori/ }));
-    expect(container.querySelectorAll('.species-choice__names')).toHaveLength(4);
   });
 });

@@ -5,7 +5,6 @@ import { EnlargeButton, Photo } from '../components/Photo';
 import { useLightbox } from '../components/useLightbox';
 import { RevealButton } from '../components/RevealNames';
 import { isMultiBiome } from '../content/types';
-import { isDialogOpen } from '../components/dialog';
 import { t } from '../texts';
 
 export function BiomeScreen({ biomeId }: { biomeId: string }) {
@@ -16,9 +15,7 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
 
   // The button is gone once pressed: continue at the first card, which now has its names.
   useEffect(() => {
-    // Revealed from the lightbox: focus stays in the dialog.
-    if (revealed && !isDialogOpen())
-      gridRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    if (revealed) gridRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   }, [revealed]);
 
   const biome = catalog.biomes.find((b) => b.id === biomeId);
@@ -86,9 +83,7 @@ export function BiomeScreen({ biomeId }: { biomeId: string }) {
           </li>
         ))}
       </ul>
-      {lightbox.props && (
-        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit />
-      )}
+      {lightbox.props && <Lightbox {...lightbox.props} revealed={revealed} showCredit />}
     </div>
   );
 }

@@ -137,9 +137,7 @@ export function ReverseQuiz({ state, question, onPick, onNext }: Props) {
           </section>
         )}
       </div>
-      {lightbox.props && (
-        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit={answered} />
-      )}
+      {lightbox.props && <Lightbox {...lightbox.props} revealed={revealed} showCredit={answered} />}
     </div>
   );
 }

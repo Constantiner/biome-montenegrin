@@ -175,7 +175,7 @@ describe('Upoznaj životinje', () => {
 });
 
 describe('"Upoznaj životinje", photo lightbox', () => {
-  it('opens the photo, keeps the arrow keys for itself, and shares the translation', async () => {
+  it('opens the photo, keeps the arrow keys for itself, and follows the translation of the page', async () => {
     window.location.hash = '#/atlas/stepe/upoznaj/1';
     render(<App />);
     const first = screen.getByRole('heading', { level: 1 }).textContent ?? '';
@@ -183,11 +183,16 @@ describe('"Upoznaj životinje", photo lightbox', () => {
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveTextContent('Foto:');
     await userEvent.keyboard('{ArrowRight}');
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
+    expect(dialog.querySelector('.translated-names')).toBeNull();
+    expect(within(dialog).queryByRole('button', { name: 'Prikaži prevod' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
     expect(position()[0]).toBe(1);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(first);
-    expect(document.querySelector('.meet .translated-names')).not.toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    await userEvent.click(screen.getByRole('button', { name: `Uvećaj fotografiju: ${first}` }));
+    expect(screen.getByRole('dialog').querySelector('.translated-names')).not.toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
     await userEvent.keyboard('{ArrowRight}');
     expect(position()[0]).toBe(2);
     expect(document.querySelector('.meet .translated-names')).toBeNull();

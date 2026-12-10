@@ -299,16 +299,20 @@ describe('species page, photo lightbox', () => {
     expect(dialog).not.toHaveTextContent('Tajga');
     expect(within(dialog).queryByRole('button', { name: 'Sljedeća fotografija' })).toBeNull();
     await expectNoAxeViolations(container);
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
+    expect(within(dialog).queryByText('Wolf')).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: 'Prikaži prevod' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: /Zatvori/ }));
     expect(screen.getByRole('button', { name: 'Uvećaj fotografiju: Vuk' })).toHaveFocus();
-    expect(screen.getByText('Wolf')).toBeInTheDocument();
     expect(window.location.hash).toBe('#/atlas/tundra/vuk');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Uvećaj fotografiju: Vuk' }));
+    expect(within(screen.getByRole('dialog')).getByText('Wolf')).toBeInTheDocument();
   });
 });
 
 describe('biome page, photo lightbox', () => {
-  it('opens a card photo without leaving the page, steps in grid order and shares the translation', async () => {
+  it('opens a card photo without leaving the page, steps in grid order and follows the translation of the grid', async () => {
     window.location.hash = '#/atlas/tundra';
     const { container } = render(<App />);
     const list = atlasSpecies('tundra');
@@ -329,15 +333,19 @@ describe('biome page, photo lightbox', () => {
     expect(dialog).toHaveTextContent(third.name);
     expect(screen.getByText(`Fotografija 3 od ${list.length}`)).toBeInTheDocument();
 
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Prikaži prevod' }));
-    expect(within(dialog).getByText(third.names.en)).toBeInTheDocument();
+    expect(within(dialog).queryByText(third.names.en)).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: 'Prikaži prevod' })).toBeNull();
     await userEvent.click(within(dialog).getByRole('button', { name: /Zatvori/ }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: `Uvećaj fotografiju: ${third.name}` })).toHaveFocus();
-    // The reveal holds for the whole grid, as the button above it would.
-    expect(container.querySelectorAll('.species-card__names')).toHaveLength(list.length);
-    expect(container.querySelector('.biome__translate')).toBeNull();
+
+    // Revealed for the grid: every photo of the lightbox has its names.
+    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: `Uvećaj fotografiju: ${second.name}` }),
+    );
+    expect(within(screen.getByRole('dialog')).getByText(second.names.en)).toBeInTheDocument();
   });
 
   it('the card link still opens the species page', async () => {

@@ -151,9 +151,7 @@ export function MeetScreen({ list, position, routeFor, context, back, end }: Pro
         </div>
       )}
       <p className="quiz__keys">{t.meet.keyboardHint}</p>
-      {lightbox.props && (
-        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit />
-      )}
+      {lightbox.props && <Lightbox {...lightbox.props} revealed={revealed} showCredit />}
     </article>
   );
 }

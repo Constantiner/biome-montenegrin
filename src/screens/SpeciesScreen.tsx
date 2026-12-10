@@ -72,9 +72,7 @@ export function SpeciesScreen({ biomeId, speciesId }: { biomeId: string; species
           {species.habitatSource.title}
         </a>
       </p>
-      {lightbox.props && (
-        <Lightbox {...lightbox.props} revealed={revealed} onReveal={reveal} showCredit />
-      )}
+      {lightbox.props && <Lightbox {...lightbox.props} revealed={revealed} showCredit />}
     </article>
   );
 }

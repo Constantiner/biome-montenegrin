@@ -1,6 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { catalog, findSpecies, getBiome } from '../content/catalog';
 import type { Species } from '../content/types';
@@ -24,7 +23,6 @@ function props(over: Partial<Parameters<typeof Lightbox>[0]> = {}) {
     onStep: vi.fn(),
     onClose: vi.fn(),
     revealed: false,
-    onReveal: vi.fn(),
     showCredit: true,
     ...over,
   };
@@ -57,16 +55,21 @@ describe('Lightbox', () => {
     expect(screen.getByRole('dialog')).not.toHaveTextContent('Foto:');
   });
 
-  it('shows the revealed names, or offers "Prikaži prevod" that reports the reveal', async () => {
-    const onReveal = vi.fn();
-    const { rerender } = render(<Lightbox {...props({ onReveal })} />);
+  it('shows the Russian and English names only as revealed on the page, with no button of its own', () => {
+    const { rerender } = render(<Lightbox {...props()} />);
     expect(screen.queryByText('Волк')).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Prikaži prevod' }));
-    expect(onReveal).toHaveBeenCalledOnce();
-    rerender(<Lightbox {...props({ onReveal, revealed: true })} />);
+    expect(screen.queryByRole('button', { name: 'Prikaži prevod' })).not.toBeInTheDocument();
+    rerender(<Lightbox {...props({ revealed: true })} />);
     expect(screen.getByText('Волк')).toHaveAttribute('lang', 'ru');
     expect(screen.getByText('Wolf')).toHaveAttribute('lang', 'en');
-    expect(screen.getByText('Волк').closest('p')).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Zatvori' })).toHaveFocus();
+  });
+
+  it('has the close control first: an icon button named "Zatvori", with no visible text', () => {
+    render(<Lightbox {...props()} />);
+    const close = screen.getByRole('button', { name: 'Zatvori' });
+    expect(within(screen.getByRole('dialog')).getAllByRole('button')[0]).toBe(close);
+    expect(close).toHaveTextContent(/^$/);
   });
 
   it('steps with the buttons and the arrow keys, within the limits', async () => {
@@ -120,7 +123,6 @@ describe('Lightbox', () => {
 /** A page with three cards, wired like the screens. */
 function Page({ failing = [] as string[] }) {
   const lightbox = useLightbox(THREE, 'page');
-  const [revealed, setRevealed] = useState(false);
   for (const id of failing) if (lightbox.canOpen(id)) lightbox.onPhotoError(id);
   return (
     <>
@@ -133,14 +135,7 @@ function Page({ failing = [] as string[] }) {
           </li>
         ))}
       </ul>
-      {lightbox.props && (
-        <Lightbox
-          {...lightbox.props}
-          revealed={revealed}
-          onReveal={() => setRevealed(true)}
-          showCredit
-        />
-      )}
+      {lightbox.props && <Lightbox {...lightbox.props} revealed={false} showCredit />}
     </>
   );
 }

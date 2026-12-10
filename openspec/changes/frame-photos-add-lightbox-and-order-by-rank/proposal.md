@@ -17,7 +17,8 @@ Every species photo is cropped to a 3:2 frame around its centre. For about 25 of
 
 - Every photo can be opened in a full-window lightbox that shows the whole photo fitted to the window.
 - The lightbox shows only the species name, the Latin name, the Russian and English names if they are revealed, and the photo credit where the credit is allowed. It never shows a biome.
-- The translation decision is shared with the page behind: names revealed on the page are shown in the lightbox, and revealing them in the lightbox reveals them on the page.
+- The translation decision comes from the page behind: names revealed on the page are shown in the lightbox, hidden names stay hidden, and the lightbox has no "Prikaži prevod" button of its own.
+- The lightbox closes with a round cross button in the top right corner (named "Zatvori" for screen readers, no visible text), with Escape, and with a press outside the photo.
 - On pages with several photos (the atlas grid, a reverse question) the pupil steps to the previous and next photo with on-screen buttons and the arrow keys.
 - The lightbox has no address of its own and no swipe gesture.
 

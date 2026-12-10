@@ -94,19 +94,19 @@ Next to the photo the lightbox SHALL show the local name and the Latin scientifi
 - **WHEN** the pupil opens the lightbox during a question that is not yet answered
 - **THEN** the photo and both names are shown, and neither a biome nor the photo credit is shown
 
-### Requirement: The lightbox shares the translation decision with the page
-When the Russian and English names of the species are revealed on the page behind, the lightbox SHALL show them. When they are not, the lightbox SHALL offer the button "Prikaži prevod", and pressing it SHALL have the same effect as pressing that button on the page: the names are shown in the lightbox and stay revealed on the page after the lightbox is closed, for as long as the page keeps them.
+### Requirement: The lightbox follows the translation decision of the page
+The lightbox SHALL show the Russian and English names of a species exactly when they are revealed on the page it was opened from, for every photo it steps to. It SHALL NOT offer the button "Prikaži prevod" or any other way to reveal them.
 
 #### Scenario: Already revealed on the page
 - **WHEN** the pupil has pressed "Prikaži prevod" on a biome page and opens the lightbox for the wolf
-- **THEN** "Волк" and "Wolf" are shown in the lightbox
+- **THEN** "Волк" and "Wolf" are shown in the lightbox, and so are the names of every other species the lightbox steps to
 
-#### Scenario: Revealed in the lightbox
-- **WHEN** the names are hidden, the pupil opens the lightbox on a biome page, presses "Prikaži prevod" and closes the lightbox
-- **THEN** the names were shown in the lightbox and every card of the species grid now shows its Russian and English name
+#### Scenario: Hidden on the page
+- **WHEN** the names are hidden on a biome page and the pupil opens the lightbox for the wolf
+- **THEN** neither "Волк" nor "Wolf" is shown in the lightbox, and the lightbox has no button "Prikaži prevod"
 
 #### Scenario: Still hidden for the next question
-- **WHEN** the pupil reveals the names in the lightbox during question 4 and moves to question 5
+- **WHEN** the pupil reveals the names during question 4 and moves to question 5
 - **THEN** no Russian or English name is visible in question 5, on the page or in the lightbox
 
 ### Requirement: Stepping through the photos of a page
@@ -124,8 +124,15 @@ When the lightbox is opened on a page that shows several species photos (the spe
 - **WHEN** the lightbox is opened on a species page
 - **THEN** no buttons for the previous or next photo are shown
 
+### Requirement: The close button sits in the corner
+The lightbox SHALL have a round close button with a cross and no visible text, named "Zatvori" for assistive technology, in the top right corner of the window, where it MAY lie over the photo. It SHALL stay visible on light and dark photos and SHALL have focus when the lightbox opens.
+
+#### Scenario: Opened on a tall photo
+- **WHEN** the pupil opens the lightbox for a photo taller than the window allows
+- **THEN** the photo fills the height, the cross is in the top right corner with focus on it, and a screen reader announces it as "Zatvori"
+
 ### Requirement: Closing the lightbox
-The lightbox SHALL close with its button "Zatvori", with the Escape key, and with a press outside the photo and its controls. Opening and closing it SHALL NOT change the address of the page, and the page behind SHALL be unchanged except for a translation revealed in the lightbox. After closing, focus SHALL return to the control of the photo that was shown last, and that photo SHALL be brought into view.
+The lightbox SHALL close with its close button, with the Escape key, and with a press outside the photo and its controls. Opening and closing the lightbox SHALL NOT change the address of the page, and the page behind SHALL be unchanged. After closing, focus SHALL return to the control of the photo that was shown last, and that photo SHALL be brought into view.
 
 #### Scenario: Escape
 - **WHEN** the lightbox is open and the pupil presses Escape

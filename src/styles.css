@@ -1417,8 +1417,8 @@ main {
   min-height: 0;
   max-width: 100%;
   height: auto;
-  /* Room for the names and the controls; never larger than the photo file itself. */
-  max-height: calc(100dvh - 13rem);
+  /* Room for the names and the stepping controls; never larger than the photo file itself. */
+  max-height: calc(100dvh - 11rem);
   object-fit: contain;
 }
 .lightbox__caption {
@@ -1442,15 +1442,30 @@ main {
 .lightbox .translated-names {
   color: var(--lightbox-ink);
 }
-.lightbox .reveal-button {
-  margin: 0.35rem 0;
+/* Pinned to the top right corner of the window, over the photo where the photo reaches it:
+   a dark disc with a white border, like the enlarge button, so it shows on any photo. */
+.lightbox__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 999px;
+  background: rgb(10 14 17 / 0.6);
+  color: #ffffff;
+  cursor: pointer;
 }
-.lightbox__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 1rem;
+.lightbox__close:hover {
+  background: rgb(10 14 17 / 0.85);
+}
+.lightbox__close .icon {
+  width: 1.25em;
+  height: 1.25em;
 }
 .lightbox__nav {
   display: flex;

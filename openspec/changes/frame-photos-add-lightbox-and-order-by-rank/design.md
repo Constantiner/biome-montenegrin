@@ -78,7 +78,7 @@ A small pure function reads the size from the bytes of a JPEG file (it scans for
 
 One `Lightbox` component. The browser then provides the focus trap, makes the page behind inert and closes on Escape (the `cancel` event). The dialog fills the window with an opaque dark background, because a translucent one let the page show through behind the controls. A press on the dark area outside the photo and its controls is a click whose target is the dialog element itself. The dialog is named "Fotografija: <name>" with `aria-label`; the caption is a live region so stepping announces the new name.
 
-Contents, top to bottom: the image (`max-width: 100%`, a `max-height` that leaves room for the caption, natural size as the upper limit), then the name, the Latin name, the translated names or the "Prikaži prevod" button, the credit when allowed, and the controls: previous, position, next, "Zatvori". Controls are at least 44 by 44 pixels. Transitions are fades only, and none under reduced motion.
+Contents, top to bottom: the image (`max-width: 100%`, a `max-height` that leaves room for the caption, natural size as the upper limit), then the name, the Latin name, the translated names when the page has them revealed, the credit when allowed, and, for several photos, the stepping controls: previous, position, next. The close button is a round cross with no visible text, named "Zatvori" with `aria-label`, positioned absolutely in the top right corner of the window, where it may lie over the photo; it is first in the tab order and has focus on opening. It looks like the enlarge button of the cards (a dark disc with a white border), so it shows on any photo, and it leaves the whole height below it to the photo and the caption. Controls are at least 44 by 44 pixels. Transitions are fades only, and none under reduced motion.
 
 *Alternative considered*: a `<div role="dialog">` with a hand-written focus trap. Rejected: more code and more ways to get it wrong. *Alternative considered*: a route such as `#/atlas/tundra/vuk/foto`. Rejected by the user: no routing for photos.
 
@@ -90,11 +90,11 @@ The open state is tied to the page it was opened for with the pattern already us
 
 On close, the hook focuses the control of the species shown last and scrolls it into view (`block: 'nearest'`, no smooth scrolling under reduced motion). Controls are found by a `data-enlarge` attribute holding the species id.
 
-### 8. The translation state is lifted to the screens
+### 8. The lightbox inherits the translation state of the screen
 
-`RevealNames` stops owning its state where a lightbox needs it. Since every screen then owns the state, `RevealNames` is removed and its two parts remain: `RevealButton` ("Prikaži prevod") and `TranslatedNames` (the Russian and English names, which take focus when they replace the button). `QuizScreen`, `SpeciesScreen` and `MeetScreen` hold "revealed for this question or species", in the same way `BiomeScreen` already holds "revealed for this biome", and pass `revealed` and `onReveal` to both the page's names and the lightbox. `ReverseQuiz` already has this state. A reveal in the lightbox therefore is a reveal on the page, and it ends when the page's own state ends (next question, next species, another biome).
+The translation is decided on the page only; the lightbox has no "Prikaži prevod" button and only reads the decision. `QuizScreen`, `SpeciesScreen` and `MeetScreen` hold "revealed for this question or species", in the same way `BiomeScreen` already holds "revealed for this biome", and pass `revealed` to the lightbox. `ReverseQuiz` already has this state. Because `RevealNames` no longer owns the state, it is removed and its two parts remain: `RevealButton` ("Prikaži prevod") and `TranslatedNames` (the Russian and English names, which take focus when they replace the button on the page). The decision ends when the page's own state ends (next question, next species, another biome), so the lightbox follows it without any state of its own.
 
-Pages move focus when names are revealed (to the names, or to the first card of the grid). Those moves are skipped while a dialog is open, so focus stays on the names inside the lightbox.
+*Alternative considered (and first built)*: a "Prikaži prevod" button in the lightbox that also reveals on the page. Rejected by the user: the translation is the page's decision, and the lightbox keeps only essential information.
 
 ### 9. Page shortcuts check for an open dialog
 
